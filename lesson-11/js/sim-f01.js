@@ -302,8 +302,9 @@ const F01 = {
     if (id === 'teacher') { this.teacherTalk(); return; }
     if (id !== 'notice') return;
     if (!p.fixed) { this.openEdit(); return; }
-    const idx = s.bag.findIndex(b => b.kind === 'notice');
-    if (idx < 0) return;
+    let idx = s.bag.findIndex(b => b.kind === 'notice');
+    /* 벽의 기존 안내문을 읽지 않고 전화부터 받은 경우: 수정한 안내문이 가방에 없으니 여기서 만든다 */
+    if (idx < 0) { s.bag.push(this.fixedNotice()); idx = s.bag.length - 1; }
     SIM.clue(idx, () => {
       if (!p.confirmed && p.fixed) {
         p.confirmed = true; Snd.ok(); this.upd();
@@ -351,6 +352,9 @@ const F01 = {
   renderEdit() { SIM.showModal(this.editorHtml()); },
   pick(k, v) { const p = SIM.s.post; Snd.tap(); p.pick[k] = v; p.err = ''; this.renderEdit(); },
   closeEdit() { Snd.click(); SIM.s.post.err = ''; SIM.showModal(''); this.upd(); },
+  fixedNotice() {
+    return { icon: '📌', kind: 'notice', name: '수정한 안내문', title: '요리교실 안내문 (수정)', img: 'img/c-f01-notice-fix.jpg', rows: [['날짜', '12월 11일 금요일'], ['시간', '오후 5시'], ['장소', '3층 컴퓨터실'], ['준비물', '없음']], foot: '바뀐 곳 · 시간 2시→5시 · 장소 요리실→3층 컴퓨터실 · 준비물 앞치마→없음', sub: '요리교실 · 12월 11일 금요일 오후 5시 / 3층 컴퓨터실 / 준비물: 없음', pop: true };
+  },
   applyFix() {
     const s = SIM.s, p = s.post, pk = p.pick;
     if (!(pk.time === '5시' && pk.place === '컴퓨터실' && pk.prep === '없음')) {
@@ -360,9 +364,9 @@ const F01 = {
     Snd.ok(); SIM.showModal('');
     p.fixed = true;
     const idx = s.bag.findIndex(b => b.kind === 'notice');
-    if (idx >= 0) {
-      s.bag[idx] = { icon: '📌', kind: 'notice', name: '수정한 안내문', title: '요리교실 안내문 (수정)', img: 'img/c-f01-notice-fix.jpg', rows: [['날짜', '12월 11일 금요일'], ['시간', '오후 5시'], ['장소', '3층 컴퓨터실'], ['준비물', '없음']], foot: '바뀐 곳 · 시간 2시→5시 · 장소 요리실→3층 컴퓨터실 · 준비물 앞치마→없음', sub: '요리교실 · 12월 11일 금요일 오후 5시 / 3층 컴퓨터실 / 준비물: 없음', pop: true };
-    }
+    /* 벽의 기존 안내문을 읽지 않아 가방에 notice가 없어도 수정한 안내문을 넣어 둔다 */
+    if (idx >= 0) s.bag[idx] = this.fixedNotice();
+    else s.bag.push(this.fixedNotice());
     SIM.updHud();
     SIM.cut({ img: 'img/w-f01b.jpg', tag: '장면 전환 · 안내문 고쳐 붙이기', loc: '복지관 요리교실', title: '새 일정으로 안내문을 고쳐 붙였어요!', sub: '12월 11일 금요일 오후 5시 · 3층 컴퓨터실 · 준비물 없음', btn: '다 붙였어요 →', onDone: () => { this.upd(); SIM.flash('수정한 안내문을 눌러 마지막으로 확인해요.', 'good'); } });
   },

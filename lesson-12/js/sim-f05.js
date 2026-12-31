@@ -389,7 +389,7 @@ const F05 = {
     }
   },
   closePhish() {
-    const s = SIM.s; Snd.click(); s.phishScreen = null; this.upd();
+    const s = SIM.s; Snd.click(); s.phishScreen = null; s.busy = false; this.upd();
     SIM.unfocus();
     SIM.flash('창을 닫았어요. ⋮ 메뉴에서 차단 및 스팸 신고하고 엄마에게 알려요.', 'good');
   },
