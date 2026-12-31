@@ -1,0 +1,71 @@
+/* ============================================================
+   11차시 · NCAEP povvideo(1인칭 키패드 미리보기) + script(통화 대본 빈칸 → 🔊)
+   · T07 2단계: 키패드 입력 전 미리보기·대본 모달 + 교사용 <details> 팁
+   ============================================================ */
+.sv-bag-it.pv-open { background: #FFF7E8; border-color: #FCD34D; color: #92400E; }
+.sv-bag-it.pv-open:active { background: #FEF3C7; }
+
+.teacher-tip { flex: none; margin-top: 2px; border-radius: 14px; background: #FFFDF5; border: 1.5px dashed #E7C873; padding: 0 12px; }
+.teacher-tip summary { cursor: pointer; list-style: none; padding: 8px 2px; font-size: 12.5px; font-weight: 800; color: #8A5A00; display: flex; align-items: center; gap: 6px; }
+.teacher-tip summary::-webkit-details-marker { display: none; }
+.teacher-tip summary::after { content: '▾'; margin-left: auto; color: #B45309; transition: transform .15s ease; }
+.teacher-tip[open] summary::after { transform: rotate(180deg); }
+.teacher-tip p { margin: 0 0 10px; font-size: 12.5px; font-weight: 700; color: #4B3A12; line-height: 1.5; word-break: keep-all; }
+.teacher-tip p small { display: block; margin-top: 4px; font-size: 11px; font-weight: 700; color: #9A7B2E; }
+
+.pv-in { width: min(880px, 100%); align-items: stretch; gap: 10px; }
+.pv-scroll { width: 100%; flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; padding: 2px 2px 4px; }
+.pv-top { display: flex; gap: 14px; align-items: stretch; }
+.pv-phone-wrap { flex: none; height: min(38vh, 330px); display: flex; justify-content: center; }
+.pv-phone { height: 100%; width: auto; max-width: 100%; }
+.pv-phone .ph-screen { font-size: clamp(9px, 1.5vh, 12.5px); }
+.pv-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 8px; background: #fff; border-radius: 16px; padding: 12px; box-shadow: 0 8px 22px rgba(0,0,0,.22); }
+.pv-steps { display: flex; align-items: center; gap: 5px; }
+.pv-dot { width: 28px; height: 28px; border-radius: 50%; background: #E5EDF5; color: #4E5968; font-size: 12px; font-weight: 800; padding: 0; }
+.pv-dot.past { background: #BAE6FD; color: #075985; }
+.pv-dot.on { background: #0284C7; color: #fff; box-shadow: 0 0 0 3px rgba(2,132,199,.22); }
+.pv-dot-ar { font-style: normal; color: #94A3B8; font-weight: 800; }
+.pv-tag { align-self: flex-start; font-size: 12px; font-weight: 800; color: #fff; background: #0284C7; border-radius: 99px; padding: 3px 10px; }
+.pv-cap { font-size: 15px; font-weight: 800; color: #191F28; line-height: 1.45; word-break: keep-all; }
+.pv-ctrl { display: flex; gap: 6px; flex-wrap: wrap; }
+.pv-nav { flex: 1 1 auto; min-height: 42px; padding: 0 12px; border-radius: 12px; border: 1.5px solid #BFDDF4; background: #fff; color: #0369A1; font-size: 13px; font-weight: 800; }
+.pv-nav.next { background: #0369A1; border-color: #0369A1; color: #fff; }
+.pv-nav.replay { background: #F1F8FE; }
+.pv-nav[disabled] { opacity: .45; }
+.pv-nav:active { transform: scale(.98); }
+.pv-tip { margin-top: auto; font-size: 12px; font-weight: 800; color: #4E5968; background: #F1F8FE; border-radius: 10px; padding: 8px 10px; line-height: 1.4; }
+.pv-tip b { color: #0369A1; }
+.pv-key.hit { background: rgba(125,211,252,.55); animation: pvKey .5s ease both; }
+@keyframes pvKey { 0% { transform: scale(.86); } 100% { transform: scale(1); } }
+
+.pv-script { background: #fff; border-radius: 16px; padding: 11px 13px 12px; display: flex; flex-direction: column; gap: 8px; box-shadow: 0 8px 22px rgba(0,0,0,.22); }
+.pv-script.done { box-shadow: 0 0 0 3px #86EFAC, 0 8px 22px rgba(0,0,0,.22); }
+.sc-cap { display: flex; align-items: center; gap: 6px; }
+.sc-cap span { font-size: 18px; }
+.sc-cap b { font-size: 14px; font-weight: 800; color: #191F28; }
+.sc-cap small { margin-left: auto; font-size: 11px; font-weight: 800; color: #15803D; }
+.sc-lines { display: flex; flex-direction: column; gap: 8px; }
+.sc-turn { display: flex; flex-direction: column; gap: 5px; }
+.sc-line { display: flex; align-items: center; flex-wrap: wrap; gap: 4px; font-size: 14.5px; font-weight: 800; color: #191F28; line-height: 1.45; }
+.sc-blank { display: inline-flex; align-items: center; min-height: 30px; padding: 0 12px; border-radius: 9px; border: 2px dashed #94A3B8; color: #64748B; font-size: 12.5px; font-weight: 800; background: #F8FAFC; }
+.sc-word { display: inline-flex; align-items: center; min-height: 30px; padding: 0 12px; border-radius: 9px; background: #DCFCE7; border: 2px solid #4ADE80; color: #166534; }
+.sc-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.sc-chip { min-height: 40px; padding: 5px 11px; border-radius: 11px; background: #fff; border: 1.5px solid #BFDDF4; font-size: 12.8px; font-weight: 800; color: #191F28; line-height: 1.25; text-align: left; }
+.sc-chip:hover { border-color: #0284C7; background: #F1F8FE; }
+.sc-chip.wrong { border-color: #FDA4AF; background: #FFF1F2; animation: pvShake .36s; }
+@keyframes pvShake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
+.sc-full { font-size: 14.5px; font-weight: 800; color: #075985; background: #E0F2FE; border: 1.5px solid #7DD3FC; border-radius: 12px; padding: 9px 11px; line-height: 1.45; }
+.sc-say { width: 100%; min-height: 48px; border-radius: 13px; background: #0369A1; color: #fff; font-size: 14.5px; font-weight: 800; box-shadow: 0 5px 14px rgba(3,105,161,.24); }
+.sc-say:active { transform: scale(.985); }
+.sc-msg { font-size: 12px; font-weight: 800; color: #075985; line-height: 1.4; }
+.sc-msg.err { color: #BE123C; }
+
+@media (max-width: 860px) {
+  .pv-top { flex-direction: column; align-items: center; }
+  .pv-phone-wrap { height: min(42vh, 330px); }
+  .pv-info { width: 100%; }
+  .pv-cap { font-size: 14px; }
+  .teacher-tip summary { font-size: 13px; padding: 9px 2px; }
+  .teacher-tip p { font-size: 13px; }
+  .sc-line { font-size: 14px; }
+}
