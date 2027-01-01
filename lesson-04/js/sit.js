@@ -217,7 +217,9 @@ const SIT = {
     return `${shopHead('🧺', '필요한 물건만 바구니에 담기')}
       <div class="basket-wrap">
         ${memo}
-        <div class="shelf-grid">${shelf}</div>
+        <div class="shelf-scene">
+          <div class="shelf-grid">${shelf}</div>
+        </div>
       </div>
       <div class="basket-bar">
         <div class="bk-top"><span>🧺 내 바구니</span><b>${added.length}/${reqN}개 · ${won(total)}</b></div>
@@ -244,6 +246,15 @@ const SIT = {
   },
 
   /* -------- S2 · lens -------- */
+  /* [현실감 업] 상품 패키지 클로즈업 + 빈 라벨 패널 위 HTML 소비기한·단위가격 (manifest.overlay.labelPanel %) */
+  PRODUCT_IMG: {
+    B04: 'img/step2-product-milk.png', B05: 'img/step2-product-snack.png', B06: 'img/step2-product-water.png',
+  },
+  PRODUCT_PANEL: {
+    B04: { x: 34.38, y: 57.42, w: 30.57, h: 31.64, cap: '소비기한' },
+    B05: { x: 29.79, y: 53.71, w: 20.02, h: 24.41, cap: '100g당 가격' },
+    B06: { x: 36.33, y: 41.5,  w: 27.64, h: 18.07, cap: '100ml당 가격' },
+  },
   htmlLens(t, locked) {
     const A = this.A;
     const focused = t.products.find(p => p.id === A.focus) || null;
@@ -262,10 +273,19 @@ const SIT = {
       const actBtn = t.mode === 'expired'
         ? `<button class="btn red lens-act" onclick="SIT.lensAct()">기한 지난 것 빼기</button>`
         : `<button class="btn lens-act" onclick="SIT.lensAct()">이걸로 고르기</button>`;
-      lensView = `<div class="lens-view">
-          <div class="lens-glass"><span>${esc(focused.tag)}</span></div>
-          <div class="lens-info"><b>${focused.icon} ${esc(focused.name)}</b><small>${won(focused.price)}${focused.size ? ' · ' + esc(focused.size) : ''}</small></div>
-          ${locked ? '' : actBtn}
+      const img = this.PRODUCT_IMG[this.sit.id], pn = this.PRODUCT_PANEL[this.sit.id];
+      const photo = img && pn
+        ? `<div class="lens-photo"><div class="lens-photo-in">
+            <img class="lens-img" src="${img}" alt="${esc(focused.name)} 상품 클로즈업" draggable="false">
+            <span class="lens-tagchip" style="left:${pn.x}%;top:${pn.y}%;width:${pn.w}%;height:${pn.h}%">${focused.tag.indexOf(pn.cap) === 0 ? '' : `<small>${pn.cap}</small>`}<b>${esc(focused.tag)}</b></span>
+          </div></div>`
+        : '';
+      lensView = `<div class="lens-view ${photo ? 'with-photo' : ''}">
+          ${photo}
+          <div class="lens-side">
+            <div class="lens-info"><b>${focused.icon} ${esc(focused.name)}</b><small>${won(focused.price)}${focused.size ? ' · ' + esc(focused.size) : ''}</small></div>
+            ${locked ? '' : actBtn}
+          </div>
         </div>`;
     }
     return `${shopHead('🔍', '돋보기로 가격표·소비기한 확인하기')}

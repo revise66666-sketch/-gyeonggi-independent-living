@@ -353,20 +353,36 @@ const XP = {
   },
 
   /* ================= PLAN ================= */
+  /* [현실감 업] 종이 시간표 양식(step2-timetable.png 1400×950) 위에 계획 행을 HTML 로 얹는다 — manifest.overlay.rows % */
+  TT_ROWS: [
+    { x: 20.43, y: 22.11, w: 67.57, h: 9.47 },
+    { x: 20.43, y: 33.26, w: 67.57, h: 9.47 },
+    { x: 20.43, y: 44.32, w: 67.57, h: 9.58 },
+    { x: 20.43, y: 55.37, w: 67.57, h: 9.89 },
+    { x: 20.43, y: 66.63, w: 67.57, h: 9.68 },
+    { x: 20.43, y: 78.21, w: 67.57, h: 10.21 },
+  ],
   htmlPlan(E, A) {
+    const coord = i => this.TT_ROWS[Math.min(i, this.TT_ROWS.length - 1)];
     const rows = E.rows.map((r, i) => {
-      if (!r.changed) return `<div class="xp-prow"><span class="xp-ptime">${xpEsc(r.time)}</span><span class="xp-ptask">${xpEsc(r.t)}</span></div>`;
+      const c = coord(i), st = `left:${c.x}%;top:${c.y}%;width:${c.w}%;height:${c.h}%`;
+      if (!r.changed) return `<div class="xp-tt-row" style="${st}"><span class="xp-ptime">${xpEsc(r.time)}</span><span class="xp-ptask">${xpEsc(r.t)}</span></div>`;
       const swapped = A.placed != null ? E.swapCards[A.placed] : null;
-      return `<div class="xp-prow changed ${swapped ? 'fixed' : ''}">
+      return `<div class="xp-tt-row changed ${swapped ? 'fixed' : ''}" style="${st}">
         <span class="xp-ptime">${xpEsc(r.time)}</span>
         <span class="xp-ptask">
           ${swapped
-            ? `<span class="xp-old">${xpEsc(r.t)}</span><span class="xp-new">${swapped.em || '✅'} ${xpEsc(swapped.t)}</span><span class="xp-changed-tag">✓ 수정 완료</span>`
+            ? `<span class="xp-old">${xpEsc(r.t)}</span><span class="xp-new">${swapped.em || '✅'} ${xpEsc(swapped.t)}</span>`
             : `<span class="xp-ptask-old">${xpEsc(r.t)}</span><span class="xp-reason">⚡ ${xpEsc(r.reason || '상황이 바뀌었어요')}</span>`}
         </span>
-        ${swapped ? '' : '<span class="xp-empty-slot">바꿔요</span>'}
+        ${swapped ? '<span class="xp-changed-tag">✓</span>' : '<span class="xp-empty-slot">바꿔요</span>'}
       </div>`;
     }).join('');
+    const paper = `<div class="xp-tt">
+      <img class="xp-tt-img" src="img/step2-timetable.png" alt="하루 시간표 종이 양식" draggable="false">
+      <div class="xp-tt-head" style="left:12%;top:11.58%;width:76.07%;height:7.89%"><b>${xpEsc(E.title || '계획표 수정')}</b><span>${xpEsc(E.sub || '')}</span></div>
+      ${rows}
+    </div>`;
     let swap = '';
     if (A.placed == null) {
       swap = `<div class="xp-swap-h">${xpEsc(E.swapLabel || '바뀐 칸에 무엇을 넣을까요?')}</div>
@@ -379,7 +395,7 @@ const XP = {
       swap = `<div class="xp-notify"><div class="xp-notify-h">💬 알림 말풍선</div>${bubbles}</div>`;
     }
     const ready = A.placed != null && A.notified != null;
-    return `<div class="xp-plan">${rows}</div>${swap}<div class="xp-foot">${this.goBtn(E, ready)}</div>`;
+    return `<div class="xp-plan xp-tt-plan">${paper}</div>${swap}<div class="xp-foot">${this.goBtn(E, ready)}</div>`;
   },
 
   /* ---------------- actions ---------------- */

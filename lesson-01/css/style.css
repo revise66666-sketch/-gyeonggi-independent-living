@@ -1245,3 +1245,76 @@ body.xp-dragging { cursor: grabbing; }
   .q-bubble { padding: 5px 9px 6px; }
   .q-say { font-size: 13px; }
 }
+
+/* ============================================================
+   최종 마무리 · [현실감 업] + 50:50 비율 보정 (lesson-01)
+   ============================================================ */
+/* [현실감 업] S10~S12 거리 — 1인칭 복도·전시관에서 상대가 다가옴 */
+.xp-scene.ds-scene { height: clamp(150px, 25vh, 208px); min-height: 150px; background: #9DB4C6 url(../img/step2-approach.jpg) center 30% / cover; }
+.xp-scene.ds-scene .ds-road { display: none; }
+.xp-scene.ds-scene::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(8,20,30,0) 42%, rgba(8,20,30,.6) 100%); pointer-events: none; }
+.xp-scene.ds-scene .ds-me span { font-size: 38px; filter: drop-shadow(0 3px 6px rgba(0,0,0,.4)); }
+.xp-scene.ds-scene .ds-person span { font-size: 44px; filter: drop-shadow(0 3px 6px rgba(0,0,0,.45)); }
+.xp-scene.ds-scene .ds-me b, .xp-scene.ds-scene .ds-person b { font-size: 11px; }
+.xp-scene.ds-scene .ds-gap small { font-size: 11px; padding: 2px 9px; }
+
+/* [현실감 업] S13~S15 배려 — 1인칭 막힌 복도 배경 위 통로 정리 */
+.care-board { position: relative; border-radius: 16px; overflow: hidden; padding: 10px; gap: 8px; background: #9FB2C4 url(../img/step2-hallway-blocked.jpg) center 46% / cover; border: 1.5px solid var(--em-line); }
+.care-board::before { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(8,20,30,.1), rgba(8,20,30,.55)); pointer-events: none; }
+.care-board > * { position: relative; z-index: 1; }
+.care-board .care-item { background: rgba(255,255,255,.94); box-shadow: 0 3px 10px rgba(10,20,30,.22); font-size: 13.5px; padding: 10px 12px; min-height: 48px; }
+.care-board .care-item em { font-size: 21px; }
+.care-board .care-zone { background: rgba(244,251,248,.93); border-color: rgba(16,120,100,.55); min-height: 74px; }
+.care-board .care-zone small { font-size: 12px; }
+
+/* 50:50 비율 보정 — 넓어진 패널에 맞춰 선택지·장면·버튼 확대 */
+.xp { padding: 14px 16px 13px; gap: 10px; }
+.xp-head { padding: 10px 14px; }
+.xp-ht b { font-size: 16.5px; }
+.xp-ht small { font-size: 12px; }
+.xp-chip { font-size: 14px; padding: 11px 13px; min-height: 48px; border-radius: 13px; }
+.xp-slider .bd-sub, .xp-block .bd-sub { font-size: 13px; }
+.xp-ticks span { font-size: 11.5px; }
+.bd-go, .xp .btn { min-height: 52px; font-size: 15.5px; }
+.xp-friend { padding: 10px 12px; gap: 10px; }
+.xp-fface img { width: 52px; height: 52px; }
+.xp-reply { font-size: 14px; }
+
+@media (max-width: 860px) {
+  .xp-scene.ds-scene { height: 160px; min-height: 160px; }
+  .care-board { padding: 8px; }
+}
+
+/* ---------- 50:50 보정 2차: 거리 장면 확대 · 칩·스위치 확대 ---------- */
+.xp.xt-distance .xp-scene.ds-scene { flex: 1 1 auto; height: auto; min-height: 210px; max-height: 380px; }
+.xp.xt-distance .xp-chips, .xp.xt-care .xp-chips, .xp.xt-compose .xp-chips { flex-direction: column; align-items: stretch; gap: 8px; }
+.xp.xt-distance .xp-chip, .xp.xt-care .xp-chip, .xp.xt-compose .xp-chip { min-height: 54px; font-size: 14.5px; padding: 12px 14px; }
+.xp.xt-judge .xp-q { font-size: 14.5px; padding: 11px 12px; }
+.xp.xt-judge .jd-track { padding: 6px; gap: 7px; border-radius: 15px; }
+.xp.xt-judge .jd-lv { min-height: 60px; font-size: 18px; border-radius: 12px; }
+.xp.xt-judge .jd-desc { font-size: 12.5px; }
+.xp.xt-judge .xp-chips { flex-direction: column; align-items: stretch; gap: 8px; }
+.xp.xt-judge .xp-chip { min-height: 52px; font-size: 14px; padding: 11px 13px; }
+.xp.xt-judge .xp-stamp { width: 104px; height: 104px; }
+.xp.xt-judge .xp-stamp b { font-size: 30px; }
+@media (max-width: 860px) {
+  .xp.xt-distance .xp-scene.ds-scene { flex: none; height: 160px; min-height: 160px; max-height: none; }
+  .xp.xt-distance .xp-chip, .xp.xt-care .xp-chip, .xp.xt-compose .xp-chip { min-height: 50px; font-size: 14px; }
+  .xp.xt-judge .jd-lv { min-height: 52px; font-size: 16px; }
+  .xp.xt-judge .xp-chip { min-height: 48px; }
+}
+
+/* ============================================================
+   최종 마무리 · 50:50 비례 보정 — 2단계 '할 일' 카드(왼쪽 패널)
+   (예전 440px 좁은 독 때의 빈 여백을 없애고, 내용 높이에 맞춰 가운데 정렬)
+   ============================================================ */
+@media (min-width: 900px) {
+  .sv-opts { justify-content: center; }
+  .s2-card { flex: none; min-height: 0; padding: 18px 20px; gap: 11px; border-radius: 22px; }
+  .s2-prog b { font-size: 14.5px; }
+  .s2-prog span { font-size: 14px; padding: 3px 10px; }
+  .s2-list { gap: 11px; }
+  .s2-list li { font-size: 17.5px; gap: 12px; line-height: 1.35; }
+  .s2-list li i { width: 30px; height: 30px; font-size: 15.5px; border-radius: 9px; }
+  .s2-tip { margin-top: 2px; padding-top: 11px; font-size: 14px; border-top: 1.5px dashed var(--line); }
+}

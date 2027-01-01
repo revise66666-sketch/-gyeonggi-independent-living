@@ -33,6 +33,25 @@
   ];
   const DOLL_SRC = 'img/body-picker-3d.png';
 
+  /* 2층 배치도(step2-2f-floormap.png 1400×950) 위 진료과 방 좌표 % — manifest.overlay.departments */
+  const FM = {
+    ent:    { x: 19.29, y: 10.32, w: 15.43, h: 30.53 },
+    int:    { x: 35.29, y: 10.32, w: 14.29, h: 30.53 },
+    eye:    { x: 50.00, y: 10.32, w: 14.00, h: 30.53 },
+    dent:   { x: 64.57, y: 10.32, w: 15.14, h: 30.53 },
+    ortho:  { x: 18.71, y: 55.16, w: 16.29, h: 33.89 },
+    skin:   { x: 35.57, y: 55.16, w: 14.29, h: 33.89 },
+    family: { x: 50.43, y: 55.16, w: 14.00, h: 33.89 },
+  };
+  /* 시설(진료과가 아닌 곳) — 흐린 태그로만 표시하고 누를 수는 없다 */
+  const FM_FAC = [
+    { x: 5.57,  y: 10.32, w: 13.00, h: 30.53, t: '엘리베이터' },
+    { x: 80.14, y: 10.32, w: 14.86, h: 30.53, t: '계단' },
+    { x: 4.86,  y: 55.16, w: 13.21, h: 33.89, t: '화장실' },
+    { x: 65.14, y: 55.16, w: 14.29, h: 33.89, t: 'X-ray<small>촬영실</small>' },
+    { x: 80.29, y: 55.16, w: 14.71, h: 33.89, t: '대기실<small>번호 표시판</small>' },
+  ];
+
   /* 인형 그림 위에 얇은 화살표 선을 그린다 — 알약(바깥) → 아픈 부위의 작은 점 */
   function drawBmLines() {
     const pick = document.getElementById('bmPick'); if (!pick) return;
@@ -100,8 +119,11 @@
           { t: `2층 안내판에서 진료과 누르기 (${got2}/${cfg.depts.length})`, done: got2 === cfg.depts.length },
         ];
       },
+      /* 단계 A(몸 그림) → 단계 B(2층 배치도)를 한 화면에 쌓지 않고 한 번에 하나만 보여 준다.
+         st.__back=true 이면 부위를 다시 고르는 중(이미 고른 부위 ✓ 유지, 고르면 다시 B로). */
       html(st) {
         const p2 = this.phase(st) === 2;
+        if (p2 && !st.__back) return this.stepBHtml(st);
         const hs = SPOTS.map(sp => {
           const on = !!st.spots[sp.key];
           const ax = (FIG_X + FIG_W * sp.xPct / 100).toFixed(2);
@@ -111,13 +133,9 @@
           const on = !!st.spots[sp.key];
           return `<button class="bm-pill ${sp.side} ${on ? 'on' : ''}" style="top:${sp.pillY}%" data-key="${sp.key}" data-hit="spot:${sp.key}" onclick="XP.hit('spot','${sp.key}')" aria-label="${sp.label}"><b>${on ? '✓ ' : ''}${sp.label}</b><small>${sp.sub}</small></button>`;
         }).join('');
-        const rooms = DEPTS.map(d => {
-          const on = !!st.dept[d.id];
-          return `<button class="fl-room ${on ? 'on' : ''}" data-hit="dept:${d.id}" onclick="XP.hit('dept','${d.id}')">
-            <b>${d.name}</b><small>${d.room}</small>${on ? '<i>✓</i>' : ''}</button>`;
-        }).join('');
-        return `<div class="bm-stage">
-          <div class="bm-sec ${p2 ? 'off' : 'on'}">
+        return `<div class="bm-stage bm-step-in">
+          ${st.__back ? `<div class="bm-backbar"><span>↩️ 아픈 곳을 다시 고르는 중 — 이미 고른 부위를 누르면 2층 배치도로 돌아가요</span><button class="bm-backto" data-hit="tob" onclick="XP.hit('tob')">2층 배치도로 →</button></div>` : ''}
+          <div class="bm-sec on">
             <div class="bm-t">🤕 ${esc(cfg.who)}가 아픈 곳을 몸 그림에서 눌러요</div>
             <div class="bm-pick" id="bmPick">
               <svg class="bm-lines" id="bmLines" aria-hidden="true"></svg>
@@ -127,22 +145,46 @@
             </div>
             ${cfg.unsure ? `<button class="xbig bm-unsure ${st.unsure ? 'on' : ''}" data-hit="unsure" onclick="XP.hit('unsure')">${st.unsure ? '✓' : '🤔'} 어디가 아픈지 잘 모르겠어요</button>` : ''}
           </div>
-          <div class="bm-sec fl-sec ${p2 ? 'on' : 'lock'}">
-            <div class="bm-t">🏥 2층 안내판 — 어느 진료과에 갈까요?</div>
-            <div class="fl2">
-              <div class="fl2-h"><span>2층</span><small>진료실 · X-ray 촬영실 · 대기실</small></div>
-              <div class="fl2-grid">${rooms}<div class="fl-room ghost"><b>대기실</b><small>번호 표시판</small></div><div class="fl-room ghost"><b>엘리베이터</b><small>1·3층 연결</small></div></div>
+        </div>`;
+      },
+      /* 단계 B — 2층 배치도(진료과 7곳 + 시설 태그) 전체 높이 화면 */
+      stepBHtml(st) {
+        const rooms = DEPTS.map(d => {
+          const on = !!st.dept[d.id], f = FM[d.id];
+          return `<button class="fm-dept ${on ? 'on' : ''}" style="left:${f.x}%;top:${f.y}%;width:${f.w}%;height:${f.h}%" data-hit="dept:${d.id}" onclick="XP.hit('dept','${d.id}')" aria-label="${esc(d.room)} ${esc(d.name)}">
+            <small>${esc(d.room)}</small><b>${esc(d.name)}</b>${on ? '<i>✓</i>' : ''}</button>`;
+        }).join('');
+        const facs = FM_FAC.map(f => `<span class="fm-fac" style="left:${f.x}%;top:${f.y}%;width:${f.w}%;height:${f.h}%">${f.t}</span>`).join('');
+        return `<div class="bm-stage bm-step-in">
+          <div class="bm-sec fl-sec on">
+            <div class="bm-t bm-bhead"><span>🏥 2층 배치도 — 어느 진료과에 갈까요?</span><button class="bm-back" data-hit="back" onclick="XP.hit('back')">← 아픈 곳 다시 고르기</button></div>
+            <div class="fl-corridor"><img src="img/step2-2f-corridor.jpg" alt="엘리베이터 문이 열린 2층 복도" decoding="async"><span>🛗 엘리베이터에서 내려 2층 복도로 나왔어요</span></div>
+            <div class="fm-map" role="group" aria-label="하늘빛의원 2층 배치도">
+              <img class="fm-img" src="img/step2-2f-floormap.png" alt="하늘빛의원 2층 배치도 — 진료실 1~7, 대기실, X-ray 촬영실, 엘리베이터, 계단, 화장실, 가운데 복도" draggable="false">
+              <span class="fm-corr" style="left:6.43%;top:41.89%;width:87.14%;height:12.42%">2층 복도</span>
+              ${facs}
+              ${rooms}
             </div>
-            ${p2 ? '' : '<div class="fl-locktip">🔒 아픈 곳을 먼저 누르면 열려요</div>'}
           </div>
         </div>`;
       },
       on(st, ev, a) {
+        if (ev === 'back') {
+          if (this.phase(st) !== 2) return;
+          st.__back = true;
+          if (window.Snd) Snd.whoosh();
+          XP.info('아픈 곳을 다시 고를 수 있어요. 부위를 누르면 2층 배치도로 돌아가요.');
+          return;
+        }
+        if (ev === 'tob') {
+          if (st.__back) { delete st.__back; if (window.Snd) Snd.key(); XP.info('2층 배치도로 돌아왔어요.'); }
+          return;
+        }
         if (ev === 'spot') {
-          if (this.phase(st) === 2) return;
+          if (this.phase(st) === 2 && !st.__back) return;
           if (cfg.spots.indexOf(a) >= 0) {
-            if (st.spots[a]) return;
-            st.spots[a] = true;
+            if (st.spots[a]) { delete st.__back; return; }
+            st.spots[a] = true; delete st.__back;
             if (window.Snd) Snd.ding();
             if (this.phase(st) === 2) XP.ok(cfg.spotAllMsg);
             else XP.ok(cfg.spotOk[a] || '맞아요!');
@@ -153,8 +195,8 @@
         }
         if (ev === 'unsure') {
           if (!cfg.unsure) return;
-          if (st.unsure) return;
-          st.unsure = true;
+          if (st.unsure) { delete st.__back; return; }
+          st.unsure = true; delete st.__back;
           if (window.Snd) Snd.ding();
           if (this.phase(st) === 2) XP.ok(cfg.spotAllMsg);
           else XP.ok('어디가 아픈지 잘 모르겠다고 했어요.');
@@ -244,6 +286,12 @@
     note: '📱 예약 앱 화면을 직접 눌러요', lockHint: '1단계 정답을 고르면 예약 앱이 열려요',
     init() { return { dept: null, date: null, time: null, sym: null, submitted: false }; },
     stepNo(st) { let n = 0; for (const k of AP_ORDER) { if (st[k]) n++; else break; } return n; },
+    /* 지금 보여 줄 화면 번호: 0~3 = 4단계 폼, 4 = 예약 완료 확인 화면. st.__view 로 이전 단계를 되짚는다 */
+    curStep(st) {
+      const done = AP_ORDER.filter(k => st[k]).length;
+      if (typeof st.__view === 'number') return Math.max(0, Math.min(done >= 4 ? 3 : done, st.__view));
+      return done;
+    },
     check(st) {
       const n = AP_ORDER.filter(k => st[k]).length;
       return [
@@ -256,7 +304,7 @@
         return `<div class="xp-phone ap-phone">
           <div class="xp-ph-top"><span>9:41</span><span>진료 예약</span><span>▮▮▮</span></div>
           <div class="xp-ph-body">
-            <div class="ap-confirm">
+            <div class="ap-confirm ap-step-in">
               <div class="ap-ck">✓</div>
               <b>예약이 확정되었어요</b>
               <small>예약 시간 10분 전까지 병원에 도착해 주세요</small>
@@ -272,29 +320,59 @@
           </div>
         </div>`;
       }
-      const secs = AP_ORDER.map((k, i) => {
-        const g = AP[k], done = !!st[k];
-        const prevOk = i === 0 || !!st[AP_ORDER[i - 1]];
-        const chosen = done ? (g.opts.find(o => o.id === st[k]) || {}).t : '';
-        if (prevOk) {
-          return `<div class="ap-sec ${done ? 'ok' : ''}">
-            <div class="ap-q"><b>${g.q}</b>${done ? `<em>✓ ${esc(chosen)}</em>` : ''}</div>
-            ${done ? '' : `<div class="ap-opts">${g.opts.map(o => `<button class="ap-opt" data-hit="${k}:${o.id}" onclick="XP.hit('${k}','${o.id}')"><b>${esc(o.t)}</b>${o.s ? `<small>${esc(o.s)}</small>` : ''}</button>`).join('')}</div>`}
-          </div>`;
-        }
-        return `<div class="ap-lock" role="button" tabindex="0" data-hit="lock:${k}" onclick="XP.hit('lock','${k}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}">${g.q} <span>🔒 ${esc(AP[AP_ORDER[i - 1]].label)}를 먼저 골라요</span></div>`;
-      }).join('');
-      const ready = !!st.sym;
-      return `<div class="xp-phone ap-phone">
+      const done = AP_ORDER.filter(k => st[k]).length;
+      const step = this.curStep(st);
+      const wrap = inner => `<div class="xp-phone ap-phone">
         <div class="xp-ph-top"><span>9:41</span><span>진료 예약</span><span>▮▮▮</span></div>
-        <div class="xp-ph-body">
-          <div class="ap-hosp"><span>🏥</span><div><b>하늘빛이비인후과의원</b><small>진료과 · 날짜 · 시간을 차례로 골라요</small></div></div>
-          ${secs}
-          ${ready ? `<button class="ap-submit" data-hit="submit" onclick="XP.hit('submit')">예약 완료</button>` : ''}
-        </div>
+        <div class="xp-ph-body">${inner}</div>
       </div>`;
+      if (step >= 4) {
+        const rows = AP_ORDER.map(k => `<div><span>${AP[k].label}</span><b>${esc((AP[k].opts.find(o => o.id === st[k]) || {}).t || '')}</b></div>`).join('');
+        return wrap(`<div class="ap-one ap-step-in ap-confirm-one">
+          <div class="ap-hosp"><span>🏥</span><div><b>하늘빛이비인후과의원</b><small>예약 내용을 확인하고 [예약 완료]를 눌러요</small></div></div>
+          <div class="ap-q"><b>⑤ 예약 내용이 맞나요?</b></div>
+          <div class="ap-rows ap-rows-check">${rows}</div>
+          <button class="ap-submit" data-hit="submit" onclick="XP.hit('submit')">예약 완료</button>
+          <button class="ap-back" data-hit="prev" onclick="XP.hit('prev')">← 이전 단계</button>
+        </div>`);
+      }
+      const k = AP_ORDER[step], g = AP[k];
+      const chosenId = st[k], reviewed = !!chosenId;
+      const opts = g.opts.map(o => {
+        const on = reviewed && o.id === chosenId;
+        return `<button class="ap-opt ${on ? 'on' : ''}" ${reviewed && !on ? 'disabled' : ''} data-hit="${k}:${o.id}" onclick="XP.hit('${k}','${o.id}')"><b>${esc(o.t)}</b>${o.s ? `<small>${esc(o.s)}</small>` : ''}${on ? '<i>✓</i>' : ''}</button>`;
+      }).join('');
+      const prog = `<div class="ap-prog"><span class="ap-prog-n">${step + 1}/4</span><span class="ap-dots">${AP_ORDER.map((x, i) => `<i class="${i < step ? 'on' : i === step ? 'now' : ''}"></i>`).join('')}</span><span class="ap-prog-l">${g.label}</span></div>`;
+      const foot = reviewed
+        ? `<button class="ap-next" data-hit="next" onclick="XP.hit('next')">다음 →</button>`
+        : (step > 0 ? `<button class="ap-back" data-hit="prev" onclick="XP.hit('prev')">← 이전 단계</button>` : '');
+      return wrap(`<div class="ap-one ap-step-in">
+        <div class="ap-hosp"><span>🏥</span><div><b>하늘빛이비인후과의원</b><small>진료과 · 날짜 · 시간을 차례로 골라요</small></div></div>
+        ${prog}
+        <div class="ap-sec ${reviewed ? 'ok' : ''}">
+          <div class="ap-q"><b>${g.q}</b></div>
+          <div class="ap-opts ${k === 'sym' ? 'one' : ''}">${opts}</div>
+        </div>
+        ${foot}
+      </div>`);
     },
     on(st, ev, a) {
+      if (ev === 'prev') {
+        if (st.submitted) return;
+        st.__view = Math.max(0, this.curStep(st) - 1);
+        if (window.Snd) Snd.key();
+        XP.info('이전 단계로 돌아왔어요. 고른 내용은 그대로 남아 있어요.');
+        return;
+      }
+      if (ev === 'next') {
+        if (typeof st.__view !== 'number') return;
+        const done = AP_ORDER.filter(k => st[k]).length;
+        st.__view = st.__view + 1;
+        if (st.__view >= (done >= 4 ? 4 : done)) delete st.__view;
+        if (window.Snd) Snd.tap();
+        if (done >= 4 && typeof st.__view !== 'number') XP.info('예약 내용을 확인하고 [예약 완료]를 눌러요.');
+        return;
+      }
       if (ev === 'lock') { XP.info(`${AP[a].label}를 먼저 골라요.`); return; }
       if (ev === 'submit') {
         if (!st.sym) { XP.info('증상까지 고른 뒤 [예약 완료]를 눌러요.'); return; }
@@ -309,9 +387,9 @@
       if (st[ev]) return;
       if (a === g.ok) {
         st[ev] = a;
+        if (typeof st.__view === 'number') delete st.__view;
         if (window.Snd) Snd.ding();
-        if (ev === 'sym') XP.ok(g.okMsg);
-        else XP.ok(g.okMsg);
+        XP.ok(g.okMsg);
       } else {
         XP.err(g.err);
       }

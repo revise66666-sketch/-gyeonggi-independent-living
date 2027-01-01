@@ -1490,3 +1490,104 @@ input, textarea { font-family: inherit; letter-spacing: inherit; }
   .q-scene { padding: 4px; border-radius: 14px; }
   .q-scene-img { border-radius: 9px; }
 }
+
+/* ============================================================
+   최종 마무리 · [현실감 업] + 50:50 비율 보정 (lesson-04)
+   ============================================================ */
+/* B01–B03 1인칭 마트 매대 */
+.basket-wrap { grid-template-columns: 172px minmax(0, 1fr); gap: 12px; }
+.memo-mini .mm-t { font-size: 15px; }
+.memo-mini p { font-size: 13.5px; line-height: 1.42; }
+.shelf-scene { position: relative; border-radius: 16px; overflow: hidden; border: 1.5px solid #E6D9C8; background: #C9B9A4 url(../img/step2-mart-shelf.jpg) center/cover; display: flex; flex-direction: column; justify-content: flex-end; padding: 10px; min-height: 0; }
+.shelf-scene::before { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,18,28,0) 28%, rgba(10,18,28,.52) 100%); pointer-events: none; }
+.shelf-scene .shelf-grid { position: relative; z-index: 1; flex: 1; max-height: 62%; gap: 8px; grid-auto-rows: minmax(74px, 1fr); align-content: stretch; }
+.shelf-scene .prod { background: rgba(255,255,255,.93); border-color: rgba(255,255,255,.7); box-shadow: 0 4px 12px rgba(10,20,30,.26); }
+.shelf-scene .prod.in { background: rgba(209,250,229,.96); }
+.shelf-scene .p-ic { font-size: 30px; }
+.shelf-scene .p-nm { font-size: 13.5px; }
+.shelf-scene .p-pr { font-size: 12.5px; }
+.basket-bar { padding: 10px 13px; gap: 6px; }
+.bk-top { font-size: 13.5px; }
+.bk-top b { font-size: 15.5px; }
+.bk-chip { font-size: 12.5px; padding: 4px 9px; }
+.bk-empty { font-size: 12.5px; }
+.bk-budget { font-size: 13px; }
+
+/* B04–B06 상품 클로즈업 + 빈 라벨 패널 HTML 오버레이 */
+.lens-prod { min-height: 92px; padding: 8px 4px 8px; }
+.lens-tag { font-size: 11px; }
+.lens-view.with-photo { flex: 1; min-height: 0; flex-direction: column; align-items: stretch; gap: 8px; padding: 10px; }
+.lens-photo { position: relative; flex: 1; min-height: 0; border-radius: 13px; overflow: hidden; background: #F6F1E8; display: flex; align-items: center; justify-content: center; }
+.lens-photo-in { position: relative; height: 100%; aspect-ratio: 1 / 1; max-width: 100%; }
+.lens-img { display: block; width: 100%; height: 100%; object-fit: contain; pointer-events: none; -webkit-user-drag: none; }
+.lens-tagchip { position: absolute; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; text-align: center; padding: 2px 3px; border-radius: 8px; background: rgba(255,255,255,.84); border: 2px solid var(--blue); box-shadow: 0 0 0 3px rgba(234,88,12,.15); line-height: 1.12; }
+.lens-tagchip small { font-size: 9.5px; font-weight: 800; color: #8A5A00; }
+.lens-tagchip b { font-size: clamp(11px, 1.45vw, 16px); font-weight: 800; color: #7A3606; word-break: keep-all; }
+.lens-side { flex: none; display: flex; align-items: center; gap: 10px; }
+.lens-side .lens-info { flex: 1; min-width: 0; }
+.lens-side .lens-info b { font-size: 15.5px; }
+.lens-side .lens-info small { font-size: 13px; }
+.lens-side .lens-act { min-height: 48px; font-size: 14.5px; padding: 0 16px; }
+.lens-empty { font-size: 13.5px; }
+.lens-empty .lens-ico { font-size: 42px; }
+
+/* B13 셀프 계산대 1인칭 */
+.scan-desk { position: relative; flex: 1 1 56%; min-height: 0; border-radius: 16px; overflow: hidden; border: 1.5px solid #E6D9C8; background: #C9B9A4 url(../img/step2-selfcheckout.jpg) center/cover; justify-content: flex-end; padding: 10px; gap: 8px; }
+.scan-desk::before { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,18,28,0) 40%, rgba(10,18,28,.62) 100%); pointer-events: none; }
+.scan-desk > * { position: relative; z-index: 1; }
+.scan-items { gap: 7px; }
+.scan-item { background: rgba(255,255,255,.93); box-shadow: 0 3px 10px rgba(10,20,30,.22); padding: 9px 11px; border-radius: 13px; min-height: 48px; }
+.scan-item .p-ic { font-size: 26px; }
+.scan-item .p-nm { font-size: 14px; }
+.scan-beam { background: rgba(15,20,30,.86); }
+.scan-list { flex: 1 1 44%; padding: 10px 13px; gap: 6px; }
+.scan-line { font-size: 13.5px; }
+.scan-total { font-size: 14px; padding-top: 8px; }
+.scan-total b { font-size: 20px; }
+.scan-pay { min-height: 50px; font-size: 15px; }
+
+/* B14 카드 리더기 1인칭 */
+.cardpay { position: relative; flex: 1; min-height: 0; border-radius: 16px; overflow: hidden; padding: 12px; gap: 8px; background: #23262F url(../img/step2-card-reader.jpg) center/cover; }
+.cardpay::before { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(12,16,26,.6) 0%, rgba(12,16,26,0) 30%, rgba(12,16,26,0) 52%, rgba(12,16,26,.76) 100%); pointer-events: none; }
+.cardpay > * { position: relative; z-index: 1; }
+.cardpay .cp-amt { align-self: center; background: rgba(15,22,34,.66); color: #fff; border-radius: 14px; padding: 8px 20px; backdrop-filter: blur(3px); }
+.cardpay .cp-amt small { color: rgba(255,255,255,.82); }
+.cardpay .cp-amt b { color: #fff; }
+.cardpay .cp-reader { background: transparent; padding: 0 0 2px; margin-top: auto; }
+.cardpay .cp-reader-slot { background: rgba(15,22,34,.86); }
+.cardpay .cp-hint { color: #fff; background: rgba(15,22,34,.66); border-radius: 99px; padding: 6px 14px; align-self: center; }
+.cardpay .cp-card { width: 136px; height: 86px; font-size: 14px; }
+.cardpay .cp-methods { margin-top: auto; }
+.cardpay .cp-method { background: rgba(255,255,255,.95); }
+.cardpay .cp-back { align-self: center; background: rgba(15,22,34,.68); color: #fff; border-radius: 99px; padding: 0 16px; min-height: 38px; margin-top: 0; }
+.cardpay .cp-wait { margin-top: auto; background: rgba(15,22,34,.72); color: #fff; border-radius: 14px; }
+.cardpay .cp-ok { margin-top: auto; background: rgba(240,253,244,.96); }
+.cardpay .btn.cp-fin { min-height: 50px; font-size: 15px; }
+
+@media (max-width: 860px) {
+  .basket-wrap { grid-template-columns: 1fr; }
+  .shelf-scene { flex: none; min-height: 330px; }
+  .shelf-scene .shelf-grid { flex: none; max-height: none; grid-auto-rows: minmax(78px, auto); }
+  .lens-view.with-photo { flex: none; }
+  .lens-photo { flex: none; height: 250px; }
+  .scan-desk { flex: none; min-height: 330px; }
+  .scan-list { flex: none; }
+  .cardpay { flex: none; min-height: 430px; }
+}
+.memo-mini { align-self: center; }
+.scan-list .scan-pay { margin-top: auto; }
+
+/* ============================================================
+   최종 마무리 · 50:50 비례 보정 — 2단계 '할 일' 카드(왼쪽 패널)
+   (예전 440px 좁은 독 때의 빈 여백을 없애고, 내용 높이에 맞춰 가운데 정렬)
+   ============================================================ */
+@media (min-width: 900px) {
+  .sv-opts { justify-content: center; }
+  .s2-card { flex: none; min-height: 0; padding: 18px 20px; gap: 11px; border-radius: 22px; }
+  .s2-prog b { font-size: 14.5px; }
+  .s2-prog span { font-size: 14px; padding: 3px 10px; }
+  .s2-list { gap: 11px; }
+  .s2-list li { font-size: 17.5px; gap: 12px; line-height: 1.35; }
+  .s2-list li i { width: 30px; height: 30px; font-size: 15.5px; border-radius: 9px; }
+  .s2-tip { margin-top: 2px; padding-top: 11px; font-size: 14px; border-top: 1.5px dashed var(--line); }
+}

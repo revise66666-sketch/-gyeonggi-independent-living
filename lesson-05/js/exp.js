@@ -86,12 +86,14 @@ window.XP = {
     const H = this.H; if (!H || !H.def) return '';
     const d = H.def, st = H.st, done = !!st.__done;
     const hint = typeof d.hint === 'function' ? d.hint(st) : d.hint;
-    return `<div class="xp ${done ? 'is-done' : ''}" data-xp="${H.id}">
+    const sc = d.scene;
+    const strip = sc ? `<div class="xp-strip"><img src="${esc(sc.src)}" alt="${esc(sc.alt || '')}" decoding="async"><span>${esc(sc.cap || '')}</span></div>` : '';
+    return `<div class="xp ${done ? 'is-done' : ''} ${sc ? 'has-scene' : ''}" data-xp="${H.id}">
       <div class="xp-head">
         <span class="xp-ico">${d.icon || '🏥'}</span>
         <div class="xp-ht"><b>${esc(d.title)}</b>${hint ? `<small>${esc(hint)}</small>` : ''}</div>
       </div>
-      <div class="xp-body">${d.html(st)}</div>
+      <div class="xp-body">${strip}${d.html(st)}</div>
       ${done ? `<div class="xp-fin"><span>✓</span> ${esc(st.__doneMsg || d.doneMsg || '완료!')}</div>` : ''}
     </div>`;
   },

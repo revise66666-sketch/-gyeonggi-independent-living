@@ -544,3 +544,28 @@
   .tc-types { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .teacher-tip { font-size: 11px; }
 }
+
+/* ============================================================
+   최종 마무리 · 50:50 비례 보정 (lesson-09)
+   ============================================================ */
+@media (min-width: 900px) {
+  .exp-head { padding: 11px 15px; }
+  .exp-head .eh-t { font-size: 17px; }
+  .exp-react { padding: 10px 14px 0; }
+  .exp-body { padding: 12px 15px 14px; gap: 10px; }
+  .exp-body > :first-child { margin-top: auto; }
+  .exp-body > :last-child { margin-bottom: auto; }
+  .st-lead { font-size: 14px; }
+  .cl-step { gap: 11px; }
+  .cl-grid { gap: 12px; }
+  .cl-name { font-size: 14.5px; }
+  .cl-sub { font-size: 12px; }
+  .cl-mag { width: 38px; height: 38px; font-size: 20px; }
+  .cl-foot, .fl-foot { font-size: 13px; }
+  .fl-step .flip { height: 168px; }
+  .flip-front .ff-face { font-size: 36px; }
+  .flip-front .ff-who { font-size: 12.5px; }
+  .flip-front .ff-outer { font-size: 12.5px; }
+  .flip-back .fb-t { font-size: 12.8px; }
+  .dropzone { min-height: 60px; font-size: 13.5px; }
+}

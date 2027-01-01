@@ -41,6 +41,27 @@ function sitSceneHtml(s) {
   return `<img class="q-scene-img" src="${sc.src}" alt="${esc(sc.alt)}" decoding="async">`;
 }
 
+/* [현실감 업] 학교 미니 배치도(step2-school-map.png 1400×950) — manifest.overlay.locations 좌표 %
+   · 지도 속 장소 박스의 윗면 중앙에 짧은 이름표를 얹는다(겹침 없게) */
+const SMAP_SITS = { S13: 1, S15: 1 };
+const SMAP_LABELS = [
+  { cx: 25.71, top: 46.6, t: '교실' },
+  { cx: 33.75, top: 41.2, t: '계단' },
+  { cx: 38.21, top: 58.2, t: '젖은 복도' },
+  { cx: 49.64, top: 38.9, t: '함수실' },
+  { cx: 50.4, top: 52.4, t: '경사로' },
+  { cx: 54.29, top: 19.6, t: '2층 연결 통로' },
+  { cx: 79.29, top: 25.2, t: '체육관' },
+  { cx: 83.57, top: 56.6, t: '옆문·경사로' },
+  { cx: 35.36, top: 74.8, t: '정문 (공사 중)' },
+];
+function schoolMapHtml() {
+  return `<div class="smap-wrap"><div class="smap" role="img" aria-label="학교 미니 배치도 — 교실, 계단, 젖은 복도, 함수실, 경사로, 2층 연결 통로, 체육관, 옆문·경사로, 공사 중인 정문">
+    <img class="smap-img" src="img/step2-school-map.png" alt="학교 캠퍼스 미니 배치도" draggable="false">
+    ${SMAP_LABELS.map(l => `<span class="smap-lb" style="left:${l.cx}%;top:${l.top}%">${l.t}</span>`).join('')}
+  </div></div>`;
+}
+
 const SIT = {
   sit: null, idx: 0, step: 1, finished: false, wrongCount: 0,
   stage: null, E: null, A: null, timers: [], _drag: null, _bound: false,
@@ -565,6 +586,7 @@ const SIT = {
 
     let html = this.head(E.icon || '🗺️', E.title, E.sub);
     if (E.variant === 'path') {
+      if (SMAP_SITS[this.sit.id]) html += schoolMapHtml();
       html += `<div class="xp-map">
         <div class="xp-mstart"><span>${E.start.ic}</span><b>${esc(E.start.t)}</b><small>출발</small></div>
         <div class="xp-mpath">${E.slots.map((sl, si) => {
@@ -580,6 +602,7 @@ const SIT = {
       </div>`;
     } else {
       html += `<div class="xp-q">${esc(E.q)}</div>`;
+      if (SMAP_SITS[this.sit.id]) html += schoolMapHtml();
       html += `<div class="xp-track ${n > 3 ? 'many' : ''}">
         ${E.slots.map((sl, si) => {
           const cid = A.slots[si], c = cid ? cardOf(cid) : null;

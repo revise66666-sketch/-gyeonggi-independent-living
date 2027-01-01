@@ -1094,3 +1094,18 @@ input, textarea { font-family: inherit; letter-spacing: inherit; }
   .q-scene { padding: 4px; border-radius: 14px; }
   .q-scene-img { border-radius: 9px; }
 }
+
+/* ============================================================
+   최종 마무리 · 50:50 비례 보정 — 2단계 '할 일' 카드(왼쪽 패널)
+   (예전 440px 좁은 독 때의 빈 여백을 없애고, 내용 높이에 맞춰 가운데 정렬)
+   ============================================================ */
+@media (min-width: 900px) {
+  .sv-opts { justify-content: center; }
+  .s2-card { flex: none; min-height: 0; padding: 18px 20px; gap: 11px; border-radius: 22px; }
+  .s2-prog b { font-size: 14.5px; }
+  .s2-prog span { font-size: 14px; padding: 3px 10px; }
+  .s2-list { gap: 11px; }
+  .s2-list li { font-size: 17.5px; gap: 12px; line-height: 1.35; }
+  .s2-list li i { width: 30px; height: 30px; font-size: 15.5px; border-radius: 9px; }
+  .s2-tip { margin-top: 2px; padding-top: 11px; font-size: 14px; border-top: 1.5px dashed var(--line); }
+}

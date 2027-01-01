@@ -20,6 +20,7 @@
 
   XP.reg('S07', {
     icon: '🪪', title: '신분증 인식대 — 본인 확인', hint: '카드를 눌렀다가 인식대를 누르거나, 카드를 인식대에 끌어다 놓아요',
+    scene: { src: 'img/step2-reception.jpg', alt: '1인칭 병원 접수 창구 — 데스크 너머 접수 직원과 카운터 위 신분증 인식기', cap: '🏥 접수 창구 — 신분증을 인식기에 대요' },
     note: '🖱️ 카드를 인식대에 끌어다 놓거나 눌러서 스캔해요', lockHint: '1단계 정답을 고르면 인식대가 열려요',
     init() { return { sel: null, scanned: {}, res: null }; },
     check(st) {
@@ -87,6 +88,7 @@
 
   XP.reg('S08', {
     icon: '🪪', title: '본인확인 창구 — 예외일까요, 스캔일까요?', hint: '환자 카드를 눌러 알맞은 곳(예외 / 스캔대)으로 보내요',
+    scene: { src: 'img/step2-reception.jpg', alt: '1인칭 병원 접수 창구 — 데스크 너머 접수 직원과 카운터 위 신분증 인식기', cap: '🏥 접수 창구 — 예외면 바로 접수, 아니면 신분증 스캔' },
     note: '🖱️ 환자 카드를 알맞은 곳으로 끌어다 놓거나 눌러요', lockHint: '1단계 정답을 고르면 창구가 열려요',
     init() { return { sel: null, placed: {} }; },
     check(st) {
@@ -376,6 +378,7 @@
 
   XP.reg('S12', {
     icon: '🗣️', title: '진료실 — 순서대로 말하기', hint: '아픈 곳 → 어떻게 → 언제부터 → 얼마나 심한지 차례로 말해요',
+    scene: { src: 'img/step2-clinic-room.jpg', alt: '1인칭 진료실 — 책상 너머 의사 선생님, 모니터·청진기·문진표', cap: '🩺 진료실 — 의사 선생님께 증상을 말해요' },
     note: '💬 말하기 카드를 직접 눌러요', lockHint: '1단계 정답을 고르면 진료실이 열려요',
     init() { return { said: [] }; },
     check(st) {

@@ -688,3 +688,129 @@
   .wt-msg { font-size: 13px; }
   .wt-btn { min-height: 42px; font-size: 12.5px; }
 }
+
+/* ============================================================
+   최종 마무리 · [전환] + [현실감 업] + 50:50 비율 보정 (lesson-05)
+   ============================================================ */
+/* ---------- S01~S03 단계 A(몸 그림) / 단계 B(2층 배치도) 전환 ---------- */
+.bm-pick { max-width: 600px; }
+.bm-stage { flex: 1; min-height: 0; justify-content: center; }
+.bm-step-in { animation: bmStepIn .3s cubic-bezier(.2,.9,.3,1) both; }
+@keyframes bmStepIn { from { opacity: 0; transform: translateX(20px); } to { opacity: 1; transform: none; } }
+.bm-bhead { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.bm-back { flex: none; min-height: 36px; padding: 0 12px; border-radius: 99px; background: #fff; border: 1.5px solid var(--em-line); color: var(--em-d); font-size: 12.5px; font-weight: 800; box-shadow: 0 2px 6px rgba(3,105,161,.1); }
+.bm-back:hover { border-color: var(--em); }
+.bm-back:active { transform: scale(.97); }
+.bm-backbar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 8px 11px; border-radius: 13px; background: #FFF7E8; border: 1.5px solid #FCD34D; font-size: 12px; font-weight: 800; color: #7C2D12; line-height: 1.35; }
+.bm-backbar span { flex: 1 1 180px; min-width: 0; }
+.bm-backto { flex: none; min-height: 34px; padding: 0 12px; border-radius: 99px; background: var(--em-d); color: #fff; font-size: 12px; font-weight: 800; }
+
+.fl-corridor { position: relative; flex: none; height: clamp(56px, 11vh, 82px); border-radius: 14px; overflow: hidden; border: 1.5px solid #CFE0EF; box-shadow: 0 4px 12px rgba(16,40,70,.1); }
+.fl-corridor img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 46%; }
+.fl-corridor span { position: absolute; left: 8px; bottom: 8px; background: rgba(8,26,44,.72); color: #fff; font-size: 11.5px; font-weight: 800; border-radius: 99px; padding: 3px 10px; }
+
+.fm-map { position: relative; width: 100%; aspect-ratio: 1400 / 950; margin: auto 0; border-radius: 16px; overflow: hidden; background: #F4F1E6; border: 1.5px solid #DCE6EF; box-shadow: 0 6px 16px rgba(16,40,70,.12); }
+.fm-img { display: block; width: 100%; height: 100%; object-fit: fill; pointer-events: none; user-select: none; -webkit-user-drag: none; }
+.fm-corr { position: absolute; display: grid; place-items: center; font-size: 11.5px; font-weight: 800; letter-spacing: .32em; color: rgba(96,74,44,.78); text-shadow: 0 1px 0 rgba(255,255,255,.7); pointer-events: none; }
+.fm-fac { position: absolute; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; font-size: 10.5px; font-weight: 800; color: #6B7B8A; line-height: 1.15; background: rgba(255,255,255,.42); border: 1.5px dashed rgba(107,123,138,.38); border-radius: 9px; pointer-events: none; padding: 2px; word-break: keep-all; }
+.fm-fac small { font-size: 8.5px; font-weight: 700; color: #7E8C99; }
+.fm-dept { position: absolute; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 4px 3px; border-radius: 12px; background: rgba(255,255,255,.86); border: 2px solid rgba(3,105,161,.32); box-shadow: 0 3px 10px rgba(10,40,70,.16); color: #103B5C; text-align: center; line-height: 1.15; transition: transform .12s ease, border-color .15s ease, background .15s ease, box-shadow .15s ease; }
+.fm-dept small { font-size: 10px; font-weight: 800; color: #5A7288; letter-spacing: -.01em; }
+.fm-dept b { font-size: clamp(10px, 1.3vw, 14px); font-weight: 800; letter-spacing: -.03em; word-break: keep-all; }
+.fm-dept:hover { border-color: var(--em-d); background: #fff; box-shadow: 0 4px 14px rgba(3,105,161,.28); transform: translateY(-1px); }
+.fm-dept:active { transform: scale(.97); }
+.fm-dept.on { background: #D6F0FF; border-color: var(--em-d); box-shadow: 0 0 0 3px rgba(14,165,233,.28); }
+.fm-dept em, .fm-dept i { position: absolute; right: 5px; top: 5px; width: 19px; height: 19px; border-radius: 50%; background: var(--em-d); color: #fff; font-style: normal; font-size: 11px; font-weight: 800; display: grid; place-items: center; box-shadow: 0 1px 4px rgba(3,105,161,.4); }
+
+/* ---------- S04 앱 예약 — 한 단계씩 화면 전환 (휴대폰 전체 높이) ---------- */
+.ap-phone { flex: 1 1 auto; width: 100%; max-width: 470px; margin: 0 auto; min-height: 0; }
+.ap-phone .xp-ph-body { flex: 1; min-height: 0; gap: 9px; }
+.ap-step-in { animation: apStepIn .26s cubic-bezier(.2,.9,.3,1) both; }
+@keyframes apStepIn { from { opacity: 0; transform: translateX(18px); } to { opacity: 1; transform: none; } }
+.ap-one { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 9px; }
+.ap-prog { display: flex; align-items: center; gap: 8px; }
+.ap-prog-n { font-size: 12px; font-weight: 800; color: #fff; background: var(--em-d); border-radius: 99px; padding: 2px 9px; }
+.ap-prog-l { margin-left: auto; font-size: 12px; font-weight: 800; color: var(--em-d); background: var(--em-s); border-radius: 99px; padding: 2px 9px; }
+.ap-dots { display: flex; gap: 4px; }
+.ap-dots i { width: 22px; height: 6px; border-radius: 99px; background: #D5E3EF; }
+.ap-dots i.on { background: var(--em); }
+.ap-dots i.now { background: var(--em-d); }
+.ap-sec { flex: 1; min-height: 0; padding: 12px 12px 13px; gap: 10px; }
+.ap-sec .ap-q b { font-size: 15px; }
+.ap-opts { flex: 1; min-height: 0; gap: 8px; grid-auto-rows: minmax(0, 1fr); }
+.ap-opts.one { grid-template-columns: 1fr; }
+.ap-opt { position: relative; min-height: 58px; padding: 10px 12px; border-radius: 13px; border-width: 2px; justify-content: center; }
+.ap-opt b { font-size: 14.5px; }
+.ap-opt small { font-size: 11.5px; }
+.ap-opt.on { border-color: var(--em); background: var(--em-s); }
+.ap-opt[disabled] { opacity: .42; cursor: default; }
+.ap-opt i { position: absolute; right: 9px; top: 50%; transform: translateY(-50%); width: 20px; height: 20px; border-radius: 50%; background: var(--em-d); color: #fff; font-style: normal; font-size: 12px; display: grid; place-items: center; font-weight: 800; }
+.ap-next { width: 100%; min-height: 48px; border-radius: 14px; background: var(--em-d); color: #fff; font-size: 15px; font-weight: 800; box-shadow: 0 5px 14px rgba(3,105,161,.22); }
+.ap-next:active { transform: scale(.98); }
+.ap-back { width: 100%; min-height: 44px; border-radius: 13px; background: #fff; color: var(--em-d); font-size: 13.5px; font-weight: 800; border: 1.5px solid var(--em-line); }
+.ap-back:active { transform: scale(.98); }
+.ap-rows-check { margin-top: 0; flex: none; }
+.ap-rows-check > div { padding: 11px 0; }
+.ap-rows-check span { font-size: 12.5px; }
+.ap-rows-check b { font-size: 14.5px; }
+.ap-confirm-one .ap-submit { margin-top: auto; }
+.ap-confirm-one .ap-q b { font-size: 15px; }
+
+/* ---------- [현실감 업] 1인칭 현장 장면 띠 + 보드 확대 (S07 · S08 · S12) ---------- */
+.xp-strip { position: relative; flex: none; height: clamp(100px, 16.5vh, 136px); border-radius: 15px; overflow: hidden; border: 1.5px solid #CFE0EF; box-shadow: 0 4px 12px rgba(16,40,70,.12); background: #DCE8F2; }
+.xp-strip img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 40%; }
+.xp-strip::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 52%, rgba(8,26,44,.4)); pointer-events: none; }
+.xp-strip span { position: absolute; left: 9px; bottom: 9px; z-index: 1; background: rgba(8,26,44,.72); color: #fff; font-size: 12px; font-weight: 800; border-radius: 99px; padding: 4px 11px; }
+.xp.has-scene .xp-body { gap: 10px; }
+.xp.has-scene .xp-body > * { flex-shrink: 0; }
+/* S07 */
+.xp.has-scene .scan-zone { min-height: 100px; padding: 12px 13px; }
+.xp.has-scene .scan-top b { font-size: 14.5px; }
+.xp.has-scene .scan-st { font-size: 13.5px; }
+.xp.has-scene .id-tray { flex: 1 1 auto; min-height: 0; gap: 8px; grid-auto-rows: minmax(0, 1fr); }
+.xp.has-scene .id-card { min-height: 62px; padding: 10px 11px; gap: 10px; border-radius: 15px; }
+.xp.has-scene .id-ic { width: 44px; height: 44px; border-radius: 12px; font-size: 23px; }
+.xp.has-scene .id-tx b { font-size: 14.5px; }
+.xp.has-scene .id-tx small { font-size: 11.5px; }
+/* S08 */
+.xp.has-scene .ex-zone { min-height: 118px; padding: 10px 11px 11px; }
+.xp.has-scene .ex-zone b { font-size: 14px; }
+.xp.has-scene .ex-zone small { font-size: 11.5px; }
+.xp.has-scene .ex-pill { font-size: 12px; padding: 4px 8px; }
+.xp.has-scene .ex-queue { flex: 1 1 auto; min-height: 0; gap: 7px; }
+.xp.has-scene .ex-cards { flex: 1 1 auto; min-height: 0; gap: 6px; }
+.xp.has-scene .ex-card { flex: 1 1 0; min-height: 46px; padding: 7px 12px; }
+.xp.has-scene .ex-card span { font-size: 23px; }
+.xp.has-scene .ex-card b { font-size: 14.5px; }
+/* S12 */
+.xp.has-scene .tk-chat { flex: 0 0 auto; padding: 12px; gap: 9px; min-height: 138px; }
+.xp.has-scene .tk-doc img { width: 58px; height: 58px; border-radius: 16px; }
+.xp.has-scene .tk-bub b { font-size: 12px; }
+.xp.has-scene .tk-bub span { font-size: 14px; }
+.xp.has-scene .tk-me span { font-size: 14px; }
+.xp.has-scene .tk-tray { flex: 1 1 auto; min-height: 0; gap: 8px; }
+.xp.has-scene .tk-cards { flex: 1 1 auto; min-height: 0; gap: 7px; }
+.xp.has-scene .tk-card { flex: 1 1 0; min-height: 50px; justify-content: center; padding: 8px 13px; }
+.xp.has-scene .tk-card small { font-size: 11.5px; }
+.xp.has-scene .tk-card b { font-size: 14.5px; }
+
+@media (max-width: 860px) {
+  .bm-pick { max-width: 100%; }
+  .fm-dept { border-radius: 8px; padding: 2px 1px; border-width: 1.5px; }
+  .fm-dept b { font-size: 9.5px; }
+  .fm-dept small { font-size: 7.5px; }
+  .fm-dept i { width: 14px; height: 14px; font-size: 9px; right: 2px; top: 2px; }
+  .fm-fac { font-size: 7.5px; border-width: 1px; border-radius: 6px; }
+  .fm-fac small { font-size: 6.5px; }
+  .fm-corr { font-size: 8px; letter-spacing: .2em; }
+  .fl-corridor { height: 84px; }
+  .ap-phone { flex: none; max-width: 100%; }
+  .ap-one { flex: none; }
+  .ap-opts { flex: none; grid-auto-rows: auto; }
+  .ap-opt { min-height: 54px; }
+  .ap-sec { flex: none; }
+  .xp-strip { height: 118px; }
+  .xp.has-scene .id-tray, .xp.has-scene .ex-queue, .xp.has-scene .ex-cards, .xp.has-scene .tk-tray, .xp.has-scene .tk-cards { flex: none; }
+  .xp.has-scene .ex-card, .xp.has-scene .tk-card { flex: none; min-height: 52px; }
+  .xp.has-scene .id-tray { grid-auto-rows: auto; }
+}

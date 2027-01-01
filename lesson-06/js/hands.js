@@ -753,7 +753,12 @@ window.HANDS = {
         </button>`;
     }).join('');
     const cols = Math.min((ph.bins || []).length, kind === 'bin' ? 3 : 2);
+    /* [현실감 업] 1인칭 현장 장면 — 약국 카운터 폐의약품 수거함 / 집 냉장고·서랍 */
+    const scene = kind === 'bin'
+      ? `<div class="hb-scene"><img src="img/step2-pharmacy-bin.jpg" alt="약국 카운터 위 초록색 폐의약품 수거함과 약사" decoding="async"><span>💊 약국 카운터 — 폐의약품 수거함</span></div>`
+      : `<div class="hb-scene"><img src="img/step2-med-storage.jpg" alt="집 주방 — 문이 열린 냉장고와 열린 서랍" decoding="async"><span>🧊 집 — 약을 보관하는 곳</span></div>`;
     return `${this.head(kind === 'bin' ? '🗑️' : '🧊', ph.title || (kind === 'bin' ? '남은 약 버리기' : '약 보관하는 곳'), kind === 'bin' ? '약국 폐의약품 수거함에 넣어요' : '약봉투에 적힌 보관법대로')}
+      ${scene}
       <div class="hs-guide">${this.esc(guide)}</div>
       <div class="hb-items">${items}</div>
       <div class="hb-bins" style="grid-template-columns:repeat(${cols},minmax(0,1fr))">${bins}</div>`;

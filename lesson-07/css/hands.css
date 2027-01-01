@@ -321,3 +321,59 @@
   .fct-tray { flex-direction: column; }
   .fct-plus { align-self: center; }
 }
+
+/* ============================================================
+   최종 마무리 · [현실감 업] 눈맞춤 + [전환] S304 3단계 + 50:50 보정
+   ============================================================ */
+/* ---------- [현실감 업] 눈맞춤 S101~S103 — 1인칭 얼굴 클로즈업 ---------- */
+.hnd-eye-hero { flex-direction: column; align-items: stretch; gap: 0; padding: 0; overflow: hidden; border-radius: 20px; border: 2px solid #E9DFFB; background: #fff; }
+.hnd-eye-pic { position: relative; display: block; width: 100%; height: clamp(220px, 47vh, 396px); padding: 0; margin: 0; border: 0; background: #EDE7F7; overflow: hidden; }
+.hnd-eye-pic.tap { cursor: pointer; }
+.hnd-eye-img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 24%; pointer-events: none; -webkit-user-drag: none; transition: transform .25s ease; }
+.hnd-eye-pic.tap:hover .hnd-eye-img { transform: scale(1.025); }
+.hnd-eye-pic::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(20,10,50,0) 58%, rgba(20,10,50,.5)); pointer-events: none; }
+.hnd-eye-pic.tap.ready::before { content: ''; position: absolute; inset: 9px; border-radius: 15px; border: 3px solid rgba(255,255,255,.82); z-index: 2; animation: eyeRing 1.4s ease-in-out infinite; pointer-events: none; }
+@keyframes eyeRing { 0%, 100% { box-shadow: 0 0 0 0 rgba(255,255,255,.55); } 50% { box-shadow: 0 0 0 7px rgba(255,255,255,0); } }
+.hnd-eye-face { position: absolute; right: 12px; bottom: 12px; z-index: 2; font-size: 34px; line-height: 1; filter: drop-shadow(0 3px 6px rgba(0,0,0,.4)); }
+.hnd-eye-hint { position: absolute; left: 10px; bottom: 13px; z-index: 2; background: rgba(76,29,149,.88); color: #fff; font-size: 12.5px; font-weight: 800; border-radius: 99px; padding: 5px 12px; }
+.hnd-eye-hint.wait { background: rgba(80,80,95,.82); }
+.hnd-eye-hero .hnd-pin { padding: 9px 13px 11px; }
+.hnd-eye-hero .hnd-line { font-size: 14px; }
+
+/* ---------- [전환] S304 — ① 쉬기 카드 → ② 쉬운 것 먼저 → ③ 기능 질문 ---------- */
+.step-in { animation: hndStepIn .28s cubic-bezier(.2,.9,.3,1) both; }
+@keyframes hndStepIn { from { opacity: 0; transform: translateX(18px); } to { opacity: 1; transform: none; } }
+.eb7-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
+.eb7-steps { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+.eb7-step { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 800; color: var(--muted); background: var(--fill); border-radius: 99px; padding: 3px 9px 3px 4px; white-space: nowrap; }
+.eb7-step i { width: 17px; height: 17px; border-radius: 50%; background: #D9D2E8; color: #fff; font-style: normal; font-size: 10px; display: grid; place-items: center; }
+.eb7-step.now { background: var(--em-d); color: #fff; }
+.eb7-step.now i { background: #fff; color: var(--em-d); }
+.eb7-step.done { background: #D9F3E4; color: #0E6B3E; }
+.eb7-step.done i { background: #16A34A; }
+.eb7-steps em { font-style: normal; color: #C6BDD8; font-size: 11px; }
+.eb7-navs { display: flex; gap: 5px; margin-left: auto; }
+.eb7-nav { min-height: 36px; padding: 0 11px; border-radius: 99px; font-size: 12px; font-weight: 800; border: 1.5px solid var(--em-m); background: #fff; color: var(--em-dd); white-space: nowrap; }
+.eb7-nav.next { background: var(--em-d); border-color: var(--em-d); color: #fff; }
+.eb7-nav:active { transform: scale(.97); }
+.ebp-stage { flex: 1; min-height: 0; }
+.ebp-stage .eb7-card { flex: 1; min-height: 0; justify-content: center; gap: 10px; padding: 14px 14px 16px; }
+.ebp-stage .eb7-tt { font-size: 15px; }
+.ebp-stage .eb7-hint { font-size: 12.5px; }
+.ebp-stage .bc-cardbtn, .ebp-stage .bc-cardstatic { padding: 14px 14px; gap: 12px; }
+.ebp-stage .bc-ic { font-size: 30px; }
+.ebp-stage .bc-tx b { font-size: 18px; }
+.ebp-stage .bc-tx small { font-size: 12.5px; }
+.ebp-stage .eb7-main { min-height: 54px; font-size: 15px; }
+.ebp-stage .ts-chips { gap: 9px; flex: 1; align-content: stretch; grid-auto-rows: minmax(0, 1fr); }
+.ebp-stage .ts-chip { min-height: 58px; padding: 11px 12px; gap: 9px; }
+.ebp-stage .ts-chip em { font-size: 24px; }
+.ebp-stage .ts-chip span { font-size: 14px; }
+.ebp-stage .ts-msg { font-size: 12.5px; }
+
+@media (max-width: 860px) {
+  .hnd-eye-pic { height: min(50vh, 330px); }
+  .ebp-stage { flex: none; }
+  .ebp-stage .eb7-card { flex: none; }
+  .ebp-stage .ts-chips { grid-auto-rows: auto; }
+}

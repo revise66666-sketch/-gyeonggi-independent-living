@@ -9,6 +9,10 @@
    ============================================================ */
 'use strict';
 
+/* [현실감 업] 눈맞춤 S101~S103 — 1인칭 상대 얼굴 클로즈업 3D 포트레이트 */
+const EYE_IMG = { S101: 'img/step2-eye-1.jpg', S102: 'img/step2-eye-2.jpg', S103: 'img/step2-eye-3.jpg' };
+const EYE_ALT = { S101: '조리사 선생님 얼굴 클로즈업', S102: '서하 얼굴 클로즈업', S103: '담임 선생님 얼굴 클로즈업' };
+
 const HANDS = {
   H: null, _timers: [], _ints: [],
 
@@ -193,6 +197,22 @@ const HANDS = {
   personHtml(H) {
     const bd = H.bd, sp = H.sp;
     const tap = sp.type === 'eye' && !H.t.eyeDone;
+    const eyeSrc = sp.type === 'eye' ? EYE_IMG[H.sit.id] : null;
+    if (eyeSrc) {
+      /* [현실감 업] 눈맞춤 S101~S103 — 60px 썸네일 대신 화면을 채우는 1인칭 얼굴 클로즈업 */
+      const ready = H.t.eyeReady;
+      const inner = `<img class="hnd-eye-img" src="${eyeSrc}" alt="${esc(EYE_ALT[H.sit.id] || (bd.who + ' 얼굴 클로즈업'))}" draggable="false"><span class="hnd-eye-face">${esc(H.face)}</span>${tap ? `<span class="hnd-eye-hint ${ready ? '' : 'wait'}">${ready ? '👆 얼굴을 눌러 눈을 맞춰요' : '⏳ 잠시 기다려요…'}</span>` : ''}`;
+      const pic = tap
+        ? `<button class="hnd-eye-pic tap ${ready ? 'ready' : ''}" onclick="HANDS.eyeTap()" aria-label="${esc(bd.who)}와 눈 맞추기">${inner}</button>`
+        : `<div class="hnd-eye-pic">${inner}</div>`;
+      return `<div class="hnd-person hnd-eye-hero ${H.tone === 'bad' ? 'bad' : H.tone === 'good' ? 'good' : ''}">
+        ${pic}
+        <div class="hnd-pin">
+          <div class="hnd-who"><b>${esc(bd.who)}</b><small>${esc(bd.role || '')}</small><span class="hnd-flabel">${esc(H.faceLabel || '')}</span></div>
+          <div class="hnd-line">${esc(H.line || '')}</div>
+        </div>
+      </div>`;
+    }
     const inner = `<img class="hnd-pt" src="${esc(bd.pt)}" alt="${esc(bd.who)} 3D 얼굴"><span class="hnd-face">${esc(H.face)}</span>`;
     const ptEl = tap
       ? `<button class="hnd-pt-wrap tap ${H.t.eyeReady ? 'ready' : ''}" onclick="HANDS.eyeTap()" aria-label="${esc(bd.who)}와 눈 맞추기">${inner}</button>`
@@ -864,15 +884,34 @@ const HANDS = {
     const sp = H.sp, t = H.t;
     const slots = sp.slots || [];
     const allPicked = t.slotI >= slots.length;
-    let h = `<div class="hnd-cue">${esc(sp.cue || '')}</div>`;
-    if (sp.ebp) h += this.ebpHtml(H);
-    h += `<div class="fct-abc">${(sp.scene || []).map((c, i) => `<div class="fct-cut k-${c.k}"><span class="fct-tag">${esc(c.tag)}</span><em>${c.e}</em><p>${esc(c.t)}</p></div>${i < sp.scene.length - 1 ? '<i class="fct-ar" aria-hidden="true">→</i>' : ''}`).join('')}</div>`;
+    /* S304 — [전환] 3단계: ① 쉬기 카드 → ② 쉬운 것 먼저 4단계 → ③ 기능 질문 */
+    if (sp.ebp) {
+      const step = this.ebpStep(H), natural = this.ebpNature(H);
+      const head = this.ebpHeadHtml(H, step, natural);
+      if (step === 1) {
+        return `<div class="hnd-stage fct ebp-stage ebp-s1 step-in">${head}<div class="hnd-cue"><b>먼저</b> 학습지가 너무 어려워 지쳤어요. ‘잠깐 쉬어요’ 카드를 선생님께 보여 드려요.</div>${this.ebpHtml(H, 'bc')}</div>`;
+      }
+      if (step === 2) {
+        return `<div class="hnd-stage fct ebp-stage ebp-s2 step-in">${head}<div class="hnd-cue"><b>이어서</b> 2분 쉬고 왔어요! 쉬운 것부터 1→4 순서로 차근차근 해 봐요.</div>${this.ebpHtml(H, 'ts')}</div>`;
+      }
+      let h3 = `${head}<div class="hnd-cue">${esc(sp.cue || '')}</div>`;
+      const body3 = this.fctBodyHtml(H);
+      return `<div class="hnd-stage fct ebp-stage ebp-s3 step-in">${h3}${body3}</div>`;
+    }
+    return `<div class="hnd-stage fct"><div class="hnd-cue">${esc(sp.cue || '')}</div>${this.fctBodyHtml(H)}</div>`;
+  },
+  /* 기능 질문 단계(③) 본문 — 기존 fct 로직 그대로 */
+  fctBodyHtml(H) {
+    const sp = H.sp, t = H.t;
+    const slots = sp.slots || [];
+    const allPicked = t.slotI >= slots.length;
+    let h = `<div class="fct-abc">${(sp.scene || []).map((c, i) => `<div class="fct-cut k-${c.k}"><span class="fct-tag">${esc(c.tag)}</span><em>${c.e}</em><p>${esc(c.t)}</p></div>${i < sp.scene.length - 1 ? '<i class="fct-ar" aria-hidden="true">→</i>' : ''}`).join('')}</div>`;
 
     /* ① 기능 고르기 */
     if (!t.func) {
       h += `<div class="fct-q"><span>1</span>${esc(sp.funcQ || '이 행동은 무엇을 바랐던 ‘신호’였을까요?')}</div>
         <div class="fct-funcs">${(sp.funcs || []).map(f => `<button class="fct-func ${t.funcWrong === f.id ? 'wrong' : ''}" onclick="HANDS.fctFunc('${f.id}')"><span class="ff-e">${f.e}</span><b>${esc(f.t)}</b></button>`).join('')}</div>`;
-      return `<div class="hnd-stage fct">${h}</div>`;
+      return h;
     }
 
     /* ② 대체 말하기 3칸 조립 */
@@ -887,7 +926,7 @@ const HANDS = {
       h += `<div class="fct-tray">${tray}</div>${card}
         <div class="fct-q"><span>2</span>[${esc(sl.label)}] 칸에 알맞은 말을 골라요 <em>${t.slotI + 1}/${slots.length}</em></div>
         <div class="fct-chips">${sl.chips.map((c, i) => `<button class="hnd-bub fct-chip ${t.chipWrong === i ? 'wrong' : ''}" onclick="HANDS.fctChip(${i})"><span class="hnd-bub-ico">💬</span><span>${esc(c.t)}</span></button>`).join('')}</div>`;
-      return `<div class="hnd-stage fct">${h}</div>`;
+      return h;
     }
 
     /* ③ 🔊 말로 전하기 */
@@ -895,7 +934,7 @@ const HANDS = {
       h += `<div class="fct-tray done">${tray}</div>${card}
         <div class="fct-sayline">“${esc(sp.say || '')}”</div>
         <button class="hnd-callbtn fct-saybtn" onclick="HANDS.fctSay()">🔊 말로 전하기</button>`;
-      return `<div class="hnd-stage fct">${h}</div>`;
+      return h;
     }
 
     /* ④ 기능과 같은 결과를 주는 반응 */
@@ -903,10 +942,9 @@ const HANDS = {
       h += `<div class="fct-tray done">${tray}</div>
         <div class="fct-q"><span>3</span>선생님이 어떻게 반응하셨어요? ‘원하는 결과’를 주는 반응을 골라요</div>
         <div class="fct-replies">${(sp.replies || []).map((r, i) => `<button class="hnd-bub fct-reply ${t.replyWrong === i ? 'wrong' : ''}" onclick="HANDS.fctReply(${i})"><span class="hnd-bub-ico">${r.e || '💬'}</span><span>${esc(r.t)}</span></button>`).join('')}</div>`;
-      return `<div class="hnd-stage fct">${h}</div>`;
+      return h;
     }
-
-    return `<div class="hnd-stage fct">${h}</div>`;
+    return h;
   },
   fctFunc(id) {
     const H = this.H; if (!H || H.finished || H.sp.type !== 'fct' || H.t.func) return;
@@ -979,13 +1017,31 @@ const HANDS = {
   },
 
   /* ================= 유형 7-보조 · NCAEP BrB 쉬기 카드 + TA·BMI 과제 단계 ================= */
-  ebpHtml(H) {
+  ebpNature(H) { const t = H.t; return !t.bc.done ? 1 : (!t.ts.done ? 2 : 3); },
+  ebpStep(H) {
+    const n = this.ebpNature(H);
+    if (typeof H.t.ebpView === 'number') return Math.max(1, Math.min(n, H.t.ebpView));
+    return n;
+  },
+  ebpHeadHtml(H, step, natural) {
+    const labels = ['쉬기 카드', '쉬운 것 먼저', '기능 질문'];
+    const dots = labels.map((lb, i) => `<span class="eb7-step ${i + 1 === step ? 'now' : (i + 1 < step ? 'done' : '')}"><i>${i + 1 < step ? '✓' : i + 1}</i>${lb}</span>`).join('<em>›</em>');
+    const btns = [];
+    if (step > 1) btns.push(`<button class="eb7-nav back" onclick="HANDS.ebpNav(-1)">← 이전 단계</button>`);
+    if (step < natural) btns.push(`<button class="eb7-nav next" onclick="HANDS.ebpNav(1)">다음 단계 →</button>`);
+    return `<div class="eb7-head"><div class="eb7-steps">${dots}</div>${btns.length ? `<div class="eb7-navs">${btns.join('')}</div>` : ''}</div>`;
+  },
+  ebpNav(dir) {
+    const H = this.H; if (!H || H.finished || !H.sp.ebp) return;
+    const n = this.ebpNature(H), cur = this.ebpStep(H);
+    const nv = Math.max(1, Math.min(n, cur + (dir || 0)));
+    if (nv === n) delete H.t.ebpView; else H.t.ebpView = nv;
+    Snd.click(); this.render();
+  },
+  ebpHtml(H, which) {
     const sp = H.sp, t = H.t, eb = sp.ebp, bc = t.bc, ts = t.ts;
     const bcd = eb.breakcard, tsd = eb.tasksteps;
     const tsDone = ts.done, bcDone = bc.done;
-    if (t.collapsed) {
-      return `<div class="eb7-bar done" id="eb7Bar"><span>✓ 잠깐 쉬어요 카드 → 2분 쉬고 다시 할게요</span><span>✓ 쉬운 것 먼저! ${tsd.steps.length}단계</span><button class="eb7-reopen" onclick="HANDS.ebpToggle()">펼치기</button></div>`;
-    }
     /* ① 잠깐 쉬어요 카드 */
     let bcH = '';
     if (bc.phase === 'idle') {
@@ -1032,6 +1088,8 @@ const HANDS = {
         <div class="ts-chips">${chips}</div>
         <div class="ts-msg ${ts.done ? 'ok' : ''}">${tsMsg}</div>
       </div>`;
+    if (which === 'bc') return bcH;
+    if (which === 'ts') return tsH;
     return `${bcH}${tsH}`;
   },
   fmtBc(sec) { sec = Math.max(0, Math.floor(sec || 0)); return String(Math.floor(sec / 60)).padStart(2, '0') + ':' + String(sec % 60).padStart(2, '0'); },
@@ -1076,7 +1134,7 @@ const HANDS = {
   bcReturn() {
     const H = this.H; if (!H || H.finished || !H.t.bc || H.t.bc.phase !== 'return') return;
     const bc = H.t.bc;
-    bc.phase = 'done'; bc.done = true; H.done[0] = true; H.tone = 'good';
+    bc.phase = 'done'; bc.done = true; H.done[0] = true; H.tone = 'good'; delete H.t.ebpView;
     Snd.ok(); Snd.love();
     this.setMsg(H, 'ok', '잘 쉬었어요. 다시 왔어요! 이제 쉬운 것부터 해 봐요.');
     this.render(); this.pop(this.gain(H, 10), true);
@@ -1101,8 +1159,8 @@ const HANDS = {
     ts.msg = s.praise || '';
     Snd.ok();
     if (ts.picked.length >= steps.length) {
-      ts.done = true; H.done[1] = true; H.tone = 'good';
-      ts.msg = '4단계를 다 해냈어요! 이제 아래에서 행동의 기능을 찾아봐요.';
+      ts.done = true; H.done[1] = true; H.tone = 'good'; delete H.t.ebpView;
+      ts.msg = '4단계를 다 해냈어요! 이제 기능 질문으로 넘어가요.';
       Snd.love(); this.pop(this.gain(H, 10), true);
       this.setMsg(H, 'ok', s.praise ? s.praise : '쉬운 것부터 차례로 해냈어요!');
       H.t.collapsed = H.t.bc.done;

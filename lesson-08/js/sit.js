@@ -680,7 +680,7 @@ const SIT = {
     return `
     <div class="exp-stage">
       <div class="ex-scene">
-        <div class="ex-field ${person ? 'person' : 'hand'} ${ok ? 'ok' : ''}">
+        <div class="ex-field ${person ? 'person photo' : 'hand'} ${ok ? 'ok' : ''}">
           <div class="ex-me">${person ? '🙂' : '🧑'}<small>나</small></div>
           ${person
             ? `<div class="ex-friend" id="exFriend" style="background-image:url('${esc(this.sit.avatar)}')"><span>${A.face}</span></div>`

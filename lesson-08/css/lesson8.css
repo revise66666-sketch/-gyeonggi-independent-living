@@ -1042,3 +1042,50 @@
   .q-scene { padding: 4px; border-radius: 14px; }
   .q-scene-img { border-radius: 9px; }
 }
+
+/* ============================================================
+   최종 마무리 · [현실감 업] + 50:50 비율 보정 (lesson-08)
+   ============================================================ */
+/* [현실감 업] S101~S103 마음 거울 — 1인칭 거울 앞 장면 */
+.exp.t-feel .ex-mirror { position: relative; background: #2B1B4D url(../img/step2-mirror.jpg) center 34% / cover; border-color: #D9CCFA; box-shadow: inset 0 0 0 4px rgba(255,255,255,.55), 0 8px 20px rgba(76,29,149,.25); justify-content: flex-end; align-items: flex-start; padding: 0; overflow: hidden; }
+.exp.t-feel .ex-mirror::before { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(24,12,52,.04) 36%, rgba(24,12,52,.76) 100%); }
+.exp.t-feel .mir-lbl { position: absolute; left: 8px; top: 8px; z-index: 1; background: rgba(255,255,255,.92); }
+.exp.t-feel .mir-face { position: absolute; right: 8px; top: 6px; z-index: 1; font-size: 36px; filter: drop-shadow(0 2px 5px rgba(0,0,0,.35)); }
+.exp.t-feel .mir-txt { position: relative; z-index: 1; color: #fff; font-size: 12.5px; padding: 0 10px 10px; text-shadow: 0 1px 3px rgba(0,0,0,.45); }
+.exp.t-feel .ex-mirror.full { box-shadow: inset 0 0 0 4px rgba(255,255,255,.8), 0 0 0 3px rgba(124,58,237,.45), 0 8px 20px rgba(76,29,149,.3); }
+
+/* [현실감 업] S501·S503 얼굴이 가까이 다가오는 1인칭 장면 */
+.exp.t-distance .ex-field.photo { background: #2B1B4D url(../img/step2-close-face.jpg) center 26% / cover; border-color: #D9CCFA; }
+.exp.t-distance .ex-field.photo::before { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(24,12,52,.04) 46%, rgba(24,12,52,.55) 100%); pointer-events: none; }
+.exp.t-distance .ex-field.photo .ex-me { z-index: 2; background: rgba(24,12,52,.56); color: #fff; border-radius: 12px; padding: 4px 7px; }
+.exp.t-distance .ex-field.photo .ex-me small { color: rgba(255,255,255,.88); }
+.exp.t-distance .ex-field.photo .ex-friend { z-index: 2; width: 76px; height: 76px; margin-top: -38px; }
+.exp.t-distance .ex-field.photo .ex-dstate { z-index: 3; }
+
+/* 50:50 비율 보정 — 넓어진 오른쪽 패널에 맞춰 장면·컨트롤 확대 */
+@media (min-width: 900px) {
+  .exp-head { height: 46px; }
+  .exp-title { font-size: 16.5px; }
+  .exp-tag { font-size: 12px; }
+  .exp-lock { top: 46px; }
+  .exp-stage { flex: 0 0 43%; min-height: 220px; padding: 12px 14px; gap: 12px; }
+  .exp-ctrl { padding: 12px 14px 14px; gap: 9px; }
+  .ex-q { font-size: 13.5px; }
+  .ex-q > span:first-child { width: 22px; height: 22px; font-size: 12px; }
+  .ex-q em { font-size: 11.5px; padding: 3px 9px; }
+  .mood-btn { min-height: 80px; padding: 10px 6px 8px; }
+  .mood-btn .mb-e { font-size: 32px; }
+  .mood-btn b { font-size: 13px; }
+  .ex-primary { min-height: 54px; font-size: 15.5px; border-radius: 15px; }
+  .pick-card { min-height: 82px; }
+  .pick-card .pc-e { font-size: 30px; }
+  .pick-card b { font-size: 14px; }
+  .reason-btn, .ref-card { min-height: 54px; font-size: 14px; }
+  .ex-msg p { font-size: 14px; }
+  .ex-av { width: 54px; height: 54px; }
+  .ex-sayprev { min-height: 190px; }
+  .ex-view { min-height: 210px; }
+  .ex-field { min-height: 200px; }
+}
+.exp.t-distance .ex-field.photo .ex-friend { width: 62px; height: 62px; margin-top: 26px; opacity: .94; }
+.exp.t-distance .ex-field.photo .ex-friend span { font-size: 17px; }
