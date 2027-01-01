@@ -1217,7 +1217,7 @@
         for (var id in items) {
           if (!Object.prototype.hasOwnProperty.call(items, id)) continue;
           var it = items[id] || {};
-          var cnt = (parseInt(it.w, 10) || 0) + (parseInt(it.r, 10) || 0);
+          var cnt = (parseInt(it.wrong != null ? it.wrong : it.w, 10) || 0) + (parseInt(it.retry != null ? it.retry : it.r, 10) || 0);
           if (cnt > 0) sMap[id] = cnt;
         }
         map[n] = { lesson: n, score: sc, stars: String(r.stars || ''), sit: sm.sit, sitTot: sm.sitTotal, sim: sm.sim, simTotal: sm.simTotal,

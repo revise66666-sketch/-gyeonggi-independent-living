@@ -587,7 +587,7 @@
   /* ==========================================================================
      2단계 · 문항별 오답·재시도 진단 (비침습 텔레메트리)
      — 점수·퀴즈·화면 로직은 한 줄도 바꾸지 않고, 이미 있던 신호만 조용히 엿본다.
-       · 저장: localStorage['autosave:diag:<학생>:<차시>'] = { w, r, items:{ id:{w,r,t} }, at }
+       · 저장: localStorage['autosave:diag:<학생>:<차시>'] = { w, r, items:{ id:{wrong,retry,title} }, at }
          번호를 고르기 전에는 'autosave:diag:_:<차시>' 에 쌓아 두었다가 번호가 정해지면 합쳐 옮긴다.
        · 오답 신호: Snd.err / Snd.broken  +  .wrong · .fb.err · #simFlash.bad 클래스
          (같은 순간에 여러 신호가 겹쳐도 0.32초 안에는 한 번만 센다)
@@ -611,9 +611,9 @@
     var keys = Object.keys(it);
     for (var i = 0; i < keys.length; i++) {
       var k = keys[i], v = it[k] || {};
-      var w = Math.max(0, parseInt(v.w, 10) || 0);
-      var r = Math.max(0, parseInt(v.r, 10) || 0);
-      if (w || r) d.items[k] = { w: w, r: r, t: String(v.t || '').slice(0, 48) };
+      var w = Math.max(0, parseInt(v.wrong != null ? v.wrong : v.w, 10) || 0);
+      var r = Math.max(0, parseInt(v.retry != null ? v.retry : v.r, 10) || 0);
+      if (w || r) d.items[k] = { wrong: w, retry: r, title: String(v.title != null ? v.title : (v.t || '')).slice(0, 48) };
     }
     return d;
   }
@@ -624,9 +624,9 @@
     var keys = Object.keys(b.items);
     for (var i = 0; i < keys.length; i++) {
       var k = keys[i];
-      var x = a.items[k] || (a.items[k] = { w: 0, r: 0, t: '' });
-      x.w += b.items[k].w; x.r += b.items[k].r;
-      if (!x.t && b.items[k].t) x.t = b.items[k].t;
+      var x = a.items[k] || (a.items[k] = { wrong: 0, retry: 0, title: '' });
+      x.wrong += b.items[k].wrong; x.retry += b.items[k].retry;
+      if (!x.title && b.items[k].title) x.title = b.items[k].title;
     }
     return a;
   }
@@ -687,10 +687,10 @@
     if (!DIAG.rec) DIAG.rec = diagRead(DIAG.student, DIAG.lesson);
     c = c || diagCtx() || { id: '', title: '' };
     var id = String(c.id || '기타');
-    var it = DIAG.rec.items[id] || (DIAG.rec.items[id] = { w: 0, r: 0, t: '' });
-    if (c.title && !it.t) it.t = String(c.title).slice(0, 48);
-    if (kind === 'retry') { DIAG.rec.r += 1; it.r += 1; }
-    else { DIAG.rec.w += 1; it.w += 1; }
+    var it = DIAG.rec.items[id] || (DIAG.rec.items[id] = { wrong: 0, retry: 0, title: '' });
+    if (c.title && !it.title) it.title = String(c.title).slice(0, 48);
+    if (kind === 'retry') { DIAG.rec.r += 1; it.retry += 1; }
+    else { DIAG.rec.w += 1; it.wrong += 1; }
     diagWrite();
   }
   function diagWrong() {
@@ -707,8 +707,8 @@
     var list = [], keys = Object.keys(rec.items);
     for (var i = 0; i < keys.length; i++) {
       var it = rec.items[keys[i]];
-      var n = (it.w || 0) + (it.r || 0);
-      if (n > 0) list.push({ id: keys[i], n: n, w: it.w || 0, r: it.r || 0, t: it.t || '' });
+      var n = (it.wrong || 0) + (it.retry || 0);
+      if (n > 0) list.push({ id: keys[i], n: n, w: it.wrong || 0, r: it.retry || 0, t: it.title || '' });
     }
     list.sort(function (a, b) { return (b.n - a.n) || (a.id < b.id ? -1 : 1); });
     return { w: rec.w || 0, r: rec.r || 0, list: list };
