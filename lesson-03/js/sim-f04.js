@@ -7,14 +7,14 @@
 
 window.L03_SIM_CTRL = window.L03_SIM_CTRL || {};
 const F04 = window.L03_SIM_CTRL.F04 = {
-  id: 'F04', badge: '실전 4', short: '시험 전날 저녁', title: '시험·수행평가 전날 저녁 선택',
-  loc: '내 방 · 시험 전날 밤', time: '오후 9:40', world: 'img/w-f04.jpg',
+  id: 'F04', badge: '⭐ 실전 적용 4', isGeneralization: true, short: '도서관 시험 전날', title: '도서관 열람실, 시험 전날 저녁 선택',
+  loc: '도서관 열람실 · 시험 전날 밤', time: '오후 9:10', world: 'img/gen/l03-f04.jpg',
   intro: {
-    situation: '내일 1교시에 수학 수행평가가 있어요. 준비물과 범위는 안내문에 있어요. 지금은 밤 9시 40분, 11시 전에 자야 내일 컨디션이 좋아요. 그런데 재미있는 영상이 자꾸 눈에 밟혀요.',
+    situation: '내일 1교시에 수학 수행평가가 있어요. 준비물과 범위는 안내문에 있어요. 도서관 열람실 시계는 밤 9시 10분, 10시 30분에는 집에 가서 11시 전에 자야 내일 컨디션이 좋아요. 그런데 친구 지호가 보낸 재미있는 영상 링크가 자꾸 눈에 밟혀요.',
     missions: ['내일 수행평가 안내문 확인하기 (시간·준비물)', '결과 카드를 뒤집어 밤 선택의 결과 예측하기', '준비물 챙기고 알람 맞추기', '다음 날 아침, 준비 완료로 등교하기'],
   },
   scenes: {
-    start: { img: 'img/w-f04.jpg', label: '내 방 · 시험 전날 밤 9:40' },
+    start: { img: 'img/gen/l03-f04.jpg', label: '도서관 열람실 · 시험 전날 밤 9:10' },
     exam: { img: 'img/f04-exam.jpg', label: '책상 위 수행평가 안내문' },
     phone: { img: 'img/f04-phone.jpg', label: '휴대전화 속 영상' },
     sleepy: { img: 'img/f04-sleepy.jpg', label: '다음 날 아침 8:20 · 늦잠!' },

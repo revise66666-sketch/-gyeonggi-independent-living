@@ -1,14 +1,14 @@
 /* ============================================================
    실전 5 (F05) · 친구가 싫어하는 별명·장난 계속 부를 때 대처하기
-   단서 확대(이름표·학급 약속) → 지민·담당 선생님 대화
+   단서 확대(이름표·학급 약속) → 태윤·담당 선생님 대화
    → 돌발(또 놀려요!) → 거절 유지 대화 → 표현·거절 보드
    → 선생님께 사실대로 알리기 마무리 → 결과 확인
    ============================================================ */
 'use strict';
 
 const F05 = {
-  id: 'F05', badge: '실전 5', short: '별명·장난 대처', title: '그만해줘, 그 별명은 싫어',
-  loc: '교실', time: '쉬는 시간', world: 'img/w-f05.jpg', startScene: 'base',
+  id: 'F05', badge: '⭐ 실전 적용 5', isGeneralization: true, short: '체육관 별명·장난 대처', title: '체육관 쉬는 시간, 그 별명은 싫어',
+  loc: '체육관 · 체육 시간 전', time: '체육 전 쉬는 시간', world: 'img/w-f05.jpg', startScene: 'base',
   scenes: {
     base: { img: 'img/w-f05.jpg', name: '쉬는 시간 교실' },
     tense: { img: 'img/f05-b.jpg', name: '또 별명을 부르며 놀려요' },
@@ -17,16 +17,16 @@ const F05 = {
     clue: { img: 'img/f05-e.jpg', name: '책상 위 이름표와 학급 약속' },
   },
   intro: {
-    situation: '쉬는 시간마다 친구 지민이가 내 키를 줄여 부르는 별명 “꼬마”를 계속 불러요. 나는 그 별명이 싫어요. 웃으며 넘어갔더니 오늘도 또 불러요. 침착하게 “그만해줘”라고 말하고, 계속되면 선생님께 도움을 요청해요.',
+    situation: '체육 시간 전 쉬는 시간, 체육관에서 친구 태윤이가 내 키를 줄여 부르는 별명 “꼬마”를 계속 불러요. 여러 친구들이 보는 앞이고, 단체방에도 별명을 올렸어요. 나는 그 별명이 싫어요. 웃으며 넘어갔더니 오늘도 또 불러요. 침착하게 “그만해줘”라고 말하고, 계속되면 선생님께 도움을 요청해요.',
     missions: [
       '내 이름표와 학급 말 약속 게시판 확대 확인하기',
-      '지민이와 담당 선생님을 눌러 3턴씩 대화하기',
+      '태윤이와 담당 선생님을 눌러 3턴씩 대화하기',
       '표현·거절 보드로 침착하게 거절하고, 계속 놀릴 때는 선생님께 사실대로 알리기',
     ],
   },
-  hint: '무대의 이름표와 학급 약속 게시판을 눌러 단서를 확인하고, 지민이와 담당 선생님을 눌러 이야기를 나눠 보세요.',
+  hint: '무대의 이름표와 학급 약속 게시판을 눌러 단서를 확인하고, 태윤이와 담당 선생님을 눌러 이야기를 나눠 보세요.',
   needClues: ['nametag', 'rules'], needTalks: ['jimin', 'teacher', 'hold'],
-  init(s) { s.avatar = 'img/av-wheel.jpg'; s.whoName = '지민이의 지금 표정'; s.face = '😆'; s.faceLabel = '장난기 가득'; s.faceLine = '“야, 꼬마야! ㅋㅋㅋ”'; s.tone = 'calm'; },
+  init(s) { s.avatar = 'img/av-wheel.jpg'; s.whoName = '태윤이의 지금 표정'; s.face = '😆'; s.faceLabel = '장난기 가득'; s.faceLine = '“야, 꼬마야! ㅋㅋㅋ”'; s.tone = 'calm'; },
 
   clues: [
     { id: 'nametag', icon: '🪪', name: '내 이름표', hot: { x: 35, y: 66, label: '내 이름표' },
@@ -37,23 +37,23 @@ const F05 = {
         rows: [['1번 약속', '서로의 이름을 바르게 불러요'], ['2번 약속', '싫다는 말을 들으면 멈춰요'], ['3번 약속', '장난이 계속되면 선생님께 알려요']] } },
   ],
   people: [
-    { name: '지민', talk: 'jimin', avatar: 'img/av-wheel.jpg', hot: { x: 64, y: 34, label: '지민이와 대화' }, when: s => !s.fired.ev1 },
-    { name: '지민', talk: 'hold', avatar: 'img/av-wheel.jpg', hot: { x: 64, y: 34, label: '지민이와 다시 대화' }, when: s => !!s.fired.ev1, urgent: true },
+    { name: '태윤', talk: 'jimin', avatar: 'img/av-wheel.jpg', hot: { x: 64, y: 34, label: '태윤이와 대화' }, when: s => !s.fired.ev1 },
+    { name: '태윤', talk: 'hold', avatar: 'img/av-wheel.jpg', hot: { x: 64, y: 34, label: '태윤이와 다시 대화' }, when: s => !!s.fired.ev1, urgent: true },
     { name: '담당 선생님', talk: 'teacher', avatar: 'img/av-mteacher.jpg', hot: { x: 86, y: 22, label: '담당 선생님과 대화' } },
   ],
   talks: {
     jimin: {
-      who: '지민', avatar: 'img/av-wheel.jpg', face: '😆', startLabel: '장난기', startLine: '“야, 꼬마야! 오늘도 키는 그대로네? ㅋㅋㅋ”',
+      who: '태윤', avatar: 'img/av-wheel.jpg', face: '😆', startLabel: '장난기', startLine: '“야, 꼬마야! 오늘도 키는 그대로네? ㅋㅋㅋ”',
       turns: [
-        { say: '“지민: 야, 꼬마야! 오늘도 키는 그대로네? ㅋㅋㅋ”',
+        { say: '“태윤: 야, 꼬마야! 오늘도 키는 그대로네? ㅋㅋㅋ”',
           choices: [
-            { t: '“지민아, 그 별명은 기분 나빠. 그만 불러 줘.”', ok: true, reply: '“어… 미안. 장난인데 기분 나빴어? 그만할게.”', replyFace: '😊', replyLabel: '한걸음 물러섬' },
+            { t: '“태윤아, 그 별명은 기분 나빠. 그만 불러 줘.”', ok: true, reply: '“어… 미안. 장난인데 기분 나빴어? 그만할게.”', replyFace: '😊', replyLabel: '한걸음 물러섬' },
             { t: '“하하, 그래. (웃으며 넘긴다)”', react: { face: '😆', label: '더 신남', line: '“ㅋㅋㅋ 아까보다 더 웃기다! 꼬마야!”' } },
             { t: '“너나 키가 작아! 똑같이 놀려 준다.”', react: { face: '😠', label: '싸움', line: '“어? 내가 놀렸는데 너도 놀려? 옆 애들 다 보고 있잖아!”' } },
           ],
           repairGood: '“미안, 내가 너무 세게 말했어. 나는 그 별명이 정말 싫어. 그만 불러 줘.”',
           repairBad: '“장난인데 뭘 그래. 됐어.”' },
-        { say: '“지민: 그런데 왜 싫은 거야? 우리끼리 장난치는 건데.”',
+        { say: '“태윤: 그런데 왜 싫은 거야? 우리끼리 장난치는 건데.”',
           choices: [
             { t: '“장난이어도 나는 이 별명이 싫어. 내 이름으로 불러 주면 좋겠어.”', ok: true, reply: '“아… 너는 이름으로 불리는 게 좋구나. 알겠어, 이름으로 부를게.”', replyFace: '😊', replyLabel: '이해함' },
             { t: '“그냥 싫어. 이유는 말 안 해.”', react: { face: '😟', label: '답답함', line: '“이유를 말해 주면 내가 잘 기억할 수 있는데…”' } },
@@ -61,7 +61,7 @@ const F05 = {
           ],
           repairGood: '“미안, 내가 대충 말했어. 나는 내 이름으로 불리는 게 좋아. 이름으로 불러 줘.”',
           repairBad: '“이유는 말하기 싫어. 그냥 그만해.”' },
-        { say: '“지민: 알았어, 내가 ‘지훈’이라고 부를게. 그런데 너도 나를 놀린 적 있잖아?”',
+        { say: '“태윤: 알았어, 내가 ‘지훈’이라고 부를게. 그런데 너도 나를 놀린 적 있잖아?”',
           choices: [
             { t: '“그땐 내가 잘못했어. 미안해. 앞으로 우리 둘 다 이름으로 부르자.”', ok: true, reply: '“좋아! 그럼 우리 화해한 거다! 지훈아!”', replyFace: '🥳', replyLabel: '화해' },
             { t: '“나는 놀린 적 없어. 너만 잘못했어.”', react: { face: '😞', label: '서운함', line: '“아… 내가 그렇게 말해서 기분 나빴어?”' } },
@@ -70,13 +70,13 @@ const F05 = {
           repairGood: '“미안, 내가 생각 없이 말했어. 그때는 내가 잘못했어. 우리 둘 다 이름으로 부르자.”',
           repairBad: '“그냥 네가 잘못한 거지. 나는 몰라.”' },
       ],
-      doneFlash: '지민이와 이야기를 나눴어요! 이제 담당 선생님과도 이야기해 보세요.',
+      doneFlash: '태윤이와 이야기를 나눴어요! 이제 담당 선생님과도 이야기해 보세요.',
       doneLine: '“이제 이름으로 부를게, 지훈아!”',
     },
     teacher: {
       who: '담당 선생님', avatar: 'img/av-mteacher.jpg', face: '🙂', startLabel: '다정함', startLine: '“쉬는 시간에 무슨 일이 있었니?”',
       turns: [
-        { say: '“선생님: 지민이가 별명을 부르고 장난을 쳐서 힘들다고 들었어요. 스스로 어떻게 해 보았나요?”',
+        { say: '“선생님: 태윤이가 별명을 부르고 장난을 쳐서 힘들다고 들었어요. 스스로 어떻게 해 보았나요?”',
           choices: [
             { t: '“침착하게 “그만 불러 줘”라고 말했어요. 그런데 말해도 계속될까 봐 걱정돼요.”', ok: true, reply: '“잘했어요! 말했는데도 계속되면 선생님께 알려요. 그게 우리 반 약속이에요.”', replyFace: '😊', replyLabel: '칭찬' },
             { t: '“그냥 웃으며 넘겼어요.”', react: { face: '🙂', label: '기다림', line: '“웃어넘기면 친구는 장난이 괜찮은 줄 알 수 있어요.”' } },
@@ -101,22 +101,22 @@ const F05 = {
           repairGood: '“죄송해요, 다시 생각해 봤어요. 선생님께 사실대로 말씀드릴게요.”',
           repairBad: '“그냥 참을게요.”' },
       ],
-      doneFlash: '담당 선생님과 이야기를 나눴어요! 이제 지민이와 다시 마주쳐요.',
+      doneFlash: '담당 선생님과 이야기를 나눴어요! 이제 태윤이와 다시 마주쳐요.',
       doneLine: '“사실대로 말하면 선생님이 도와주실 거예요!”',
     },
     hold: {
-      who: '지민', avatar: 'img/av-wheel.jpg', face: '😆', startLabel: '또 장난',
+      who: '태윤', avatar: 'img/av-wheel.jpg', face: '😆', startLabel: '또 장난',
       startLine: '“에이, 장난인데 왜 그래? 꼬마야! ㅋㅋ”',
       turns: [
-        { say: '“지민: 에이, 장난인데 왜 그래? 꼬마야! ㅋㅋ”',
+        { say: '“태윤: 에이, 장난인데 왜 그래? 꼬마야! ㅋㅋ”',
           choices: [
-            { t: '“지민아, 나는 어제도 그만하라고 했어. 계속하니까 정말 힘들어.”', ok: true, reply: '“어… 미안. 네가 그렇게까지 말하니까 나도 장난이 아니었던 것 같아. 그만할게.”', replyFace: '😊', replyLabel: '수긍' },
+            { t: '“태윤아, 나는 어제도 그만하라고 했어. 계속하니까 정말 힘들어.”', ok: true, reply: '“어… 미안. 네가 그렇게까지 말하니까 나도 장난이 아니었던 것 같아. 그만할게.”', replyFace: '😊', replyLabel: '수긍' },
             { t: '“(웃으며) 하하, 알았어…”', react: { face: '😆', label: '더 신남', line: '“ㅋㅋㅋ 역시 꼬마는 웃는 게 예뻐!”' } },
             { t: '“너 진짜 죽을래?”', react: { face: '😠', label: '싸움', line: '“어? 욕하면 안 되지. 나는 그냥 장난인데.”' } },
           ],
           repairGood: '“미안, 내가 세게 말했어. 나는 그 별명이 정말 싫어. 그만 불러 줘.”',
           repairBad: '“그냥 장난이면 다 괜찮은 거야? 됐어.”' },
-        { say: '“지민: 알았어, 이제 안 부를게. 근데 왜 이렇게까지 화가 났어?”',
+        { say: '“태윤: 알았어, 이제 안 부를게. 근데 왜 이렇게까지 화가 났어?”',
           choices: [
             { t: '“화가 난 게 아니라, 매일 들으니까 기분이 나빴어. 이제 이름으로 불러 줘.”', ok: true, reply: '“알았어, 지훈아. 내가 진짜 미안해.”', replyFace: '😊', replyLabel: '화해' },
             { t: '“화난 건 너잖아. 나는 잘못 없어.”', react: { face: '😞', label: '서운함', line: '“내가 미안하다고 했는데 그렇게 말하니까 서운해.”' } },
@@ -131,10 +131,10 @@ const F05 = {
   },
   events: [
     { id: 'ev1', when: s => s.doneTalks.jimin && s.doneClues.nametag,
-      ribbon: '돌발 · 지민이가 또 별명을 부르며 놀려요!',
-      flash: '돌발! “그만해줘”라고 말했는데도 지민이가 또 별명을 부르며 놀려요. “장난인데 왜 그래?”라고 해요. 이제 어떻게 할까요?',
+      ribbon: '돌발 · 태윤이가 또 별명을 부르며 놀려요!',
+      flash: '돌발! “그만해줘”라고 말했는데도 태윤이가 또 별명을 부르며 놀려요. “장난인데 왜 그래?”라고 해요. 이제 어떻게 할까요?',
       scene: 'tense', tableStage: 1, face: '😟', label: '또 장난', line: '“에이, 장난인데 왜 그래? 꼬마야! ㅋㅋ”', tone: 'bad',
-      avatar: 'img/av-wheel.jpg', whoName: '지민이의 지금 표정' },
+      avatar: 'img/av-wheel.jpg', whoName: '태윤이의 지금 표정' },
   ],
   table(s) {
     const st = s.tableStage || 0;
@@ -149,7 +149,7 @@ const F05 = {
       note: '쉬는 시간마다 별명을 불러요. 나는 그 별명이 싫어요.' };
   },
   expr: {
-    dial: { q: '지민이에게 어떻게 말할까요?', target: [3, 3], why: '웃어넘기거나 같이 놀리지 말고, 침착하지만 단호하게 “기분 나쁘니까 그만해줘”라고 말해요.' },
+    dial: { q: '태윤이에게 어떻게 말할까요?', target: [3, 3], why: '웃어넘기거나 같이 놀리지 말고, 침착하지만 단호하게 “기분 나쁘니까 그만해줘”라고 말해요.' },
     bubble: {
       slots: [{ key: 'say', label: '거절 말' }, { key: 'why', label: '이유·대안' }],
       bank: [
@@ -163,7 +163,7 @@ const F05 = {
       wrong: { ack: '', ok: '“괜찮아요” 카드와 반대 뜻이에요. 지금은 분명하게 거절해야 해요.', no: '‘싫어요’ 카드도 좋지만, 이 상황에서는 손바닥 신호와 ‘도와주세요’ 카드가 꼭 필요해요.' } },
   },
   followUp: {
-    prompt: '침착하게 말했는데도 지민이가 계속 놀려요. 이제 무엇을 할까요?',
+    prompt: '침착하게 말했는데도 태윤이가 계속 놀려요. 이제 무엇을 할까요?',
     opts: [
       { t: '선생님께 “어떤 별명을 들었고, 그만해 달라고 했는데도 계속 들었어요”라고 사실대로 알린다', ok: true, react: { face: '🥳', label: '안심', line: '“선생님이 이야기를 들어주셨어. 이제 안심이 돼.”' } },
       { t: '같이 놀리며 별명을 부른다', react: { face: '😠', label: '싸움', line: '“같이 놀리면 장난이 아니라 싸움이 돼.”' }, fb: '같이 놀리지 말고, 선생님께 사실대로 알려요.' },
@@ -175,7 +175,7 @@ const F05 = {
   goals(s) {
     return [
       { t: '이름표 · 학급 말 약속 확대 확인', done: s.doneClues.nametag && s.doneClues.rules },
-      { t: '지민이와 대화하기 (3턴)', done: !!s.doneTalks.jimin },
+      { t: '태윤이와 대화하기 (3턴)', done: !!s.doneTalks.jimin },
       { t: '담당 선생님과 대화하기 (3턴)', done: !!s.doneTalks.teacher },
       { t: '돌발: 또 놀려요 — 거절 유지 대화 (2턴)', done: !!s.doneTalks.hold },
       { t: '표현 보드: 온도계 · 말풍선 · 신호', done: s.exprDone },

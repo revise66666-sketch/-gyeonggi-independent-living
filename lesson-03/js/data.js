@@ -12,9 +12,9 @@ window.L03_SIMS = [
     desc: '태블릿 방전·사진 카드' },
   { id: 'F03', badge: '실전 3', thumb: 'img/w-f03.jpg', title: '현장체험 장소·준비물',
     desc: '조건 비교·날씨 확인' },
-  { id: 'F04', badge: '실전 4', thumb: 'img/w-f04.jpg', title: '수행평가 전날 선택',
+  { id: 'F04', badge: '⭐ 실전 적용 4', thumb: 'img/gen/l03-f04.jpg', title: '도서관 수행평가 전날',
     desc: '영상 유혹·컨디션' },
-  { id: 'F05', badge: '실전 5', thumb: 'img/w-f05.jpg', title: '용돈·약속 우선순위',
+  { id: 'F05', badge: '⭐ 실전 적용 5', thumb: 'img/w-f05.jpg', title: '약속 변경·용돈 우선순위',
     desc: '교통비·약속·굿즈' },
 ];
 

@@ -18,7 +18,7 @@ function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* ignore
 /* 3D 얼굴 포트레이트 6종 (400×400, img/p-*.jpg) — 학생 5인 + 약사님 */
 const PORTRAITS = {
   boy: 'img/p-boy.jpg', girl: 'img/p-girl.jpg', wheel: 'img/p-wheel.jpg',
-  mteacher: 'img/p-mteacher.jpg', fteacher: 'img/p-fteacher.jpg', pharm: 'img/p-pharm.jpg',
+  mteacher: 'img/p-mteacher.jpg', fteacher: 'img/p-fteacher.jpg', pharm: 'img/p-pharm.jpg', gen06: 'img/p-gen-l06.jpg',
   doctor: 'img/p-doctor.jpg', d119: 'img/p-119.jpg',
 };
 function faceSrc(pic) { return PORTRAITS[pic] || PORTRAITS.boy; }

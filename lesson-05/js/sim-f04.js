@@ -6,21 +6,21 @@
 'use strict';
 
 const F04 = {
-  id: 'F04', badge: '실전 4', short: '두드러기·눈 충혈',
-  title: '두드러기·눈 충혈 — 알레르기 문진표',
-  loc: '맑은결 피부·안과의원 · 1층', time: '오후 4:00',
-  world: 'img/f04-a.jpg',
+  id: 'F04', badge: '⭐ 실전 적용 4', isGeneralization: true, short: '두드러기·눈 충혈(2층)',
+  title: '한울피부과 2층 — 두드러기·알레르기 문진표',
+  loc: '한울피부과의원 · 2층', time: '오후 5:20',
+  world: 'img/gen/l05-f04.jpg',
   cuts: { a: 'img/f04-a.jpg', b: 'img/f04-b.jpg', c: 'img/f04-c.jpg', d: 'img/f04-d.jpg', e: 'img/f04-e.jpg' },
   cutBoard: 'c', cutWin: 'e',
   cutNames: {
     a: '① 입구 · 피부·안과 도착', b: '② 접수 · 신분증 확인', c: '③ 대기실 · 약 알레르기 문진표',
     d: '④ 진료실 · 피부과 선생님', e: '⑤ 수납 · 처방전·세부내역서',
   },
-  entryText: '어제 저녁부터 팔과 배에 두드러기가 올라오고, 아침부터 눈이 충혈되고 가려워요. 맑은결 피부·안과의원에 도착했어요.',
+  entryText: '어제 저녁부터 팔과 배에 두드러기가 올라오고, 아침부터 눈이 충혈되고 가려워요. 한울 피부·안과의원에 도착했어요.',
   exploreText: '접수대 앞이에요. 내 휴대폰의 예약 확인 문자를 눌러 크게 확인해요.',
   boardText: '문진표에서 증상·먹는 약·약 알레르기 칸을 정확하게 채워요.',
   intro: {
-    situation: '어제 저녁부터 팔과 배에 붉은 두드러기가 올라왔고, 아침부터 눈이 충혈되고 가려워요. 오후 4시 예약을 하고 맑은결 피부·안과의원에 혼자 왔어요. 약 알레르기를 꼭 확인해야 한다고 해요.',
+    situation: '어제 저녁부터 팔과 배에 붉은 두드러기가 올라왔고, 아침부터 눈이 충혈되고 가려워요. 오후 5시 20분 예약을 하고 한울피부과의원 2층에 혼자 왔어요. 그런데 신분증을 두고 와서 모바일 건강보험증 QR로 본인 확인을 해야 해요. 약 알레르기를 꼭 확인해야 한다고 해요.',
     missions: [
       '예약 확인 문자를 확인하고 접수·신분증 보여 주기',
       '⚡ 돌발! 약 알레르기 문진표를 작성해야 해요',
@@ -35,20 +35,20 @@ const F04 = {
     'f04-detail': { icon: '🧾', name: '진료비 세부내역서', cap: '세부내역' },
   },
   actors: [
-    { id: 'desk', name: '접수 직원', pic: 'desk' },
+    { id: 'gen-l05', name: '접수 담당 윤서진', pic: 'gen-l05' },
     { id: 'nurse', name: '간호사', pic: 'nurse' },
     { id: 'skin', name: '피부과 선생님', pic: 'skin' },
   ],
   ambient: {
-    desk: '접수 직원: “예약 확인하고 신분증을 보여 주세요.”',
+    desk: '접수 담당 윤서진: “예약 확인하고 신분증을 보여 주세요.”',
     nurse: '간호사: “약 알레르기부터 문진표에 적어 주세요.”',
     skin: '피부과 선생님: “두드러기는 언제부터 났나요?”',
   },
 
   turns: {
     t1: {
-      whoId: 'desk', who: '접수 직원', expr: '🙂',
-      text: '“오후 4시 예약하셨죠? 본인 확인을 위해 <b>신분증</b>을 보여 주세요.”',
+      whoId: 'gen-l05', who: '접수 담당 윤서진', expr: '🙂',
+      text: '“오후 5시 20분 예약하셨죠? 본인 확인을 위해 <b>신분증</b>을 보여 주세요. 두고 오셨으면 모바일 건강보험증 QR이라도 열어 주세요.”',
       tip: '실물 신분증이나 모바일 건강보험증 QR을 보여 줘요.',
       opts: [
         G('네, 여기 모바일 건강보험증 QR입니다. (앱을 열어 QR을 직접 보여 줍니다)', '본인 확인됐어요! 피부과 접수 완료했어요. 대기실에서 기다려 주세요.', 't2', '😊'),
@@ -104,7 +104,7 @@ const F04 = {
 
   init(s) {
     s.mood = 70; s.agree = 40; s.tint = 'ok'; s.cut = 'a'; s.bag = []; s.mistakes = []; s.repairedOnce = false;
-    s.exprs = { '접수 직원': '🙂', '간호사': '🙂', '피부과 선생님': '🙂' };
+    s.exprs = { '접수 담당 윤서진': '🙂', '간호사': '🙂', '피부과 선생님': '🙂' };
     s.turnMode = 'entry'; s.turnId = null; s.talk = null;
     s.surpriseDone = false; s.phase = 'start'; s.bst = null; s.boardDone = false;
   },
@@ -186,7 +186,7 @@ const F04 = {
     s.tint = 'happy';
     SIM.giveItem('f04-rx');
     SIM.giveItem('f04-detail');
-    s.talk = { pic: 'desk', whoId: 'desk', who: '접수 직원', expr: '😊',
+    s.talk = { pic: 'gen-l05', whoId: 'gen-l05', who: '접수 담당 윤서진', expr: '😊',
       text: '수납 끝났어요! <b>처방전</b>은 3일 안에 약국에 내고, <b>진료비 세부내역서</b>는 실비보험 청구에 쓰세요.',
       tip: '처방전 + 세부내역서 챙기기 완료!', opts: [{ t: '🧾 처방전·세부내역서 챙겨 나가기' }] };
     SIM.refresh();

@@ -12,9 +12,9 @@ window.L10_SIMS = [
     desc: '평지 길·쉼터 정비' },
   { id: 'F03', badge: '실전 3', thumb: 'img/w-f03.jpg', title: '회의실 10명 재배치',
     desc: '통로 확보·부원 합류' },
-  { id: 'F04', badge: '실전 4', thumb: 'img/w-f04.jpg', title: '배달 메뉴 정하기',
+  { id: 'F04', badge: '⭐ 실전 적용 4', thumb: 'img/gen/l10-f04.jpg', title: '동아리실 배달 메뉴 정하기',
     desc: '매운맛·최소 주문' },
-  { id: 'F05', badge: '실전 5', thumb: 'img/w-f05.jpg', title: '공동 작업 역할 나누기',
+  { id: 'F05', badge: '⭐ 실전 적용 5', thumb: 'img/w-f05.jpg', title: '2번 작업대 역할 나누기',
     desc: '역할 고집·번갈아 하기' },
 ];
 

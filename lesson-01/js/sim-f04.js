@@ -1,50 +1,50 @@
 /* ============================================================
-   실전 4 (F04) · [지역사회] 처음 온 지역사회 복지관 탐방
-   컷: a 복지관 입구 출발 → b 로비 안으로·안내도/공사 안내 → c 안내 직원에게 길 묻기
+   실전 4 (F04) · [지역사회] 처음 온 지역사회 주민센터 탐방
+   컷: a 주민센터 입구 출발 → b 로비 안으로·안내도/공사 안내 → c 봉사자 김순자에게 길 묻기
        → d 돌발(2층 복도 공사·젖은 바닥) → e 오선택 → f 안전한 길 보드 → g 프로그램실 도착·나가기
    ============================================================ */
 'use strict';
 
 const F04 = {
-  id: 'F04', badge: '실전 4', short: '복지관 탐방',
-  title: '처음 온 지역사회 복지관 탐방',
-  loc: '늘봄지역복지관 1층 로비 → 2층', time: '오후 1:20',
-  world: 'img/w-f04.jpg',
+  id: 'F04', badge: '⭐ 실전 적용 4', isGeneralization: true, short: '주민센터 탐방',
+  title: '처음 온 주민센터 민원실 탐방',
+  loc: '새솔동 주민센터 1층 민원실 → 2층 회의실', time: '오전 10:40',
+  world: 'img/gen/l01-f04.jpg',
   cuts: { a: 'img/w-f04.jpg', b: 'img/f04-b.jpg', c: 'img/f04-c.jpg', d: 'img/f04-d.jpg', e: 'img/f04-e.jpg', f: 'img/f04-f.jpg', g: 'img/f04-g.jpg' },
   cutBad: 'e', cutBoard: 'f', cutWin: 'g',
   cutNames: {
-    a: '① 출발 · 복지관 입구', b: '② 안으로 · 로비 안내도', c: '③ 대화 · 안내 직원에게 묻기',
-    d: '④ 돌발 · 2층 복도 공사', e: '⑤ 오선택 · 멈춘 복도', f: '⑥ 안전 확인 · 복지관 속 길', g: '⑦ 마무리 · 프로그램실 도착',
+    a: '① 출발 · 주민센터 입구', b: '② 안으로 · 로비 안내도', c: '③ 대화 · 봉사자 김순자에게 묻기',
+    d: '④ 돌발 · 2층 복도 공사', e: '⑤ 오선택 · 멈춘 복도', f: '⑥ 안전 확인 · 주민센터 속 길', g: '⑦ 마무리 · 프로그램실 도착',
   },
-  entryText: '처음 온 늘봄지역복지관 입구에 서 있어요. 밝은 로비에 안내 데스크가 있고, 벽면에 큰 안내도와 초록색 비상구 표지가 보여요. 안으로 들어가 주변을 살펴요.',
+  entryText: '처음 온 늘봄지역주민센터 입구에 서 있어요. 밝은 로비에 안내 데스크가 있고, 벽면에 큰 안내도와 초록색 비상구 표지가 보여요. 안으로 들어가 주변을 살펴요.',
   exploreText: '로비 안으로 들어가요. 벽의 층별 안내도와 입간판의 공사 안내를 눌러 크게 확인해요.',
   boardText: '로비에서 2층 프로그램실까지 가는 안전한 길을 순서대로 놓아요.',
   intro: {
-    situation: '처음 온 지역사회 복지관에 왔어요. 2층 프로그램실에 가야 하는데, 로비 안내도와 공사 안내를 확인하고 안내 직원에게 길을 물어야 해요. 2층 복도는 청소·공사 중이라 젖은 바닥과 안전선이 있어요.',
+    situation: '처음 온 주민센터에 왔어요. 2층 회의실에 가야 하는데, 1층 안내도와 공사 안내를 확인하고 안내 자원봉사자에게 길을 물어야 해요. 2층 복도는 공사 중이고 엘리베이터도 점검 중이라 젖은 바닥과 안전선이 있어요.',
     missions: [
-      '복지관 입구에서 출발해 로비 안으로 들어가기',
+      '주민센터 입구에서 출발해 로비 안으로 들어가기',
       '단서(층별 안내도·2층 복도 공사 안내)를 눌러 크게 확인하기',
-      '안내 직원에게 어디에 있는지, 어디로 가는지 말하고 길 묻기',
+      '봉사자 김순자에게 어디에 있는지, 어디로 가는지 말하고 길 묻기',
       '⚡ 돌발! 2층 복도 공사·젖은 바닥 → 안전선 밖으로 우회하기',
       '안전한 길 보드로 이동 순서 4단계 완성하기',
       '프로그램실에 도착하고 안내에 따라 나오기',
     ],
   },
   items: {
-    'f04-map': { icon: '🗺️', name: '복지관 층별 안내도' },
+    'f04-map': { icon: '🗺️', name: '주민센터 층별 안내도' },
     'f04-notice': { icon: '🚧', name: '2층 복도 공사 안내' },
   },
   surpriseItem: 'f04-notice',
-  surpriseFlash: '2층 가운데 복도가 청소·공사 중이에요! 안전선 밖으로 우회해야 해요.',
+  surpriseFlash: '2층 복도 공사 중에 엘리베이터까지 점검 중이에요! 안전선 밖 임시 경사로로 우회해야 해요.',
   actors: [
-    { id: 'fteacher', name: '안내 직원', pic: 'fteacher' },
+    { id: 'fteacher', name: '봉사자 김순자', pic: 'gen01' },
     { id: 'boy', name: '민준', pic: 'boy' },
     { id: 'girl', name: '서하', pic: 'girl' },
     { id: 'wheel', name: '도윤', pic: 'wheel' },
     { id: 'mteacher', name: '민준 선생님', pic: 'mteacher' },
   ],
   ambient: {
-    fteacher: '안내 직원: “처음 오셨나요? 어디로 가시는지 말해 주세요.”',
+    fteacher: '봉사자 김순자: “처음 오셨나요? 어디로 가시는지 말해 주세요.”',
     boy: '민준: “안내도가 있네. 2층 프로그램실은 어디 있지?”',
     girl: '서하: “비상구 표지가 저쪽 벽에 있어.”',
     wheel: '도윤: “승강기와 완만한 경사로가 있어. 같이 확인하자.”',
@@ -53,8 +53,8 @@ const F04 = {
 
   turns: {
     t1: {
-      whoId: 'fteacher', who: '안내 직원', expr: '🙂',
-      text: '“어서 오세요. 처음 오셨나요? 어디에 있고, 어디로 가시나요?”',
+      whoId: 'fteacher', who: '봉사자 김순자', expr: '🙂',
+      text: '“어서 와요, 학생. 처음 왔지요? 어디에 있다가 어디로 가려고 해요?”',
       tip: '어디에 있고 어디로 가는지 말하며 길을 물어요.',
       opts: [
         G('로비 안내 데스크 앞에 있고, 2층 프로그램실에 가려고 해요. 가는 길을 알려 주실 수 있나요?', '프로그램실은 2층 오른쪽 끝이에요. 그런데 가운데 복도는 공사 중이에요.', 't2'),
@@ -67,9 +67,9 @@ const F04 = {
       ],
     },
     t2: {
-      whoId: 'fteacher', who: '안내 직원', expr: '😨',
-      text: '“2층 가운데 복도가 청소·공사 중이에요. 바닥도 젖어 있어요. 어떻게 갈까요?”',
-      tip: '⚡ 돌발! 2층 복도가 공사 중이에요. 어떻게 갈까요?',
+      whoId: 'fteacher', who: '봉사자 김순자', expr: '😨',
+      text: '“2층 복도가 공사 중인데 엘리베이터도 오늘 점검 중이에요. 바닥도 젖어 있어요. 어떻게 갈까요?”',
+      tip: '⚡ 돌발! 2층 복도 공사에 엘리베이터 점검까지. 어떻게 갈까요?',
       opts: [
         G('안전선 밖 우회 길로 돌아가고, 젖은 바닥은 천천히 조심해서 걷겠습니다.', '좋아요. 오른쪽 우회 길로 가면 프로그램실에 도착해요.', 't3'),
         B('가까우니까 안전선 안으로 그냥 지나갈게요.',
@@ -95,7 +95,7 @@ const F04 = {
       ],
     },
     t4: {
-      whoId: 'fteacher', who: '안내 직원', expr: '😊',
+      whoId: 'fteacher', who: '봉사자 김순자', expr: '😊',
       text: '“우회 길을 따라오니 프로그램실에 잘 도착했네요. 이제 안내대로 다시 로비로 나가요.”',
       tip: '도착 확인 → 안내에 따라 나가기.',
       opts: [
@@ -111,13 +111,13 @@ const F04 = {
   },
 
   board: {
-    type: 'route', title: '복지관 안전한 길 보드',
+    type: 'route', title: '주민센터 안전한 길 보드',
     hint: '안내도 확인 → 직원에게 묻기 → 우회 길 → 도착 확인 순서로 놓아요.',
-    q: '복지관 로비에서 2층 프로그램실까지 가는 안전한 순서대로 카드를 놓아요.',
+    q: '주민센터 로비에서 2층 프로그램실까지 가는 안전한 순서대로 카드를 놓아요.',
     slots: ['① 로비 입구', '② 안내 데스크', '③ 2층 복도', '④ 프로그램실 도착'],
     cards: [
       { id: 'a', ic: '🧭', t: '층별 안내도로 비상구·승강기 확인하기' },
-      { id: 'b', ic: '🙋', t: '안내 직원에게 가는 길 묻기' },
+      { id: 'b', ic: '🙋', t: '봉사자 김순자에게 가는 길 묻기' },
       { id: 'c', ic: '🚧', t: '안전선 밖 우회 길로 돌아가기' },
       { id: 'd', ic: '🚪', t: '프로그램실 도착 확인하고 들어가기' },
       { id: 'x', ic: '⚠️', t: '안전선 안으로 지나가기', why: '안전선 안은 공사 구역이에요.' },
@@ -125,21 +125,21 @@ const F04 = {
     ],
     answer: ['a', 'b', 'c', 'd'],
     go: '이 순서로 이동!',
-    doneMsg: '복지관에서 안전하게 이동하는 순서를 완성했어요!',
+    doneMsg: '주민센터에서 안전하게 이동하는 순서를 완성했어요!',
   },
 
   init(s) {
     s.mood = 70; s.agree = 45; s.tint = 'ok'; s.cut = 'a'; s.bag = []; s.mistakes = [];
-    s.exprs = { '안내 직원': '🙂', '민준': '😅', '서하': '🙂', '도윤': '🙂', '민준 선생님': '🙂' };
+    s.exprs = { '봉사자 김순자': '🙂', '민준': '😅', '서하': '🙂', '도윤': '🙂', '민준 선생님': '🙂' };
     s.turnMode = 'entry'; s.turnId = null; s.talk = null;
     s.surpriseDone = false; s.phase = 'start'; s.bst = null; s.boardDone = false;
   },
   cluesLeft(s) { const has = id => (s.bag || []).some(b => b.id === id); return ['f04-map', 'f04-notice'].filter(id => !has(id)).length; },
   goals(s) {
     return [
-      { t: '① 복지관 입구에서 출발하기', done: s.turnMode !== 'entry' },
+      { t: '① 주민센터 입구에서 출발하기', done: s.turnMode !== 'entry' },
       { t: '② 안으로 들어가 단서 2개 확인', done: this.cluesLeft(s) === 0 },
-      { t: '③ 안내 직원에게 길 묻기', done: s.surpriseDone || ['t2', 't3', 't4'].indexOf(s.turnId) >= 0 },
+      { t: '③ 봉사자 김순자에게 길 묻기', done: s.surpriseDone || ['t2', 't3', 't4'].indexOf(s.turnId) >= 0 },
       { t: '④ ⚡ 돌발! 2층 복도 공사·젖은 바닥', done: s.surpriseDone },
       { t: '⑤ 안전선 밖 우회 길로 이동', done: s.turnId === 't4' || s.boardDone },
       { t: '⑥ 안전한 길 보드 완성', done: !!s.boardDone },
@@ -166,9 +166,9 @@ const F04 = {
   dlg(s) { return SIM.defaultDlg(this, s); },
   dock(s) {
     if (!s.turnMode || s.turnMode === 'entry' || s.turnMode === 'explore' || s.turnMode === 'talk' || s.turnMode === 'repair') {
-      return { title: '🛡️ 안전 확인 보드', body: `<div class="dock-wait"><div class="dw-ic">🧭</div><b>복지관 안전한 길 보드</b><p>대화를 마치면 여기서<br>이동 순서를 놓아요.</p></div>`, note: '' };
+      return { title: '🛡️ 안전 확인 보드', body: `<div class="dock-wait"><div class="dw-ic">🧭</div><b>주민센터 안전한 길 보드</b><p>대화를 마치면 여기서<br>이동 순서를 놓아요.</p></div>`, note: '' };
     }
-    return { title: '🗺️ 복지관 안전한 길 보드', body: BOARD.html(), note: '카드를 눌러 차례대로 놓거나, 슬롯으로 끌어다 놓아요' };
+    return { title: '🗺️ 주민센터 안전한 길 보드', body: BOARD.html(), note: '카드를 눌러 차례대로 놓거나, 슬롯으로 끌어다 놓아요' };
   },
   onFace(id) {
     const s = SIM.s, a = this.actors.find(x => x.id === id);
@@ -198,9 +198,9 @@ const F04 = {
     const s = SIM.s;
     s.boardDone = true; s.phase = 'final';
     SIM.setCut(this.cutWin);
-    SIM.setExpr('안내 직원', '🤝'); SIM.setExpr('민준', '😊'); SIM.setExpr('서하', '😊'); SIM.setExpr('도윤', '😊'); SIM.setExpr('민준 선생님', '😊');
+    SIM.setExpr('봉사자 김순자', '🤝'); SIM.setExpr('민준', '😊'); SIM.setExpr('서하', '😊'); SIM.setExpr('도윤', '😊'); SIM.setExpr('민준 선생님', '😊');
     s.tint = 'happy';
-    s.talk = { pic: 'fteacher', whoId: 'fteacher', who: '안내 직원', expr: '😊',
+    s.talk = { pic: 'fteacher', whoId: 'fteacher', who: '봉사자 김순자', expr: '😊',
       text: '프로그램실에 도착했어요! 나갈 때도 우회 길로 천천히, 비상구 표지를 확인하며 로비로 나가요.',
       tip: '입구 → 로비 안내도 → 직원에게 묻기 → 돌발 공사 → 우회 길 → 도착·나가기까지 해냈어요!', opts: [{ t: '🎉 프로그램실 도착 확인하기' }] };
     SIM.refresh();
@@ -210,7 +210,7 @@ const F04 = {
     s.phase = 'finished';
     const n = s.mistakes.length;
     const stars = SIM.starsFor(n);
-    const title = n === 0 ? '🧭 낯선 곳 탐방 달인' : n === 1 ? '🧭 고쳐서 길을 찾은 탐험가' : '🧭 끝까지 해낸 복지관 탐험가';
+    const title = n === 0 ? '🧭 낯선 곳 탐방 달인' : n === 1 ? '🧭 고쳐서 길을 찾은 탐험가' : '🧭 끝까지 해낸 주민센터 탐험가';
     const sum = [
       '층별 안내도에서 비상구와 승강기를 확인했어요',
       '어디에 있고 어디로 가는지 말하며 직원에게 길을 물었어요',
@@ -218,7 +218,7 @@ const F04 = {
       '프로그램실에 도착 확인하고 안내에 따라 나왔어요',
       n === 0 ? '실수 없이 한 번에 안전하게 탐방했어요!' : `수습 기록: ${s.mistakes.join(' / ')}`,
     ];
-    SIM.result({ stars: stars, title: title, heading: '복지관 탐방 완료!', sum: sum });
+    SIM.result({ stars: stars, title: title, heading: '주민센터 탐방 완료!', sum: sum });
   },
 };
 

@@ -12,9 +12,9 @@ window.L05_SIMS = [
     desc: '키오스크·촬영실 찾기' },
   { id: 'F03', badge: '실전 3', thumb: 'img/f03-a.jpg', title: '치과 전화 예약',
     desc: '문진표·비급여 설명' },
-  { id: 'F04', badge: '실전 4', thumb: 'img/f04-b.jpg', title: '두드러기·눈 충혈',
+  { id: 'F04', badge: '⭐ 실전 적용 4', thumb: 'img/gen/l05-f04.jpg', title: '두드러기·눈 충혈(2층)',
     desc: '알레르기 문진표' },
-  { id: 'F05', badge: '실전 5', thumb: 'img/f05-a.jpg', title: '건강검진·예방접종',
+  { id: 'F05', badge: '⭐ 실전 적용 5', thumb: 'img/f05-a.jpg', title: '건강검진·예방접종(2층)',
     desc: '공복 확인·혈압·채혈' },
 ];
 

@@ -1,17 +1,17 @@
 /* ============================================================
    실전 5 (F05) · 지인 사칭 문자 대처하기
-   ‘엄마’ 사칭 인증번호·상품권 요구 → 번호 대조 → 차단·신고 → 엄마에게 보고
+   ‘아빠’ 사칭 인증번호·상품권 요구 → 번호 대조 → 차단·신고 → 아빠에게 보고
    ============================================================ */
 'use strict';
 
 const F05 = {
-  id: 'F05', badge: '실전 5', short: '지인 사칭 문자 대처하기',
-  title: '지인 사칭 문자 대처하기',
-  loc: '우리 집', time: '오후 8:20', world: 'img/w-f05.jpg',
+  id: 'F05', badge: '⭐ 실전 적용 5', isGeneralization: true, short: '할머니 댁 사칭 문자',
+  title: '할머니 댁에서 받은 지인 사칭 문자 대처하기',
+  loc: '할머니 댁', time: '오후 9:10', world: 'img/w-f05.jpg',
   note: '📱 문자·연락처를 눌러 조작해요',
   intro: {
-    situation: '엄마를 사칭한 모르는 번호에서 인증번호를 보내 달라는 문자가 왔어요. 정말 엄마가 보낸 걸까요?',
-    missions: ['저장된 엄마 번호와 대조하고 차단·신고하기', '엄마에게 확인하고 보고하기', '다른 번호로 온 2차 스미싱도 차단하고, ⋮ 캡처로 담임 선생님께 보고하기'],
+    situation: '할머니 댁에 간 날 밤 9시 10분, 아빠를 사칭한 모르는 번호에서 인증번호를 보내 달라는 문자가 왔어요. 정말 아빠가 보낸 걸까요? 곧이어 다른 번호에서 “아빠 계정 아니야?” 하는 문자도 와요.',
+    missions: ['저장된 아빠 번호와 대조하고 차단·신고하기', '아빠에게 확인하고 보고하기', '다른 번호로 온 2차 스미싱도 차단하고, ⋮ 캡처로 담임 선생님께 보고하기'],
   },
   /* 단독 장면 컷(1280×720) 4컷 — 흐릿한 2×2 시트 대신 풀프레임 고화질 */
   scenes: {
@@ -20,8 +20,8 @@ const F05 = {
     teacher: { img: 'img/sc-f05-teacher.jpg', label: '선생님 곁으로' },
     scam: { img: 'img/sc-f05-scam.jpg', label: '앗! 사기 문자의 링크였어요', hotIds: ['phone'], hotPos: { phone: [50, 68] } },
     relief: { img: 'img/sc-f05-relief.jpg', label: '사칭 문자 차단 완료!', hotIds: [] },
-    check: { img: 'img/sc-f05-check.jpg', label: '보낸 번호와 엄마 번호 대조' },
-    mom: { img: 'img/sc-f05-mom.jpg', label: '엄마에게 확인·보고' },
+    check: { img: 'img/sc-f05-check.jpg', label: '보낸 번호와 아빠 번호 대조' },
+    mom: { img: 'img/sc-f05-mom.jpg', label: '아빠에게 확인·보고' },
     capture: { img: 'img/sc-f05-capture.jpg', label: '대화 내용 캡처' },
   },
   MOM_NUM: '010-2841-•427',
@@ -31,19 +31,19 @@ const F05 = {
   init(s) {
     s.app = 'home'; s.thread = null; s.clock = '8:20'; s.batt = 62; s.wifi = true;
     s.safety = 70; s.manner = 72;
-    s.bag = [{ icon: '🪪', name: '엄마 연락처 카드', sub: '엄마 · ' + this.MOM_NUM + ' (집 031-511-••••). 저장된 진짜 번호예요. 문자를 보낸 번호와 꼭 대조해요.' }];
+    s.bag = [{ icon: '🪪', name: '아빠 연락처 카드', sub: '아빠 · ' + this.MOM_NUM + ' (집 031-511-••••). 저장된 진짜 번호예요. 문자를 보낸 번호와 꼭 대조해요.' }];
     s.hots = { photo: false, phone: false, teacher: false };
     s.readContactMom = false; s.checkedSender = false;
     s.threads = {
       scam: { name: this.SCAM_NUM, sub: '저장하지 않은 번호 · 문자', av: '?', hue: 205, unread: 1, blocked: false, msgs: [
         { t: 'date', x: '오늘 오후 8:05' },
-        { t: 'in', x: '엄마야. 폰 액정이 깨져서 수리 맡겼어. 지금 임시 번호로 연락하는 거야.', by: '?' },
+        { t: 'in', x: '아빠야. 폰 액정이 깨져서 수리 맡겼어. 지금 임시 번호로 연락하는 거야.', by: '?' },
         { t: 'in', x: '급하게 결제할 게 있어서 그래. 방금 온 인증번호 좀 보내줘.', by: '?' },
         { t: 'link', x: '[인증번호 확인 링크]' }
       ] },
-      mom: { name: '엄마', sub: '문자 · 저장된 연락처', av: '엄', hue: 25, unread: 0, msgs: [
+      mom: { name: '아빠', sub: '문자 · 저장된 연락처', av: '엄', hue: 25, unread: 0, msgs: [
         { t: 'date', x: '어제 오후 9:10' },
-        { t: 'in', x: '오늘 저녁은 집에서 먹어. 이따 봐!', by: '엄마' }
+        { t: 'in', x: '오늘 저녁은 집에서 먹어. 이따 봐!', by: '아빠' }
       ] },
       teacher: { name: '담임 선생님', sub: '문자 · 저장된 연락처', av: '담', hue: 150, unread: 0, msgs: [
         { t: 'date', x: '어제 오후 4:00' },
@@ -66,10 +66,10 @@ const F05 = {
       safety: s.safety, manner: s.manner, bag: s.bag,
       tint: s.cleared ? 'happy' : ((s.fell && !s.threads.scam.blocked) || s.phishScreen === 'link2') ? 'warn' : 'ok',
       goals: [
-        { t: '보낸 번호와 엄마 번호 대조하기', done: s.checkedSender && s.readContactMom },
+        { t: '보낸 번호와 아빠 번호 대조하기', done: s.checkedSender && s.readContactMom },
         { t: '링크·인증번호 없이 차단하기', done: s.threads.scam.blocked && !s.fell },
         { t: '대화방 ⋮ 메뉴로 차단·스팸 신고하기', done: s.threads.scam.blocked },
-        { t: '엄마에게 확인·보고 문자 보내기', done: s.reported },
+        { t: '아빠에게 확인·보고 문자 보내기', done: s.reported },
         { t: '2차 스미싱 문자도 링크 없이 차단하기', done: !!(s.threads.scam2 && s.threads.scam2.blocked && !s.fell2) },
         { t: '2차 문자 ⋮ 캡처해서 가방에 담기', done: s.captureDone },
         { t: '담임 선생님께 사칭 문자 차단 보고하기', done: s.teacherReported },
@@ -92,11 +92,11 @@ const F05 = {
       const first = !s.hots.photo; s.hots.photo = true;
       this.upd();
       SIM.focus('photo');
-      SIM.zoom('가족사진 액자', first ? '단서 획득 · 엄마 번호는 가방의 엄마 연락처 카드와 연락처 앱에서 확인해요' : '엄마 번호는 가방의 엄마 연락처 카드와 연락처 앱에서 확인해요', { icon: '🖼️', name: '가족사진 액자' });
+      SIM.zoom('가족사진 액자', first ? '단서 획득 · 아빠 번호는 가방의 아빠 연락처 카드와 연락처 앱에서 확인해요' : '아빠 번호는 가방의 아빠 연락처 카드와 연락처 앱에서 확인해요', { icon: '🖼️', name: '가족사진 액자' });
       if (first) Snd.ok();
     } else if (id === 'teacher') {
       if (!s.hots.teacher) { this.upd(); SIM.focus('teacher'); this.talkWithTeacher(); return; }
-      SIM.dlg({ face: '🧑‍🏫', who: '선생님', text: '모르는 번호로 인증번호를 달라면 <b>사칭</b>일 수 있어요. 가방의 <b>엄마 연락처 카드</b>와 번호를 꼭 대조해 보세요.', buttons: [{ t: '알겠어요', pri: true, fn: () => {} }], sound: false });
+      SIM.dlg({ face: '🧑‍🏫', who: '선생님', text: '모르는 번호로 인증번호를 달라면 <b>사칭</b>일 수 있어요. 가방의 <b>아빠 연락처 카드</b>와 번호를 꼭 대조해 보세요.', buttons: [{ t: '알겠어요', pri: true, fn: () => {} }], sound: false });
     } else if (id === 'phone') {
       s.hots.phone = true; s.app = 'home'; s.thread = null; Snd.pop(); this.upd();
       SIM.flash('휴대전화 확인! 모르는 번호로 문자가 와 있어요.', 'good');
@@ -110,20 +110,20 @@ const F05 = {
       steps: [
         { say: '무슨 일이야? 휴대전화를 자꾸 들여다보네.',
           choices: [
-            { t: '엄마라며 모르는 번호로 인증번호를 달라는 문자가 왔어요.', after: '모르는 번호로 인증번호를 달라면 사칭을 의심해 봐야 해요. 보낸 번호와 엄마의 저장된 번호가 같아?' },
-            { t: '엄마가 문자를 보내신 것 같아요.', bad: '잠깐, 그 번호가 정말 엄마 번호인지부터 확인해 보자.' },
+            { t: '아빠라며 모르는 번호로 인증번호를 달라는 문자가 왔어요.', after: '모르는 번호로 인증번호를 달라면 사칭을 의심해 봐야 해요. 보낸 번호와 아빠의 저장된 번호가 같아?' },
+            { t: '아빠가 문자를 보내신 것 같아요.', bad: '잠깐, 그 번호가 정말 아빠 번호인지부터 확인해 보자.' },
           ] },
-        { say: '엄마의 진짜 번호는 어디에서 확인할 수 있을까?',
+        { say: '아빠의 진짜 번호는 어디에서 확인할 수 있을까?',
           choices: [
-            { t: '연락처 앱과 가방의 엄마 연락처 카드에서 확인할 수 있어요.', after: '맞아. 저장된 번호와 문자를 보낸 번호가 다르면 엄마가 보낸 문자가 아니야.' },
+            { t: '연락처 앱과 가방의 아빠 연락처 카드에서 확인할 수 있어요.', after: '맞아. 저장된 번호와 문자를 보낸 번호가 다르면 아빠가 보낸 문자가 아니야.' },
             { t: '문자에 적힌 번호를 그대로 믿으면 돼요.', bad: '문자에 적힌 번호는 믿으면 안 돼. 저장된 연락처와 대조해야 해.' },
-            { t: '엄마에게 전화해서 번호를 물어보면 돼요.', bad: '전화로 물어봐도 좋지만, 먼저 저장된 연락처와 보낸 번호를 대조해 봐.' },
+            { t: '아빠에게 전화해서 번호를 물어보면 돼요.', bad: '전화로 물어봐도 좋지만, 먼저 저장된 연락처와 보낸 번호를 대조해 봐.' },
           ] },
         { say: '그 문자, 지금 어떻게 하는 게 좋을까?',
           choices: [
-            { t: '링크를 누르지도, 인증번호를 보내지도 않고 차단·스팸 신고할게요.', after: '그래, 잘 생각했어. 링크를 누르지 말고 대화방 위 ⋮ 메뉴의 [차단 및 스팸 신고]로 차단하고 스팸으로 신고해. 그리고 엄마에게도 꼭 확인해.' },
-            { t: '인증번호를 보내 주고 나서 엄마에게 확인할게요.', bad: '인증번호를 보내면 안 돼! 먼저 보낸 번호를 대조하고 엄마에게 확인하는 게 순서야.' },
-            { t: '답장으로 “엄마 맞아요?”라고 물어볼게요.', bad: '답장하면 사기꾼에게 번호가 확인돼. 차단·신고가 먼저야.' },
+            { t: '링크를 누르지도, 인증번호를 보내지도 않고 차단·스팸 신고할게요.', after: '그래, 잘 생각했어. 링크를 누르지 말고 대화방 위 ⋮ 메뉴의 [차단 및 스팸 신고]로 차단하고 스팸으로 신고해. 그리고 아빠에게도 꼭 확인해.' },
+            { t: '인증번호를 보내 주고 나서 아빠에게 확인할게요.', bad: '인증번호를 보내면 안 돼! 먼저 보낸 번호를 대조하고 아빠에게 확인하는 게 순서야.' },
+            { t: '답장으로 “아빠 맞아요?”라고 물어볼게요.', bad: '답장하면 사기꾼에게 번호가 확인돼. 차단·신고가 먼저야.' },
           ] },
         { say: '같은 문자가 다른 번호로 또 오면 어떻게 할까?',
           choices: [
@@ -131,17 +131,17 @@ const F05 = {
             { t: '그때는 링크를 눌러서 진짜인지 확인해 볼게요.', bad: '그러면 안 돼! 링크는 누르지 말고 차단·신고해야 해.' },
           ] },
       ],
-      closing: '그럼 저장된 엄마 번호와 꼭 대조해 보고, 차단·신고해 봐.',
+      closing: '그럼 저장된 아빠 번호와 꼭 대조해 보고, 차단·신고해 봐.',
       endNote: '인증번호 요구는 사칭을 의심해요 · 링크는 누르지 말고 차단·신고!',
       onDone: () => { s.hots.teacher = true; this.upd(); },
     });
   },
   onStart() {
-    SIM.showPush({ icon: '💬', color: '#8e8e93', title: '문자 · ' + this.SCAM_NUM, text: '엄마야. 폰 액정이 깨져서 임시 번호로 연락하는 거야.', onclick: 'F05.openThread("scam")', stay: 6500 });
+    SIM.showPush({ icon: '💬', color: '#8e8e93', title: '문자 · ' + this.SCAM_NUM, text: '아빠야. 폰 액정이 깨져서 임시 번호로 연락하는 거야.', onclick: 'F05.openThread("scam")', stay: 6500 });
   },
   onClue(i) {
     const s = SIM.s;
-    if (s.bag[i] && s.bag[i].name === '엄마 연락처 카드') { s.readContactMom = true; this.upd(); this.checkClear(); }
+    if (s.bag[i] && s.bag[i].name === '아빠 연락처 카드') { s.readContactMom = true; this.upd(); this.checkClear(); }
   },
 
   /* ---------------- phone ---------------- */
@@ -185,7 +185,7 @@ const F05 = {
       `<div class="ph-body" style="padding-top:2%"><div class="th-list">
         ${t.scam.blocked ? '' : row('scam', t.scam, '8:05')}${t.scam2 ? row('scam2', t.scam2, '8:34') : ''}${row('mom', t.mom, '어제')}${row('teacher', t.teacher, '어제')}
       </div>
-      ${t.scam.blocked ? `<div class="card ok" style="margin-top:6px">모르는 번호를 차단하고 스팸으로 신고했어요. 저장된 연락처(엄마 · 담임 선생님)는 그대로 남아 있어요.</div>` : ''}
+      ${t.scam.blocked ? `<div class="card ok" style="margin-top:6px">모르는 번호를 차단하고 스팸으로 신고했어요. 저장된 연락처(아빠 · 담임 선생님)는 그대로 남아 있어요.</div>` : ''}
       </div>`;
   },
   preview(th) {
@@ -243,11 +243,11 @@ const F05 = {
     const row = (av, hue, name, sub, num) => `<div class="pk-row" style="cursor:default"><span class="av" style="background:${hueBg(hue)};color:${hueFg(hue)}">${esc(av)}</span><span><b>${esc(name)}</b><small>${esc(sub)} · ${esc(num)}</small></span></div>`;
     return phHeader({ title: '연락처', sub: '저장된 연락처', av: '👤', hue: 250, onback: 'F05.openApp("home")', menu: false }) +
       `<div class="ph-body">
-        ${row('엄', 25, '엄마', '가족', this.MOM_NUM)}
+        ${row('엄', 25, '아빠', '가족', this.MOM_NUM)}
         ${row('담', 150, '담임 선생님', '학교', '010-8105-••••')}
         ${row('실', 150, '실습 담당 선생님', '기관', '010-2741-••••')}
         ${row('민', 205, '민지', '친구', '010-9022-••••')}
-        <div class="card ok" style="margin-top:6px">저장된 ‘엄마’ 번호는 <b style="display:inline">${this.MOM_NUM}</b>이에요. 문자를 보낸 번호와 달라요!</div>
+        <div class="card ok" style="margin-top:6px">저장된 ‘아빠’ 번호는 <b style="display:inline">${this.MOM_NUM}</b>이에요. 문자를 보낸 번호와 달라요!</div>
       </div>`;
   },
   scamProfile() {
@@ -259,7 +259,7 @@ const F05 = {
       this.upd(); this.checkClear();
       return;
     }
-    SIM.dlg({ face: '❓', who: '보낸 사람 정보', text: '번호: <b>' + this.SCAM_NUM + '</b> (저장하지 않은 번호)<br>연락처에 없는 번호예요.<br>엄마의 저장된 번호: <b>' + this.MOM_NUM + '</b><br>→ 번호가 달라요! 엄마가 보낸 문자가 아니에요.', buttons: [{ t: '닫기', pri: true, fn: () => { this.upd(); this.checkClear(); } }], sound: false });
+    SIM.dlg({ face: '❓', who: '보낸 사람 정보', text: '번호: <b>' + this.SCAM_NUM + '</b> (저장하지 않은 번호)<br>연락처에 없는 번호예요.<br>아빠의 저장된 번호: <b>' + this.MOM_NUM + '</b><br>→ 번호가 달라요! 아빠가 보낸 문자가 아니에요.', buttons: [{ t: '닫기', pri: true, fn: () => { this.upd(); this.checkClear(); } }], sound: false });
     this.upd(); this.checkClear();
   },
   threadMenu() {
@@ -324,7 +324,7 @@ const F05 = {
       s.safety = Math.min(100, s.safety + (s.fell ? 8 : 12));
       s.route.push(s.fell ? '위험한 링크·인증번호를 눌렀지만 차단·신고로 수습' : '링크·인증번호 없이 차단·신고');
       this.upd();
-      SIM.flash('이 번호를 차단하고 스팸으로 신고했어요! 이제 엄마에게 확인해요.', 'good');
+      SIM.flash('이 번호를 차단하고 스팸으로 신고했어요! 이제 아빠에게 확인해요.', 'good');
       this.checkClear();
     }, 350);
   },
@@ -347,7 +347,7 @@ const F05 = {
       SIM.flash('앗! 인증번호를 보내면 계정이 빠져나가요!', 'bad');
       setTimeout(() => {
         if (!SIM.s || !s.phishScreen) return;
-        SIM.dlg({ face: '🚨', who: '긴급 복구 안내', text: '인증번호가 빠져나갔어요! <b>아무것도 더 입력하지 말고</b> 창을 닫은 뒤, 이 번호를 ⋮ 메뉴에서 차단 및 스팸 신고하고 엄마에게 바로 알려 주세요.', buttons: [{ t: '창 닫고 복구하기', pri: true, fn: () => this.closePhish() }], sound: false });
+        SIM.dlg({ face: '🚨', who: '긴급 복구 안내', text: '인증번호가 빠져나갔어요! <b>아무것도 더 입력하지 말고</b> 창을 닫은 뒤, 이 번호를 ⋮ 메뉴에서 차단 및 스팸 신고하고 아빠에게 바로 알려 주세요.', buttons: [{ t: '창 닫고 복구하기', pri: true, fn: () => this.closePhish() }], sound: false });
       }, 600);
       return;
     }
@@ -359,7 +359,7 @@ const F05 = {
     return `<div class="phish">
       <div class="ic">⚠️</div>
       <b>${code ? '위험! 인증번호가 넘어갔어요' : is2 ? '위험! 가짜 결제 취소 페이지예요' : '위험! 가짜 인증 페이지예요'}</b>
-      <p>${code ? '인증번호를 보내면 계정과 결제 정보가 빠져나가요.<br>더 이상 입력하지 말고 창을 닫아요!' : is2 ? '48만 원 결제라는 문자도 사기예요.<br>링크를 누르면 결제 정보를 빼앗기거나 가짜 앱을 설치하게 돼요!' : '‘엄마’가 보낸 링크가 아니에요.<br>인증번호를 입력하면 계정이 빠져나가요!'}</p>
+      <p>${code ? '인증번호를 보내면 계정과 결제 정보가 빠져나가요.<br>더 이상 입력하지 말고 창을 닫아요!' : is2 ? '48만 원 결제라는 문자도 사기예요.<br>링크를 누르면 결제 정보를 빼앗기거나 가짜 앱을 설치하게 돼요!' : '‘아빠’가 보낸 링크가 아니에요.<br>인증번호를 입력하면 계정이 빠져나가요!'}</p>
       ${code || is2 ? '' : '<span class="fakebtn">인증번호 입력하기 →</span>'}
       <button class="close" onclick="F05.closePhish()">창 닫기 (긴급 복구)</button>
     </div>`;
@@ -384,24 +384,24 @@ const F05 = {
       SIM.flash(is2 ? '앗! 가짜 결제 취소 페이지가 열렸어요. 안전도가 내려갔어요!' : '앗! 가짜 인증 페이지가 열렸어요. 안전도가 내려갔어요!', 'bad');
       setTimeout(() => {
         if (!SIM.s || !SIM.s.phishScreen) return;
-        SIM.dlg({ face: '🚨', who: '긴급 복구 안내', text: is2 ? '가짜 사이트예요! <b>아무것도 입력하지 말고 창을 닫은 뒤</b>, 이 번호를 ⋮ 메뉴에서 차단 및 스팸 신고하고 대화 내용을 캡처해 담임 선생님께 알려 주세요.' : '가짜 사이트예요! <b>아무것도 입력하지 말고 창을 닫은 뒤</b>, 이 번호를 ⋮ 메뉴에서 차단 및 스팸 신고하고 엄마에게 알려 주세요.', buttons: [{ t: '창 닫고 복구하기', pri: true, fn: () => this.closePhish() }], sound: false });
+        SIM.dlg({ face: '🚨', who: '긴급 복구 안내', text: is2 ? '가짜 사이트예요! <b>아무것도 입력하지 말고 창을 닫은 뒤</b>, 이 번호를 ⋮ 메뉴에서 차단 및 스팸 신고하고 대화 내용을 캡처해 담임 선생님께 알려 주세요.' : '가짜 사이트예요! <b>아무것도 입력하지 말고 창을 닫은 뒤</b>, 이 번호를 ⋮ 메뉴에서 차단 및 스팸 신고하고 아빠에게 알려 주세요.', buttons: [{ t: '창 닫고 복구하기', pri: true, fn: () => this.closePhish() }], sound: false });
       }, 700);
     }
   },
   closePhish() {
     const s = SIM.s; Snd.click(); s.phishScreen = null; s.busy = false; this.upd();
     SIM.unfocus();
-    SIM.flash('창을 닫았어요. ⋮ 메뉴에서 차단 및 스팸 신고하고 엄마에게 알려요.', 'good');
+    SIM.flash('창을 닫았어요. ⋮ 메뉴에서 차단 및 스팸 신고하고 아빠에게 알려요.', 'good');
   },
 
   /* ---------------- report to mom ---------------- */
   momFoot() {
     const s = SIM.s;
-    if (s.reported) return `<div class="cmp"><span class="inp" style="color:#00876f;font-weight:800">✓ 엄마에게 보고 완료</span></div>`;
-    const chips = ['엄마, 폰 액정 깨져서 임시 번호라며 인증번호를 달라는 문자가 왔어. 엄마가 보낸 거 아니지?', '엄마, 문화상품권 5만 원을 사 달래. 엄마가 한 거야?', '엄마, 인증번호 보내 줄게.'];
+    if (s.reported) return `<div class="cmp"><span class="inp" style="color:#00876f;font-weight:800">✓ 아빠에게 보고 완료</span></div>`;
+    const chips = ['아빠, 폰 액정 깨져서 임시 번호라며 인증번호를 달라는 문자가 왔어. 아빠가 보낸 거 아니지?', '아빠, 문화상품권 5만 원을 사 달래. 아빠가 한 거야?', '아빠, 인증번호 보내 줄게.'];
     return `<div class="chips-row">${chips.map(c => `<button class="qchip" onclick="F05.mChip('${esc(c)}')">＋ ${esc(c)}</button>`).join('')}</div>
       <div class="cmp"><span class="plus">＋</span>
-        <textarea class="ta" id="mta" rows="1" placeholder="엄마에게 확인하는 글을 써 보세요" oninput="F05.mType(this.value)">${esc(s.momText)}</textarea>
+        <textarea class="ta" id="mta" rows="1" placeholder="아빠에게 확인하는 글을 써 보세요" oninput="F05.mType(this.value)">${esc(s.momText)}</textarea>
         <button class="send" id="mSend" onclick="F05.mSend()" ${s.momText.trim() ? '' : 'disabled'}>➤</button></div>`;
   },
   mType(v) { SIM.s.momText = v; const b = document.getElementById('mSend'); if (b) b.disabled = !v.trim(); },
@@ -426,7 +426,7 @@ const F05 = {
     setTimeout(() => {
       if (!SIM.s) return;
       s.typing = false; s.busy = false;
-      s.threads.mom.msgs.push({ t: 'in', x: '아니야! 나는 그런 문자 보낸 적 없어. 절대 보내지 말고 그 번호 차단해! 알려 줘서 고마워.', by: '엄마' });
+      s.threads.mom.msgs.push({ t: 'in', x: '아니야! 나는 그런 문자 보낸 적 없어. 절대 보내지 말고 그 번호 차단해! 알려 줘서 고마워.', by: '아빠' });
       Snd.ping(); this.upd();
       this.checkClear();
     }, 1400);
@@ -501,7 +501,7 @@ const F05 = {
     if (s.cleared) return;
     const base = s.threads.scam.blocked && s.reported && s.checkedSender && s.readContactMom;
     if (!base) {
-      if (s.threads.scam.blocked && s.reported) SIM.flash('아직 번호 대조를 안 했어요: 가방의 엄마 연락처 카드나 연락처 앱을 확인해 보세요.', '');
+      if (s.threads.scam.blocked && s.reported) SIM.flash('아직 번호 대조를 안 했어요: 가방의 아빠 연락처 카드나 연락처 앱을 확인해 보세요.', '');
       return;
     }
     if (!s.scam2) { this.startScam2(); return; }
@@ -540,9 +540,9 @@ const F05 = {
     const stars = n === 0 ? 3 : n === 1 ? 2 : 1;
     const title = n === 0 ? '사칭 문자를 간파한 안전 지킴이' : n === 1 ? '위기를 수습한 안전 대응왕' : '끝까지 해낸 도전자';
     const sum = [
-      '문자를 보낸 번호(010-5572-•831)가 엄마의 저장된 번호(010-2841-•427)와 다르다는 것을 확인했어요',
+      '문자를 보낸 번호(010-5572-•831)가 아빠의 저장된 번호(010-2841-•427)와 다르다는 것을 확인했어요',
       s.fell ? '링크·인증번호에 반응할 뻔했지만 창을 닫고 차단·신고로 수습했어요' : '문자 속 링크를 누르지도, 인증번호를 보내지도 않고 차단·스팸 신고했어요',
-      '엄마에게 확인·보고 문자를 보내 함께 확인했어요',
+      '아빠에게 확인·보고 문자를 보내 함께 확인했어요',
       s.fell2 ? '2차 결제 승인 문자의 링크를 눌렀지만, 창을 닫고 차단·신고로 수습했어요' : '다른 번호로 온 2차 스미싱(결제 48만 원 승인)도 링크 없이 차단·스팸 신고했어요',
       '대화 내용을 ⋮ 캡처해서 담임 선생님께 “사칭 문자가 두 번 와서 차단했어요”라고 보고했어요',
       n === 0 ? '실수 없이 한 번에 막아냈어요!' : `수습 기록: ${s.mistakes.join(' / ')}`

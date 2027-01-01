@@ -7,16 +7,16 @@
 
 window.L03_SIM_CTRL = window.L03_SIM_CTRL || {};
 const F05 = window.L03_SIM_CTRL.F05 = {
-  id: 'F05', badge: '실전 5', short: '주말 용돈 우선순위', title: '주말 용돈과 약속 우선순위',
-  loc: '내 방 · 토요일 아침', time: '오전 10:15', world: 'img/w-f05.jpg',
+  id: 'F05', badge: '⭐ 실전 적용 5', isGeneralization: true, short: '약속 변경·용돈 우선순위', title: '약속이 3시로 바뀐 토요일, 용돈과 우선순위',
+  loc: '거실 소파 · 토요일 아침', time: '오전 11:00', world: 'img/w-f05.jpg',
   intro: {
-    situation: '이번 주 용돈 2만 원이 있어요. 토요일 2시에 친구와 카페 약속이 있고, 갖고 싶었던 새 굿즈도 있고, 다음 주 등교할 때 꼭 필요한 교통비도 있어요. 무엇을 먼저 남길지 정해야 해요.',
+    situation: '이번 주 용돈 2만 원이 있어요. 토요일 2시에 친구와 카페 약속이 있었는데, 친구 최유진이 3시로 미뤄 달라는 문자를 보냈어요. 갖고 싶었던 새 굿즈는 오늘까지만 한정 판매고, 다음 주 등교할 때 꼭 필요한 교통비도 있어요. 무엇을 먼저 남길지 정해야 해요.',
     missions: ['용돈기입장에서 남은 돈과 꼭 필요한 돈 확인하기', '친구 약속 문자 확인하기', '무엇을 먼저 남길지 우선순위 순서표에 놓기', '결과 카드로 다음 주를 예측하고, 결과 확인하기'],
   },
   scenes: {
-    start: { img: 'img/w-f05.jpg', label: '내 방 · 토요일 아침 10:15' },
+    start: { img: 'img/w-f05.jpg', label: '거실 소파 · 토요일 아침 11:00' },
     ledger: { img: 'img/f05-ledger.jpg', label: '책상 위 용돈기입장' },
-    msg: { img: 'img/f05-msg.jpg', label: '친구 박서연이 보낸 문자' },
+    msg: { img: 'img/f05-msg.jpg', label: '친구 최유진이 보낸 문자' },
     decide: { img: 'img/f05-decide.jpg', label: '세 가지 카드를 나란히 놓고 생각해요' },
     oops: { img: 'img/f05-oops.jpg', label: '월요일 아침 · 버스비가 없어요!' },
     cafe: { img: 'img/f05-cafe.jpg', label: '토요일 오후 2시 · 카페 약속' },
@@ -24,7 +24,7 @@ const F05 = window.L03_SIM_CTRL.F05 = {
   },
   CLUES: {
     ledger: { icon: '📒', name: '용돈기입장', img: 'img/doc-f05-ledger.jpg', sub: '이번 주 용돈 20,000원. 다음 주 교통비는 꼭 따로 남겨 두기, 토요일 친구 약속, 갖고 싶은 굿즈는 남으면 쓰기.' },
-    msg: { icon: '💬', name: '친구 박서연 문자', img: 'img/doc-f05-msg.jpg', sub: '토요일 2시 카페 약속. 새로 나온 굿즈도 같이 보자고 해요. “다음 주 버스비는 남겨 뒀지?”' },
+    msg: { icon: '💬', name: '친구 최유진 문자', img: 'img/doc-f05-msg.jpg', sub: '토요일 3시로 약속 변경! 미안하다고 했어요. 새로 나온 굿즈도 같이 보자고 해요. “다음 주 버스비는 남겨 뒀지?”' },
   },
   CARDS: [
     { t: '다음 주 교통비', em: '🚌', note: '꼭' },
@@ -99,7 +99,7 @@ const F05 = window.L03_SIM_CTRL.F05 = {
 
   friendTalk() {
     return {
-      who: '박서연', face: simFace('girl'), role: '친구 · 토요일 2시 카페',
+      who: '최유진', face: simFace('girl'), role: '친구 · 토요일 2시 카페',
       steps: [
         { say: '토요일 카페 가면 <b>굿즈</b>도 살 거지?',
           choices: [
@@ -120,7 +120,7 @@ const F05 = window.L03_SIM_CTRL.F05 = {
         const s = SIM.s; s.phase = 'talk';
         SIM.scene('cafe', true); SIM.upd();
         SIM.dlg({
-          pic: 'girl', who: '박서연', text: '토요일 2시, 카페에서 즐겁게 수다를 떨었어요. 굿즈는 구경만 했어요.',
+          pic: 'girl', who: '최유진', text: '토요일 2시, 카페에서 즐겁게 수다를 떨었어요. 굿즈는 구경만 했어요.',
           buttons: [{ t: '월요일 아침이 됐어요', pri: true, fn: () => { SIM.closeDlg(); s.phase = 'end'; SIM.scene('bus', true); SIM.upd(); this.endDialog(); } }],
         });
       },

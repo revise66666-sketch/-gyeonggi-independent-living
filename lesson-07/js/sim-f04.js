@@ -1,18 +1,18 @@
 /* ============================================================
-   실전 4 (F04) · [식당] 태블릿/키오스크 주문이 막혔을 때 직원에게 도움 요청
+   실전 4 (F04) · [분식집] 태블릿/키오스크 주문이 막혔을 때 직원에게 도움 요청
    단서 확대 → 직원과 4턴 대화 → 돌발(결제 실패 · 카드 방향 오류) → 결제 조율 대화 →
    도움 요청 & 감사 보드 → 감사 인사·주문 완료 확인 → 결과
    ============================================================ */
 'use strict';
 
 const F04 = {
-  id: 'F04', badge: '실전 4', short: '키오스크 주문',
-  title: '키오스크 주문이 막혔어요 — 직원에게 도움 요청', loc: '식당', time: '점심 12:30', world: 'img/w-f04.jpg',
+  id: 'F04', badge: '⭐ 실전 적용 4', isGeneralization: true, short: '분식집 키오스크',
+  title: '분식집 키오스크가 멈췄어요 — 직원에게 도움 요청', loc: '분식집 · 점심 12:50', time: '점심 12:50', world: 'img/gen/l07-f04.jpg',
   startScene: 'base',
   mePt: 'img/pt-boy.jpg',
-  helper: { name: '식당 직원', role: '식당', pt: 'img/pt-woman.jpg' },
+  helper: { name: '주방 이모 김옥분', role: '분식집', pt: 'img/p-gen-l07.jpg' },
   scenes: {
-    base: { img: 'img/w-f04.jpg', name: '식당 키오스크' },
+    base: { img: 'img/w-f04.jpg', name: '분식집 키오스크' },
     busy: { img: 'img/sc-f04-busy.jpg', name: '음식을 나르느라 바쁜 직원' },
     help: { img: 'img/sc-f04-help.jpg', name: '직원이 화면을 같이 봐요' },
     tense: { img: 'img/sc-f04-check.jpg', name: '결제 화면에 빨간 불!' },
@@ -20,10 +20,10 @@ const F04 = {
     clue: { img: 'img/sc-f04-clue.jpg', name: '키오스크 화면 확대' },
   },
   intro: {
-    situation: '민준이는 식당에서 키오스크로 점심을 주문해요. 그런데 화면에서 ‘결제’ 버튼을 아무리 눌러도 넘어가지 않아요. 직원분은 음식을 나르느라 바빠 보여요.',
-    missions: ['오늘의 점심 메뉴 카드와 키오스크 화면을 확대해서 확인하기', '식당 직원에게 “기계로 주문하는 것 좀 도와주시겠어요?”라고 정확히 부탁하기', '돌발: 결제 실패(카드 방향 오류)를 확인 → 도움 요청 & 감사 보드 → 주문 완료·감사 인사까지 마치기'],
+    situation: '민준이는 분식집에서 키오스크로 점심을 주문해요. 그런데 화면이 20초 멈춘 뒤 처음으로 돌아가 버려 ‘결제’ 버튼을 아무리 눌러도 넘어가지 않아요. 주방 이모는 음식을 나르느라 바빠 보여요.',
+    missions: ['오늘의 점심 메뉴 카드와 키오스크 화면을 확대해서 확인하기', '주방 이모 김옥분에게 “기계로 주문하는 것 좀 도와주시겠어요?”라고 정확히 부탁하기', '돌발: 결제 실패(카드 방향 오류)를 확인 → 도움 요청 & 감사 보드 → 주문 완료·감사 인사까지 마치기'],
   },
-  hint: '무대의 메뉴 카드·키오스크 화면을 눌러 단서를 확인하고, 식당 직원을 눌러 이야기를 나눠 보세요.',
+  hint: '무대의 메뉴 카드·키오스크 화면을 눌러 단서를 확인하고, 주방 이모 김옥분을 눌러 이야기를 나눠 보세요.',
   needClues: ['menu', 'screen', 'cardsign'], needTalks: ['main', 'ask2'],
   clues: [
     { id: 'menu', icon: '📝', name: '오늘의 점심 메뉴 카드', hot: { x: 52, y: 82, label: '오늘의 점심 메뉴 카드' },
@@ -34,12 +34,12 @@ const F04 = {
       view: { kind: 'sign', tone: 'amber', icon: '💳', main: '카드는 칩이 위로!', sub: '카드를 반대로 넣으면 결제가 안 돼요', foot: '키오스크 옆 결제 안내' } },
   ],
   people: [
-    { name: '식당 직원', pt: 'img/pt-woman.jpg', talk: 'main', when: s => !s.doneTalks.main, hot: { x: 22, y: 42, label: '식당 직원과 대화' } },
-    { name: '식당 직원', pt: 'img/pt-woman.jpg', talk: 'ask2', when: s => !!s.doneTalks.main && !!s.doneClues.cardsign && !s.doneTalks.ask2, hot: { x: 22, y: 42, label: '결제를 다시 부탁해요' } },
+    { name: '주방 이모 김옥분', pt: 'img/p-gen-l07.jpg', talk: 'main', when: s => !s.doneTalks.main, hot: { x: 22, y: 42, label: '주방 이모 김옥분과 대화' } },
+    { name: '주방 이모 김옥분', pt: 'img/p-gen-l07.jpg', talk: 'ask2', when: s => !!s.doneTalks.main && !!s.doneClues.cardsign && !s.doneTalks.ask2, hot: { x: 22, y: 42, label: '결제를 다시 부탁해요' } },
   ],
   talks: {
     main: {
-      who: '식당 직원', role: '식당', pt: 'img/pt-woman.jpg', talkScene: 'busy',
+      who: '주방 이모 김옥분', role: '분식집', pt: 'img/p-gen-l07.jpg', talkScene: 'busy',
       face: '😥', startLabel: '음식 나르는 중', startLine: '“네, 잠시만요!”',
       turns: [
         { say: '“네, 잠시만요!” (음식 쟁반을 들고 바쁘게 움직이고 있어요.)',
@@ -83,7 +83,7 @@ const F04 = {
       doneLine: '“눌렀어요! 이제 카드를 넣으면 되나요?”',
     },
     ask2: {
-      who: '식당 직원', role: '식당', pt: 'img/pt-woman.jpg', talkScene: 'help',
+      who: '주방 이모 김옥분', role: '분식집', pt: 'img/p-gen-l07.jpg', talkScene: 'help',
       face: '🙂', startLabel: '결제 화면을 함께 봐요', startLine: '“어디 보자… 카드를 어떻게 넣으셨어요?”',
       turns: [
         { say: '“카드를 반대로 넣으셨네요. 칩이 위로 가게 다시 넣어 볼래요?”',
@@ -125,7 +125,7 @@ const F04 = {
       face: '😰', label: '당황', line: '“어? 카드를 넣었는데 왜 빨간 불이지…”', tone: 'bad' },
   ],
   board: {
-    who: '식당 직원', role: '식당', pt: 'img/pt-woman.jpg', face: '🙂',
+    who: '주방 이모 김옥분', role: '분식집', pt: 'img/p-gen-l07.jpg', face: '🙂',
     status: '카운터 옆에서 이쪽을 보고 있어요. 지금 말 걸어도 괜찮아 보여요.',
     look: [
       { t: '🙋 눈이 마주쳤어요 → 바로 결제를 부탁해요', ok: true },
@@ -145,7 +145,7 @@ const F04 = {
     doneMsg: '부르기 → 어디가 안 되는지 정확히 말하기 → 감사 인사까지 잘했어요!',
   },
   finalTalk: {
-    who: '식당 직원', role: '식당', pt: 'img/pt-woman.jpg',
+    who: '주방 이모 김옥분', role: '분식집', pt: 'img/p-gen-l07.jpg',
     face: '😊', startLabel: '결제 완료', startLine: '“결제 완료! 주문번호 27번 나왔어요.”',
     turns: [
       { say: '“결제 완료! 주문번호 27번 나왔어요.”',
@@ -173,7 +173,7 @@ const F04 = {
   goals(s) {
     return [
       { t: '🔍 오늘의 점심 메뉴 카드 · 키오스크 화면 확인', done: s.doneClues.menu && s.doneClues.screen },
-      { t: '💬 식당 직원과 대화 (4턴)', done: !!s.doneTalks.main },
+      { t: '💬 주방 이모 김옥분과 대화 (4턴)', done: !!s.doneTalks.main },
       { t: '⚡ 돌발 · 결제 실패(카드 방향 안내) 확인', done: !!s.doneClues.cardsign },
       { t: '🤝 결제 조율 대화 (3턴)', done: !!s.doneTalks.ask2 },
       { t: '🙏 도움 요청 & 감사 보드 완성', done: !!s.boardDone },

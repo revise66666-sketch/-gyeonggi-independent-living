@@ -12,10 +12,12 @@ window.L06_SIMS = [
     desc: '증상 카드·병원 권유' },
   { id: 'F03', badge: '실전 3', thumb: 'img/f03-a.jpg', title: '복용 여부 확인',
     desc: '기록지·약사 문의' },
-  { id: 'F04', badge: '실전 4', thumb: 'img/f04-a.jpg', title: '감기약·두통약 병용',
+  { id: 'F04', badge: '⭐ 실전 적용 4', thumb: 'img/gen/l06-f04.jpg', title: '할머니 댁 약 중복 확인',
     desc: '중복 성분·DUR' },
   { id: 'F05', badge: '실전 5', thumb: 'img/f05-b.jpg', title: '복약 후 발진 대처',
     desc: '숨가쁨 119·가벼운 불편' },
+  { id: 'F06', badge: '⭐ 실전 적용 6', thumb: 'img/f05-b.jpg', title: '밤 복약 이상 반응',
+    desc: '숨참·부종 119' },
 ];
 
 window.L06_DATA = {

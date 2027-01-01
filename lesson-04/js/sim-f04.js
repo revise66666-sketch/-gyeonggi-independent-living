@@ -1,23 +1,23 @@
 /* ============================================================
-   실전 4 (F04) · 1+1 · 행사 코너의 함정 (8,000원 · 편의점)
+   실전 4 (F04) · 1+1 · 행사 코너의 함정 (8,000원 · 마트)
    입구 → 문 열고 들어가기 → 행사 코너(1+1·2+1 판별) → 음료 냉장고 → 계산대(영수증 오결제 확인) → 출구
    ============================================================ */
 'use strict';
 window.L04_SIM_CTRL = window.L04_SIM_CTRL || {};
 
 L04_SIM_CTRL.F04 = {
-  id: 'F04', badge: '실전 4', short: '1+1 행사 함정', title: '1+1 · 행사 코너의 함정',
-  loc: '행복편의점 행사 코너', time: '오후 5:05', world: 'img/w-f04.jpg', budget: 8000,
+  id: 'F04', badge: '⭐ 실전 적용 4', isGeneralization: true, short: '마트 행사 함정', title: '별빛마트 1+1 · 행사 코너의 함정',
+  loc: '별빛마트 행사 코너', time: '오후 4:30', world: 'img/gen/l04-f04.jpg', budget: 8000,
   intro: {
-    situation: '친구 둘과 나눠 먹을 간식을 8,000원 안에서 사기로 했어요. 편의점 앞에는 1+1, 2+1 행사 현수막이 붙어 있어요. 행사 상품이 정말 싼지 계산해 보고, 영수증도 꼼꼼히 확인해요.',
+    situation: '친구 둘과 나눠 먹을 간식을 8,000원 안에서 사기로 했어요. 별빛마트 앞에는 1+1, 2+1 행사 현수막이 붙어 있어요. 진열대 가격표와 계산대 값이 다르다는 말도 있어요. 행사 상품이 정말 싼지 계산해 보고, 영수증도 꼼꼼히 확인해요.',
     missions: ['행사 POP를 보고 1봉지·1개만 필요할 때 진짜 싼 것 고르기', '필요 없는 2+1 행사품 유혹 참기', '음료 1+1이 진짜 이득인지 계산해 고르기', '영수증에서 1+1이 적용되지 않은 오결제를 찾아 말하기'],
   },
   scenes: {
-    base: { label: '편의점 입구 · 행사 현수막' },
+    base: { label: '마트 입구 · 행사 현수막' },
     shelf: { img: 'img/sc-f04-shelf.jpg', label: '행사 코너 (1+1·2+1)' },
     fridge: { img: 'img/sc-f04-fridge.jpg', label: '음료 냉장고' },
     counter: { img: 'img/sc-f04-counter.jpg', label: '계산대' },
-    exit: { img: 'img/sc-f04-exit.jpg', label: '편의점 밖' },
+    exit: { img: 'img/sc-f04-exit.jpg', label: '마트 밖' },
     calc: { img: 'img/sc-f04-calc.jpg', label: '1+1 단품 가격 계산' },
     refuse: { img: 'img/sc-f04-refuse.jpg', label: '필요 없는 2+1 참기' },
   },
@@ -130,10 +130,10 @@ L04_SIM_CTRL.F04 = {
     if (id === 'pay') {
       if (!s.cola) { SIM.flash('콜라를 아직 고르지 않았어요!', 'warn'); Snd.err(); return; }
       PAY.open({
-        title: '편의점 계산대', pay: 'card',
+        title: '마트 계산대', pay: 'card',
         items: [{ icon: '🍟', name: '감자칩', price: 1500 }, { icon: '🍫', name: '초코파이', price: 1600 }, { icon: '🥤', name: '콜라', price: 900, qty: 2 }],
         receipt: {
-          store: '행복편의점',
+          store: '별빛마트',
           issue: { total: 4900, hint: '콜라가 1+1 1,500원인데 900원씩 두 번 찍혔어요!' },
           lines: [{ n: '감자칩', p: 1500 }, { n: '초코파이', p: 1600 }, { n: '콜라', p: 900, bad: true }, { n: '콜라', p: 900, bad: true }],
           fixedLines: [{ n: '감자칩', p: 1500 }, { n: '초코파이', p: 1600 }, { n: '콜라 1+1', p: 1500 }],
@@ -165,7 +165,7 @@ L04_SIM_CTRL.F04 = {
 
   onStart() {
     const s = SIM.s;
-    SIM.dlg({ who: '🏷️ 행사 POP', face: '🏷️', text: '편의점 행사 코너에 왔어요. 친구와 나눠 먹을 간식 예산은 <b>8,000원</b>. 행사 상품이 진짜 싼지 계산해 봐요!', buttons: [
+    SIM.dlg({ who: '🏷️ 행사 POP', face: '🏷️', text: '별빛마트 행사 코너에 왔어요. 진열대 가격표(1,500원)와 계산대 값(1,800원)이 다르다는 소문이 있어요. 친구와 나눠 먹을 간식 예산은 <b>8,000원</b>. 행사 상품이 진짜 싼지 계산해 봐요!', buttons: [
       { t: '🏷️ 행사 POP 보기', pri: true, fn: () => { s.popRead = true; this.upd(); SIM.showItem({ icon: '🏷️', name: '행사 POP' }, '1+1·2+1은 필요한 수량일 때만 이득!'); } },
     ] });
   },

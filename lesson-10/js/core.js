@@ -18,7 +18,7 @@ function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* ignore
 /* 3D 얼굴 포트레이트 5종 (400×400, img/p-*.jpg) */
 const PORTRAITS = {
   boy: 'img/p-boy.jpg', girl: 'img/p-girl.jpg', wheel: 'img/p-wheel.jpg',
-  mteacher: 'img/p-mteacher.jpg', fteacher: 'img/p-fteacher.jpg',
+  mteacher: 'img/p-mteacher.jpg', fteacher: 'img/p-fteacher.jpg', gen10: 'img/p-gen-l10.jpg',
 };
 function faceSrc(pic) { return PORTRAITS[pic] || PORTRAITS.boy; }
 

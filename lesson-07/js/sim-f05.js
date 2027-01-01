@@ -1,29 +1,29 @@
 /* ============================================================
-   실전 5 (F05) · [이동] 공사 구간 우회 / 길 잃음 — 역무원에게 길 묻기
-   단서 확대 → 역무원과 4턴 대화 → 돌발(공사 구간 막힘) → 우회 길 조율 대화 →
+   실전 5 (F05) · [이동] 공사 구간 우회 / 길 잃음 — 안내 도우미 성은호에게 길 묻기
+   단서 확대 → 안내 도우미 성은호과 4턴 대화 → 돌발(공사 구간 막힘) → 우회 길 조율 대화 →
    도움 요청 & 감사 보드 → 감사 인사·도착 확인 → 결과
    ============================================================ */
 'use strict';
 
 const F05 = {
-  id: 'F05', badge: '실전 5', short: '공사 구간 길 묻기',
-  title: '공사 구간을 피해 43번 버스 정류장까지 길 묻기', loc: '지하철역 출구 앞', time: '오후 4:20', world: 'img/w-f05.jpg',
+  id: 'F05', badge: '⭐ 실전 적용 5', isGeneralization: true, short: '환승센터 길 묻기',
+  title: '버스환승센터 공사 구간을 피해 43번 정류장까지 길 묻기', loc: '버스환승센터 지하 1층', time: '오후 4:40', world: 'img/w-f05.jpg',
   startScene: 'base',
   mePt: 'img/pt-boy.jpg',
-  helper: { name: '역무원', role: '지하철역', pt: 'img/pt-staff.jpg' },
+  helper: { name: '안내 도우미 성은호', role: '지하철역', pt: 'img/pt-staff.jpg' },
   scenes: {
     base: { img: 'img/w-f05.jpg', name: '지하철역 출구 앞' },
-    busy: { img: 'img/sc-f05-busy.jpg', name: '다른 승객을 돕는 역무원' },
-    help: { img: 'img/sc-f05-help.jpg', name: '역무원에게 길을 물어요' },
+    busy: { img: 'img/sc-f05-busy.jpg', name: '다른 승객을 돕는 안내 도우미 성은호' },
+    help: { img: 'img/sc-f05-help.jpg', name: '안내 도우미 성은호에게 길을 물어요' },
     tense: { img: 'img/sc-f05-check.jpg', name: '가던 길이 공사로 막혔어요' },
     warm: { img: 'img/sc-f05-succ.jpg', name: '임시 통로로 안전하게 출발' },
     clue: { img: 'img/sc-f05-clue.jpg', name: '역 안내도 · 공사 안내 확대' },
   },
   intro: {
-    situation: '도현이는 학교에 가려고 지하철역에서 내렸어요. 43번 버스를 타야 하는데, 정류장이 어디에 있는지 모르겠어요. 게다가 3번 출구 쪽은 공사로 막혀 있어요. 역무원은 다른 승객을 안내하느라 바빠 보여요.',
-    missions: ['역 주변 안내도와 공사 안내 표지판을 확대해서 확인하기', '역무원에게 부드럽게 부르고 “43번 버스 정류장이 어디에 있는지” 길 묻기', '돌발: 공사 구간 확인 → 도움 요청 & 감사 보드 → 4번 출구·횡단보도·43번 정류장 도착 확인까지'],
+    situation: '도현이는 학교에 가려고 버스환승센터 지하 1층에 내렸어요. 43번 버스를 타야 하는데, 정류장이 어디에 있는지 모르겠어요. 게다가 3번 출구 쪽은 공사로 막혀 임시 표지판이 4번 출구 쪽을 가리켜요. 안내 도우미는 다른 승객을 안내하느라 바빠 보여요.',
+    missions: ['역 주변 안내도와 공사 안내 표지판을 확대해서 확인하기', '안내 도우미 성은호에게 부드럽게 부르고 “43번 버스 정류장이 어디에 있는지” 길 묻기', '돌발: 공사 구간 확인 → 도움 요청 & 감사 보드 → 4번 출구·횡단보도·43번 정류장 도착 확인까지'],
   },
-  hint: '무대의 안내도·표지판을 눌러 단서를 확인하고, 역무원을 눌러 이야기를 나눠 보세요.',
+  hint: '무대의 안내도·표지판을 눌러 단서를 확인하고, 안내 도우미 성은호을 눌러 이야기를 나눠 보세요.',
   needClues: ['map', 'notice', 'guidephoto'], needTalks: ['main', 'ask2'],
   clues: [
     { id: 'map', icon: '🗺️', name: '역 주변 안내도', hot: { x: 17, y: 42, label: '역 주변 안내도' },
@@ -34,16 +34,16 @@ const F05 = {
       view: { kind: 'photo', src: 'img/sc-f05-clue.jpg', callout: '임시 통행로 → 4번 출구', cap: '역 안내도와 공사 차단막 — 큰길을 따라 걸으면 4번 출구와 건너편 버스 정류장이 보여요.' } },
   ],
   people: [
-    { name: '역무원', pt: 'img/pt-staff.jpg', talk: 'main', when: s => !s.doneTalks.main, hot: { x: 75, y: 48, label: '역무원에게 길 묻기' } },
-    { name: '역무원', pt: 'img/pt-staff.jpg', talk: 'ask2', when: s => !!s.doneTalks.main && !!s.doneClues.notice && !s.doneTalks.ask2, hot: { x: 75, y: 48, label: '우회 길을 다시 여쭤봐요' } },
+    { name: '안내 도우미 성은호', pt: 'img/pt-staff.jpg', talk: 'main', when: s => !s.doneTalks.main, hot: { x: 75, y: 48, label: '안내 도우미 성은호에게 길 묻기' } },
+    { name: '안내 도우미 성은호', pt: 'img/pt-staff.jpg', talk: 'ask2', when: s => !!s.doneTalks.main && !!s.doneClues.notice && !s.doneTalks.ask2, hot: { x: 75, y: 48, label: '우회 길을 다시 여쭤봐요' } },
   ],
   talks: {
     main: {
-      who: '역무원', role: '지하철역', pt: 'img/pt-staff.jpg', talkScene: 'busy',
+      who: '안내 도우미 성은호', role: '지하철역', pt: 'img/pt-staff.jpg', talkScene: 'busy',
       face: '😥', startLabel: '다른 승객 안내 중', startLine: '“잠시만요, 이 승객분 안내만 드리고요.”',
       turns: [
         { say: '“잠시만요, 이 승객분 안내만 드리고요.” (다른 승객에게 개찰구를 알려 주고 있어요.)',
-          prompt: '바쁜 역무원분께 어떻게 말을 걸까요?',
+          prompt: '바쁜 안내 도우미 성은호분께 어떻게 말을 걸까요?',
           choices: [
             { t: '“죄송하지만 다 안내하신 뒤 잠시 괜찮으신가요? 길을 잃어서요.”', ok: true, reply: '“아, 네. 금방 끝나요. 잠시만 기다려 주세요.”', replyFace: '😊', replyLabel: '기다려 줘서 고마움' },
             { t: '“저기요! 빨리 길 좀 알려주세요!”', react: { face: '😖', label: '당황', line: '“아이고, 놀랐어요. 이 안내만 끝내고 도와드릴게요.”' } },
@@ -83,7 +83,7 @@ const F05 = {
       doneLine: '“4번 출구로 가면 되는 거군요!”',
     },
     ask2: {
-      who: '역무원', role: '지하철역', pt: 'img/pt-staff.jpg', talkScene: 'help',
+      who: '안내 도우미 성은호', role: '지하철역', pt: 'img/pt-staff.jpg', talkScene: 'help',
       face: '🙂', startLabel: '우회 길을 함께 확인', startLine: '“4번 출구 쪽으로 가는 길을 같이 확인해 볼까요?”',
       turns: [
         { say: '“4번 출구는 저쪽 노란 선을 따라가면 나와요. 보이세요?”',
@@ -125,11 +125,11 @@ const F05 = {
       face: '😰', label: '당황', line: '“어? 여기 못 지나가잖아… 어디로 가야 하지?”', tone: 'bad' },
   ],
   board: {
-    who: '역무원', role: '지하철역', pt: 'img/pt-staff.jpg', face: '🙂',
+    who: '안내 도우미 성은호', role: '지하철역', pt: 'img/pt-staff.jpg', face: '🙂',
     status: '개찰구 옆에 서서 이쪽을 보고 있어요. 지금 말 걸어도 괜찮아 보여요.',
     look: [
       { t: '🙋 눈이 마주쳤어요 → 바로 길을 여쭤봐요', ok: true },
-      { t: '👀 공사 구간을 혼자 뚫고 지나가요', ok: false, fb: '공사 구간은 위험해요. 역무원분께 우회 길을 여쭤봐요.' },
+      { t: '👀 공사 구간을 혼자 뚫고 지나가요', ok: false, fb: '공사 구간은 위험해요. 안내 도우미 성은호분께 우회 길을 여쭤봐요.' },
     ],
     lookOk: { face: '😊', label: '미소', line: '“네, 어디로 가시려고요?”' },
     lookBad: { face: '😨', label: '놀람', line: '“거기는 공사 중이라 위험해요! 이리로 오세요.”' },
@@ -139,13 +139,13 @@ const F05 = {
       [2, 1, '자세히 알려 주셔서 감사합니다!'],
       [0, 0, '어디로 가야 해요? 빨리요!', '재촉하는 말은 상대를 불편하게 해요. “실례합니다, 잠시 괜찮으신가요?”로 불러요.'],
       [1, 0, '길 몰라요.', '어디에 가려는지, 무엇을 타야 하는지 정확히 말해요.'],
-      [2, 0, '아, 네…', '길을 알려 주신 역무원분께 감사 인사를 해요.'],
+      [2, 0, '아, 네…', '길을 알려 주신 안내 도우미 성은호분께 감사 인사를 해요.'],
     ],
     reply: '4번 출구로 나가서 횡단보도를 건너면 43번 정류장이 바로 보여요.',
     doneMsg: '부르기 → 어디에 가는지 정확히 말하기 → 감사 인사까지 잘했어요!',
   },
   finalTalk: {
-    who: '역무원', role: '지하철역', pt: 'img/pt-staff.jpg',
+    who: '안내 도우미 성은호', role: '지하철역', pt: 'img/pt-staff.jpg',
     face: '😊', startLabel: '안전하게 출발', startLine: '“4번 출구 쪽으로 안전하게 잘 갔나요?”',
     turns: [
       { say: '“4번 출구 쪽으로 안전하게 잘 갔나요?”',
@@ -173,7 +173,7 @@ const F05 = {
   goals(s) {
     return [
       { t: '🔍 역 주변 안내도 확인', done: !!s.doneClues.map },
-      { t: '💬 역무원과 대화 (4턴)', done: !!s.doneTalks.main },
+      { t: '💬 안내 도우미 성은호과 대화 (4턴)', done: !!s.doneTalks.main },
       { t: '⚡ 돌발 · 공사 안내 표지판·안내도 확대 확인', done: s.doneClues.notice && s.doneClues.guidephoto },
       { t: '🤝 우회 길 조율 대화 (3턴)', done: !!s.doneTalks.ask2 },
       { t: '🙏 도움 요청 & 감사 보드 완성', done: !!s.boardDone },
@@ -181,9 +181,9 @@ const F05 = {
     ];
   },
   summary: [
-    '바쁜 역무원분을 기다렸다가 “잠시 괜찮으신가요?”라고 부르고, “43번 버스 정류장이 어디에 있는지 모르겠어요”라고 정확히 말했어요.',
+    '바쁜 안내 도우미 성은호분을 기다렸다가 “잠시 괜찮으신가요?”라고 부르고, “43번 버스 정류장이 어디에 있는지 모르겠어요”라고 정확히 말했어요.',
     '돌발: 3번 출구가 공사 중! 안내도를 확인하고 “4번 출구 → 임시 통행로 → 횡단보도 → 43번 정류장” 순서를 다시 확인했어요.',
-    '초록불을 확인하고 안전하게 건너는 약속을 기억하고, 역무원분께 감사 인사를 전했어요.',
+    '초록불을 확인하고 안전하게 건너는 약속을 기억하고, 안내 도우미 성은호분께 감사 인사를 전했어요.',
   ],
   resultHeading: '공사 구간을 피해 안전하게 도착한 길 찾기 달인!',
   badgeTitle: '안전한 길 찾기 달인', badgeEmoji: '🚏',

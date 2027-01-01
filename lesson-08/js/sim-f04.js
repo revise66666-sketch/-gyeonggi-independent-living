@@ -1,14 +1,14 @@
 /* ============================================================
    실전 4 (F04) · 친구의 무리한 돈/물건 빌려달라는 부탁 거절하기
-   단서 확대(용돈 메모·지갑·교통카드) → 하준·담당 선생님 대화
+   단서 확대(용돈 메모·지갑·교통카드) → 준서·담당 선생님 대화
    → 돌발(“너만 믿는데!” 조르기) → 거절 유지 대화 → 표현·거절 보드
    → 대안 제시·마무리 → 결과 확인
    ============================================================ */
 'use strict';
 
 const F04 = {
-  id: 'F04', badge: '실전 4', short: '용돈 빌려주기 거절', title: '용돈을 빌려 달라는 친구',
-  loc: '교실', time: '점심시간', world: 'img/w-f04.jpg', startScene: 'base',
+  id: 'F04', badge: '⭐ 실전 적용 4', isGeneralization: true, short: '급식실 앞 용돈 거절', title: '급식실 앞에서 용돈을 빌려 달라는 친구',
+  loc: '급식실 앞 복도', time: '점심시간 12:40', world: 'img/gen/l08-f04.jpg', startScene: 'base',
   scenes: {
     base: { img: 'img/w-f04.jpg', name: '점심시간 교실' },
     tense: { img: 'img/f04-b.jpg', name: '“너만 믿는데!” 조르기' },
@@ -17,16 +17,16 @@ const F04 = {
     clue: { img: 'img/f04-e.jpg', name: '책상 위 지갑과 메모' },
   },
   intro: {
-    situation: '점심시간, 친구 하준이가 다가와 “나 오늘 간식 살 돈이 없어. 5천 원만 빌려줄 수 있어?”라고 부탁해요. 나는 이번 주 용돈을 버스비와 간식비로 나눠 쓰기로 했어요. 정중하지만 단호하게 거절해 볼까요?',
+    situation: '점심시간 12시 40분, 급식실 앞 복도에서 친구 준서가 다가와 “나 오늘 간식 살 돈이 없어. 5천 원만 빌려줄 수 있어?”라고 부탁해요. 옆에서 다른 친구 둘도 지켜보고 있어요. 나는 이번 주 용돈을 버스비와 간식비로 나눠 쓰기로 했어요. 정중하지만 단호하게 거절해 볼까요?',
     missions: [
       '용돈 사용 메모 · 지갑 속 · 교통카드 확대 확인하기',
-      '하준이와 담당 선생님을 눌러 3턴씩 대화하기',
+      '준서이와 담당 선생님을 눌러 3턴씩 대화하기',
       '표현·거절 보드로 단호하게 거절하고, “너만 믿는데!” 조르기에도 흔들리지 않고 대안까지 제시해 마무리하기',
     ],
   },
-  hint: '무대의 용돈 메모·지갑·교통카드를 눌러 단서를 확인하고, 하준이와 담당 선생님을 눌러 이야기를 나눠 보세요.',
+  hint: '무대의 용돈 메모·지갑·교통카드를 눌러 단서를 확인하고, 준서이와 담당 선생님을 눌러 이야기를 나눠 보세요.',
   needClues: ['memo', 'wallet', 'card'], needTalks: ['hajun', 'teacher', 'hold'],
-  init(s) { s.avatar = 'img/av-wheel.jpg'; s.whoName = '하준이의 지금 표정'; s.face = '😅'; s.faceLabel = '어색한 웃음'; s.faceLine = '“야, 나 잠깐 부탁 하나만 할게.”'; s.tone = 'calm'; },
+  init(s) { s.avatar = 'img/p-gen-l08.jpg'; s.whoName = '준서이의 지금 표정'; s.face = '😅'; s.faceLabel = '어색한 웃음'; s.faceLine = '“야, 나 잠깐 부탁 하나만 할게.”'; s.tone = 'calm'; },
 
   clues: [
     { id: 'memo', icon: '📝', name: '용돈 사용 메모', hot: { x: 38, y: 63, label: '용돈 사용 메모' },
@@ -40,15 +40,15 @@ const F04 = {
         rows: [['이름', '행복교통카드'], ['잔액', '4,000원'], ['써야 할 곳', '등교·하교 버스']] } },
   ],
   people: [
-    { name: '하준', talk: 'hajun', avatar: 'img/av-wheel.jpg', hot: { x: 50, y: 36, label: '하준이와 대화' }, when: s => !s.fired.ev1 },
-    { name: '하준', talk: 'hold', avatar: 'img/av-wheel.jpg', hot: { x: 50, y: 36, label: '하준이와 다시 대화' }, when: s => !!s.fired.ev1, urgent: true },
+    { name: '준서', talk: 'hajun', avatar: 'img/p-gen-l08.jpg', hot: { x: 50, y: 36, label: '준서이와 대화' }, when: s => !s.fired.ev1 },
+    { name: '준서', talk: 'hold', avatar: 'img/p-gen-l08.jpg', hot: { x: 50, y: 36, label: '준서이와 다시 대화' }, when: s => !!s.fired.ev1, urgent: true },
     { name: '담당 선생님', talk: 'teacher', avatar: 'img/av-mteacher.jpg', hot: { x: 66, y: 22, label: '담당 선생님과 대화' } },
   ],
   talks: {
     hajun: {
-      who: '하준', avatar: 'img/av-wheel.jpg', face: '😅', startLabel: '어색한 웃음', startLine: '“야, 나 잠깐 부탁 하나만 할게.”',
+      who: '준서', avatar: 'img/p-gen-l08.jpg', face: '😅', startLabel: '어색한 웃음', startLine: '“야, 나 잠깐 부탁 하나만 할게.”',
       turns: [
-        { say: '“하준: 야, 나 오늘 간식 살 돈이 없어서 그래. 5천 원만 빌려줄 수 있어? 내일 꼭 갚을게!”',
+        { say: '“준서: 야, 나 오늘 간식 살 돈이 없어서 그래. 5천 원만 빌려줄 수 있어? 내일 꼭 갚을게!”',
           choices: [
             { t: '“미안하지만 돈은 빌려줄 수 없어. 이번 주 용돈은 버스비랑 간식비로 다 정해 뒀어.”', ok: true, reply: '“아… 그래? 알았어. 미안, 갑자기 부탁했네.”', replyFace: '🙂', replyLabel: '물러섬' },
             { t: '“어… 응, 그럼 빌려줄게.”', react: { face: '😥', label: '부담', line: '“정말 괜찮아? 네 지갑에 돈이 별로 없어 보이는데…”' } },
@@ -56,7 +56,7 @@ const F04 = {
           ],
           repairGood: '“미안, 내가 너무 차갑게 말했어. 나는 돈은 빌려줄 수 없어. 이번 주 용돈은 다 정해 뒀거든.”',
           repairBad: '“돈 없는 건 네 문제야. 알아서 해.”' },
-        { say: '“하준: 나 진짜 급해서 그래. 3천 원만이라도 안 될까? 우리 친구잖아.”',
+        { say: '“준서: 나 진짜 급해서 그래. 3천 원만이라도 안 될까? 우리 친구잖아.”',
           choices: [
             { t: '“친구라서 더 정확하게 말할게. 나는 돈은 빌려주지 않아. 대신 내 간식을 같이 먹자.”', ok: true, reply: '“그래… 네가 그렇게 말하니까 오히려 미안하다. 간식 같이 먹자!”', replyFace: '😊', replyLabel: '마음 풀림' },
             { t: '“그럼 3천 원만 빌려줄게.”', react: { face: '😥', label: '부담', line: '“네가 무리하는 것 같아서 나도 마음이 편치 않아.”' } },
@@ -64,7 +64,7 @@ const F04 = {
           ],
           repairGood: '“미안, 내가 너무 세게 말했어. 나는 돈은 못 빌려주지만, 내 간식은 같이 먹을 수 있어.”',
           repairBad: '“친구면 빌려주는 거야. 너는 친구가 아니야?”' },
-        { say: '“하준: 알았어, 돈 얘기는 그만할게. 그런데 나 오늘 간식도 없어서 배고파…”',
+        { say: '“준서: 알았어, 돈 얘기는 그만할게. 그런데 나 오늘 간식도 없어서 배고파…”',
           choices: [
             { t: '“나 오늘 간식으로 빵 두 개 가져왔어. 하나 나눠 먹자.”', ok: true, reply: '“진짜? 고마워! 너랑 같이 먹으니까 훨씬 좋다!”', replyFace: '🥳', replyLabel: '기쁨' },
             { t: '“그건 내 알 바 아니야. 알아서 해.”', react: { face: '😞', label: '서운함', line: '“그렇게 말하면 나는 완전히 밀려난 기분이야.”' } },
@@ -73,7 +73,7 @@ const F04 = {
           repairGood: '“미안, 내가 퉁명스럽게 말했어. 나 오늘 빵 두 개 가져왔는데 같이 먹을래?”',
           repairBad: '“배고픈 건 네가 알아서 해야지.”' },
       ],
-      doneFlash: '하준이와 이야기를 나눴어요! 이제 담당 선생님과도 이야기해 보세요.',
+      doneFlash: '준서이와 이야기를 나눴어요! 이제 담당 선생님과도 이야기해 보세요.',
       doneLine: '“오늘 간식은 같이 먹자!”',
     },
     teacher: {
@@ -83,7 +83,7 @@ const F04 = {
           choices: [
             { t: '“친구가 ‘너만 믿는데’라고 조르면 거절하기가 어렵고 미안해져요.”', ok: true, reply: '“그 마음 이해해요. 그런데 돈은 함부로 빌려주지 않아도 된답니다.”', replyFace: '😊', replyLabel: '들어주심' },
             { t: '“아무 문제 없어요. (그냥 지나간다)”', react: { face: '🙂', label: '기다림', line: '“괜찮아요. 이야기하고 싶어지면 언제든 와요.”' } },
-            { t: '“선생님, 하준이를 혼내 주세요.”', react: { face: '😟', label: '당황', line: '“혼내기보다, 네가 정중하게 거절하는 연습을 해 보면 어떨까요?”' } },
+            { t: '“선생님, 준서이를 혼내 주세요.”', react: { face: '😟', label: '당황', line: '“혼내기보다, 네가 정중하게 거절하는 연습을 해 보면 어떨까요?”' } },
           ],
           repairGood: '“죄송해요, 제가 너무 심하게 말했어요. 친구에게 차분하게 거절해 볼게요.”',
           repairBad: '“선생님이 알아서 하세요.”' },
@@ -104,22 +104,22 @@ const F04 = {
           repairGood: '“미안해요. 정중하게 거절하고, 대신 같이 간식을 먹자고 말해 볼게요.”',
           repairBad: '“그냥 피하면 되지 않을까요?”' },
       ],
-      doneFlash: '담당 선생님과 이야기를 나눴어요! 이제 하준이와 다시 마주쳐요.',
+      doneFlash: '담당 선생님과 이야기를 나눴어요! 이제 준서이와 다시 마주쳐요.',
       doneLine: '“거절과 대안을 함께 말하면 돼요!”',
     },
     hold: {
-      who: '하준', avatar: 'img/av-wheel.jpg', face: '😟', startLabel: '조르는 중',
+      who: '준서', avatar: 'img/p-gen-l08.jpg', face: '😟', startLabel: '조르는 중',
       startLine: '“너만 믿는데! 3천 원만 빌려줘. 내일 꼭 갚을게!” (내 팔을 잡는다)',
       turns: [
-        { say: '“하준: 너만 믿는데! 3천 원만 빌려줘. 내일 꼭 갚을게!”',
+        { say: '“준서: 너만 믿는데! 3천 원만 빌려줘. 내일 꼭 갚을게!”',
           choices: [
-            { t: '“하준아, 미안하지만 돈은 빌려줄 수 없어. 내가 못 해 주는 거라 미안해.”', ok: true, reply: '“알았어… 네가 그렇게까지 말하면 안 되겠구나. 미안, 내가 너무 졸랐다.”', replyFace: '😊', replyLabel: '수긍' },
+            { t: '“준서아, 미안하지만 돈은 빌려줄 수 없어. 내가 못 해 주는 거라 미안해.”', ok: true, reply: '“알았어… 네가 그렇게까지 말하면 안 되겠구나. 미안, 내가 너무 졸랐다.”', replyFace: '😊', replyLabel: '수긍' },
             { t: '“어… 그럼 3천 원만 빌려줄게.”', react: { face: '😥', label: '부담', line: '“네가 어렵다고 했는데 받으면 안 될 것 같아.”' } },
             { t: '“너 때문에 내가 힘들어. 그만 좀 해.”', react: { face: '😞', label: '서운함', line: '“화내지 말고, 싫으면 싫다고 다시 말해 줘.”' } },
           ],
           repairGood: '“미안, 내가 세게 말했어. 나는 돈은 빌려줄 수 없어.”',
           repairBad: '“그냥 3천 원 줄게. 됐지?”' },
-        { say: '“하준: 알았어, 내가 너무 졸랐어. 그런데 나 진짜 돈이 없어서 오늘 점심도 못 먹을 것 같아…”',
+        { say: '“준서: 알았어, 내가 너무 졸랐어. 그런데 나 진짜 돈이 없어서 오늘 점심도 못 먹을 것 같아…”',
           choices: [
             { t: '“그렇구나. 나는 돈은 못 빌려주지만, 오늘 내 간식을 나눠 먹을 수 있어. 같이 먹자.”', ok: true, reply: '“진짜? 고마워! 너 정말 최고다!”', replyFace: '😊', replyLabel: '화해' },
             { t: '“그건 네가 알아서 해. 나는 몰라.”', react: { face: '😞', label: '서운함', line: '“알았어… 미안, 내가 말을 좀 너무 했나.”' } },
@@ -135,9 +135,9 @@ const F04 = {
   events: [
     { id: 'ev1', when: s => s.doneTalks.hajun && s.doneClues.memo,
       ribbon: '돌발 · “너만 믿는데!” 하고 조르며 팔을 잡아요!',
-      flash: '돌발! 하준이가 “너만 믿는데!”라고 하며 내 팔을 잡고 놓지 않아요. 흔들리지 않고 어떻게 말할까요?',
+      flash: '돌발! 준서이가 “너만 믿는데!”라고 하며 내 팔을 잡고 놓지 않아요. 흔들리지 않고 어떻게 말할까요?',
       scene: 'tense', tableStage: 1, face: '😟', label: '조르는 중', line: '“너만 믿는데! 3천 원만, 응? 얼굴만 봐서라도!”', tone: 'bad',
-      avatar: 'img/av-wheel.jpg', whoName: '하준이의 지금 표정' },
+      avatar: 'img/p-gen-l08.jpg', whoName: '준서이의 지금 표정' },
   ],
   table(s) {
     const st = s.tableStage || 0;
@@ -152,7 +152,7 @@ const F04 = {
       note: '이번 주 용돈은 쓸 곳이 정해져 있어요.' };
   },
   expr: {
-    dial: { q: '하준이에게 어떻게 말할까요?', target: [3, 3], why: '미안하다고 한마디 붙이고, “돈은 빌려줄 수 없어”라고 흔들리지 않고 단호하게 말해요.' },
+    dial: { q: '준서이에게 어떻게 말할까요?', target: [3, 3], why: '미안하다고 한마디 붙이고, “돈은 빌려줄 수 없어”라고 흔들리지 않고 단호하게 말해요.' },
     bubble: {
       slots: [{ key: 'say', label: '거절 말' }, { key: 'why', label: '이유·대안' }],
       bank: [
@@ -178,7 +178,7 @@ const F04 = {
   goals(s) {
     return [
       { t: '용돈 메모 · 지갑 · 교통카드 확대 확인', done: s.doneClues.memo && s.doneClues.wallet && s.doneClues.card },
-      { t: '하준이와 대화하기 (3턴)', done: !!s.doneTalks.hajun },
+      { t: '준서이와 대화하기 (3턴)', done: !!s.doneTalks.hajun },
       { t: '담당 선생님과 대화하기 (3턴)', done: !!s.doneTalks.teacher },
       { t: '돌발: “너만 믿는데!” 조르기 — 거절 유지 (2턴)', done: !!s.doneTalks.hold },
       { t: '표현 보드: 온도계 · 말풍선 · 신호', done: s.exprDone },

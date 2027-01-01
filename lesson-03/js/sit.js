@@ -37,7 +37,7 @@ function sitSceneHtml(s) {
 
 const FACE_SRC = {
   boy: 'img/p-boy.jpg', girl: 'img/p-girl.jpg', wheel: 'img/p-wheel.jpg',
-  fteacher: 'img/p-fteacher.jpg', mteacher: 'img/p-mteacher.jpg',
+  fteacher: 'img/p-fteacher.jpg', gen03: 'img/p-gen-l03.jpg', mteacher: 'img/p-mteacher.jpg',
 };
 function faceSrc(pic) { return FACE_SRC[pic] || 'img/p-boy.jpg'; }
 

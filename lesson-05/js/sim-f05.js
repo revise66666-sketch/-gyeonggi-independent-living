@@ -6,9 +6,9 @@
 'use strict';
 
 const F05 = {
-  id: 'F05', badge: '실전 5', short: '건강검진·예방접종',
-  title: '건강검진·예방접종 혼자 받기',
-  loc: '하늘빛건강검진센터 · 3층', time: '오전 8:55',
+  id: 'F05', badge: '⭐ 실전 적용 5', isGeneralization: true, short: '건강검진·예방접종(2층)',
+  title: '푸른빛검진센터 2층, 건강검진·예방접종 혼자 받기',
+  loc: '푸른빛검진센터 · 2층', time: '오전 9:20',
   world: 'img/f05-a.jpg',
   cuts: { a: 'img/f05-a.jpg', b: 'img/f05-b.jpg', c: 'img/f05-c.jpg', d: 'img/f05-d.jpg', e: 'img/f05-e.jpg' },
   cutBoard: 'c', cutWin: 'e',
@@ -16,11 +16,11 @@ const F05 = {
     a: '① 입구 · 검진센터 도착', b: '② 접수 · 예약 확인', c: '③ 대기실 · 공복 확인 돌발',
     d: '④ 검사실 · 혈압·채혈', e: '⑤ 결과·예방접종실 · 마무리',
   },
-  entryText: '오늘은 하늘빛건강검진센터에서 건강검진과 독감 예방접종을 받는 날이에요. 아침 9시 예약이니, 혼자 와서 차근차근 해내야 해요.',
+  entryText: '오늘은 푸른빛검진센터에서 건강검진과 독감 예방접종을 받는 날이에요. 아침 9시 예약이니, 혼자 와서 차근차근 해내야 해요.',
   exploreText: '접수대 앞이에요. 벽의 검진 안내문과 내 휴대폰의 예약 확인 문자를 눌러 크게 확인해요.',
   boardText: '오늘 검진 순서를 1번부터 차례대로 맞춰 봐요.',
   intro: {
-    situation: '오늘 오전 9시에 하늘빛건강검진센터에서 건강검진과 독감 예방접종을 받아요. 검진 전에는 공복(금식)을 지켜야 하고, 신분증·문진표·예약 확인 문자가 필요해요. 혼자 왔어요.',
+    situation: '오늘 오전 9시 20분에 푸른빛검진센터 2층에서 건강검진과 독감 예방접종을 받아요. 검진 전에는 공복(금식)을 지켜야 하고, 신분증·문진표·예약 확인 문자가 필요해요. 혼자 왔어요.',
     missions: [
       '검진 안내문과 예약 확인 문자 확인하기',
       '접수하며 예약 확인·문진표 챙기기',
@@ -37,12 +37,12 @@ const F05 = {
   actors: [
     { id: 'desk', name: '접수 직원', pic: 'desk' },
     { id: 'nurse', name: '간호사', pic: 'nurse' },
-    { id: 'doctor', name: '검진 선생님', pic: 'doctor' },
+    { id: 'doctor', name: '검진 담당 정민호', pic: 'doctor' },
   ],
   ambient: {
     desk: '접수 직원: “예약 확인하고 문진표를 주세요.”',
     nurse: '간호사: “어젯밤 9시 이후에 드신 게 있나요?”',
-    doctor: '검진 선생님: “검진 결과와 예방접종을 알려 드릴게요.”',
+    doctor: '검진 담당 정민호: “검진 결과와 예방접종을 알려 드릴게요.”',
   },
 
   turns: {
@@ -76,7 +76,7 @@ const F05 = {
     },
     t3: {
       whoId: 'nurse', who: '간호사', expr: '🙂',
-      text: '“혈압부터 잴게요. 팔을 올려 주세요. … 120/80 정상이에요. 이제 <b>혈액 검사</b>로 피를 조금 뽑을게요. 주먹 쥐었다가 풀어 주세요.”',
+      text: '“혈압부터 잴게요. 팔을 올려 주세요. … 조금 높게 나왔네요. 5분 앉아 쉬었다가 다시 재요. 그다음 <b>혈액 검사</b>로 피를 조금 뽑을게요. 주먹 쥐었다가 풀어 주세요.”',
       tip: '채혈할 때 긴장하지 말고 안내를 따라요.',
       opts: [
         G('네, 주먹 쥐었다가 풀게요. 바늘이 조금 무섭지만 참아 볼게요.', '잘했어요! 채혈 끝났어요. 이제 예방접종실로 가요.', 't4', '😊'),
@@ -89,7 +89,7 @@ const F05 = {
       ],
     },
     t4: {
-      whoId: 'doctor', who: '검진 선생님', expr: '🙂',
+      whoId: 'doctor', who: '검진 담당 정민호', expr: '🙂',
       text: '“검진 결과는 모두 정상이에요. 이제 독감 <b>예방접종</b>을 할게요. 맞고 나면 <b>15분은 관찰실</b>에서 기다려야 해요.”',
       tip: '접종 후 주의사항을 확인해요.',
       opts: [
@@ -120,7 +120,7 @@ const F05 = {
 
   init(s) {
     s.mood = 70; s.agree = 40; s.tint = 'ok'; s.cut = 'a'; s.bag = []; s.mistakes = []; s.repairedOnce = false;
-    s.exprs = { '접수 직원': '🙂', '간호사': '🙂', '검진 선생님': '🙂' };
+    s.exprs = { '접수 직원': '🙂', '간호사': '🙂', '검진 담당 정민호': '🙂' };
     s.turnMode = 'entry'; s.turnId = null; s.talk = null;
     s.surpriseDone = false; s.phase = 'start'; s.bst = null; s.boardDone = false;
   },
@@ -199,10 +199,10 @@ const F05 = {
     s.phase = 'final';
     s.turnMode = 'done';
     SIM.setCut('e');
-    SIM.setExpr('검진 선생님', '🤝');
+    SIM.setExpr('검진 담당 정민호', '🤝');
     s.tint = 'happy';
     toItem(s, 'f05-form');
-    s.talk = { pic: 'doctor', whoId: 'doctor', who: '검진 선생님', expr: '🤝',
+    s.talk = { pic: 'doctor', whoId: 'doctor', who: '검진 담당 정민호', expr: '🤝',
       text: '오늘 검진과 예방접종을 혼자서 모두 해냈어요! 검진 결과는 문자로 안내되고, 다음 검진은 내년 오늘 예약하면 돼요.',
       tip: '접수 → 검사 → 접종 → 관찰 → 결과 안내까지 완료!', opts: [{ t: '🎉 오늘 검진 마무리하기' }] };
     SIM.refresh();

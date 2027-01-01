@@ -12,10 +12,12 @@ window.L01_SIMS = [
     desc: '줄 서기·전선·집결' },
   { id: 'F03', badge: '실전 3', thumb: 'img/w-f03.jpg', title: '우천 체육관 응급 알림',
     desc: '미끄럼 확인·위치 전달' },
-  { id: 'F04', badge: '실전 4', thumb: 'img/w-f04.jpg', title: '복지관 첫 탐방',
+  { id: 'F04', badge: '⭐ 실전 적용 4', thumb: 'img/gen/l01-f04.jpg', title: '주민센터 첫 탐방',
     desc: '안내도·직원 문의' },
   { id: 'F05', badge: '실전 5', thumb: 'img/w-f05.jpg', title: '하굣길 낯선 제안 거절',
     desc: '거리 두기·보호자 연락' },
+  { id: 'F06', badge: '⭐ 실전 적용 6', thumb: 'img/3d/bg-convenience-store.jpg', title: '학원 앞 낯선 제안 거절',
+    desc: '밤길·재촉하는 제안' },
 ];
 
 window.L01_DATA = {
