@@ -21,7 +21,7 @@ window.BOARD = {
   clueGrid(clues, ns) {
     return `<div class="clue-grid">${clues.map((c, i) => `<button class="clue-card ${c.seen ? 'seen' : ''} ${c.need && !c.seen ? 'need' : ''}" onclick="${ns}.openClue(${i})" aria-label="${esc(c.name)} 확대해서 보기">
       <span class="ci">${c.icon || '🔎'}</span>
-      <span class="ct"><b>${esc(c.name)}</b><small>🔍 눌러서 크게 보기</small></span>
+      <span class="ct"><b>${esc(c.name)}</b><small><img class="mag3d mini" src="img/3d/prop-magnifier.webp" alt="" draggable="false"> 눌러서 크게 보기</small></span>
       <span class="tick">${c.seen ? '✓' : ''}</span>
     </button>`).join('')}</div>`;
   },

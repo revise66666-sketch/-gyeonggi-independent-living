@@ -9,6 +9,7 @@
 'use strict';
 
 window.BOARD = {
+  ic3(c) { const o = c || {}; return o.img ? `<img class="bd-ic3d" src="${o.img}" alt="" draggable="false">` : (o.ic || ''); },
   H: null, // { act, st, cb, sel }
   _bound: false, _drag: null, msg: null,
 
@@ -143,10 +144,10 @@ window.BOARD = {
       const c = cid ? a.cards.find(x => x.id === cid) : null;
       return `<div class="bd-slot ${c ? 'filled' : ''}" data-z="${si}" onclick="BOARD.slot(${si})">
           <span class="bd-slot-l">${this.esc(s)}</span>
-          ${c ? `<span class="bd-card in"><em>${c.ic}</em>${this.esc(c.t)}</span>` : `<span class="bd-plus">＋</span>`}
+          ${c ? `<span class="bd-card in"><em class="${c.img ? 'has3d' : ''}">${this.ic3(c)}</em>${this.esc(c.t)}</span>` : `<span class="bd-plus">＋</span>`}
         </div>${si < n - 1 ? '<span class="bd-arrow">›</span>' : ''}`;
     }).join('');
-    const pool = a.cards.map((c, i) => `<button class="bd-card ${this.H.sel === i ? 'sel' : ''}" data-i="${i}" data-label="${this.esc((c.ic || '') + ' ' + c.t)}" ${st.done ? 'disabled' : ''}><em>${c.ic}</em>${this.esc(c.t)}</button>`).join('');
+    const pool = a.cards.map((c, i) => `<button class="bd-card ${this.H.sel === i ? 'sel' : ''}" data-i="${i}" data-label="${this.esc((c.ic || '') + ' ' + c.t)}" ${st.done ? 'disabled' : ''}><em class="${c.img ? 'has3d' : ''}">${this.ic3(c)}</em>${this.esc(c.t)}</button>`).join('');
     return `${this.head('🗺️', a.title || '경로·순서 배치 보드', a.hint)}
       <div class="bd-q">${this.esc(a.q)}</div>
       <div class="bd-track ${n > 3 ? 'many' : ''}">${track}</div>
@@ -166,12 +167,12 @@ window.BOARD = {
       for (let c = 0; c < a.cols; c++) {
         const key = r + ',' + c, m = cellMap[key];
         if (m && m.kind === 'fixed') {
-          cells += `<div class="bd-cell fixed"><span>${m.f.ic}</span><small>${this.esc(m.f.t)}</small></div>`;
+          cells += `<div class="bd-cell fixed"><span class="${m.f.img ? 'has3d' : ''}">${this.ic3(m.f)}</span><small>${this.esc(m.f.t)}</small></div>`;
         } else if (m && m.kind === 'slot') {
           const cid = placedBySlot[m.s.z];
           const cd = cid ? a.cards.find(x => x.id === cid) : null;
           cells += `<button class="bd-cell slot ${cd ? 'filled' : ''}" data-z="${m.s.z}" onclick="BOARD.slot('${m.s.z}')" ${st.done ? 'disabled' : ''}>
-              ${cd ? `<span>${cd.ic}</span><small>${this.esc(cd.t)}</small>` : `<span class="bd-plus">＋</span><small>점선 자리</small>`}
+              ${cd ? `<span class="${cd.img ? 'has3d' : ''}">${this.ic3(cd)}</span><small>${this.esc(cd.t)}</small>` : `<span class="bd-plus">＋</span><small>점선 자리</small>`}
             </button>`;
         } else {
           const why = a.blockers && a.blockers[key];
@@ -181,7 +182,7 @@ window.BOARD = {
     }
     const pool = a.cards.map((c, i) => {
       const used = usedCards.indexOf(c.id) >= 0;
-      return `<button class="bd-card ${this.H.sel === i ? 'sel' : ''} ${used ? 'used' : ''}" data-i="${i}" data-label="${this.esc(c.ic + ' ' + c.t)}" ${(used || st.done) ? 'disabled' : ''}><em>${c.ic}</em>${this.esc(c.t)}${used ? ' ✓' : ''}</button>`;
+      return `<button class="bd-card ${this.H.sel === i ? 'sel' : ''} ${used ? 'used' : ''}" data-i="${i}" data-label="${this.esc(c.ic + ' ' + c.t)}" ${(used || st.done) ? 'disabled' : ''}><em class="${c.img ? 'has3d' : ''}">${this.ic3(c)}</em>${this.esc(c.t)}${used ? ' ✓' : ''}</button>`;
     }).join('');
     return `${this.head('🗺️', a.title || '자리 배치 보드', a.hint)}
       <div class="bd-q">${this.esc(a.q)}</div>

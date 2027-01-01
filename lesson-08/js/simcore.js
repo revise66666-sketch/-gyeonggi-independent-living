@@ -631,7 +631,7 @@ const SIM = {
     const e = s.expr, eN = this.exprCount();
     el.innerHTML = `<div class="board ${s.tone === 'bad' ? 'bad' : s.tone === 'good' ? 'good' : ''}" id="simBoardCard">
       <div class="board-head">
-        <div class="bh-t"><span class="mag">✋</span> 표현·거절 보드</div>
+        <div class="bh-t"><span class="mag"><img class="mini3d" src="img/3d/prop-hand-stop.webp" alt="" draggable="false"></span> 표현·거절 보드</div>
         <div class="board-prog"><span class="bp ${!needC ? 'done' : ''}">단서 ${clues.filter(x => x.seen).length}/${clues.length}</span><span class="bp ${s.exprDone ? 'done' : ''}">표현 ${eN}/3</span></div>
       </div>
       <div class="board-tint"></div>
@@ -670,7 +670,7 @@ const SIM = {
       const face = rp ? rp.face : (turn && turn.face ? turn.face : (script.face || s.face));
       const faceCls = s.tone === 'bad' ? 'bad' : s.tone === 'good' ? 'good' : '';
       const av = script.avatar || s.avatar || '';
-      const avHtml = av ? `<div class="talk-face has-img ${faceCls}" style="background-image:url(${esc(av)})"><span class="talk-emoji">${face}</span></div>` : `<div class="talk-face ${faceCls}">${face}</div>`;
+      const avHtml = av ? `<div class="talk-face has-img ${faceCls}" style="background-image:url(${esc(av)})"><span class="talk-emoji">${pic3(face)}</span></div>` : `<div class="talk-face ${faceCls}">${pic3(face)}</div>`;
       const meAv = `img/av-boy.jpg`;
       let body = '';
       if (rp) {
@@ -716,7 +716,7 @@ const SIM = {
     else if (ready) hint = '✨ 단서와 이야기를 모두 모았어요! 오른쪽 <b>표현·거절 보드</b>에서 온도계 · 말풍선 · 신호 카드를 조작해 보세요.';
     else hint = (c.hint || '무대의 사물을 누르면 단서를 크게 볼 수 있고, 사람을 누르면 이야기를 나눌 수 있어요.') + ` <span style="opacity:.75">(${p.done}/${p.total})</span>`;
     el.innerHTML = `<div class="talk-row">
-        <div class="talk-face">✋</div>
+        <div class="talk-face"><img class="talk-face3d" src="img/3d/prop-hand-stop.webp" alt="" draggable="false"></div>
         <div class="talk-main">
           <div class="talk-who">표현·거절 노트</div>
           <div class="talk-say">${hint}</div>

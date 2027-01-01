@@ -75,7 +75,7 @@ const EXP = {
     const s = SIT.sit, A = SIT.A, ex = A.ex;
     return `<div class="exp enter" id="expRoot">
       <div class="exp-head">
-        <div class="eh-t"><span class="eh-mag">🔍</span> 현장 체험</div>
+        <div class="eh-t"><span class="eh-mag"><img class="mag3d" src="img/3d/prop-magnifier.webp" alt="" draggable="false"></span> 현장 체험</div>
         <div class="exp-rail" id="expRail">${this.railHtml(s, ex)}</div>
       </div>
       <div class="exp-react" id="expReact">${this.reactHtml(s)}</div>
@@ -164,9 +164,9 @@ const EXP = {
           const seen = A.seen[i];
           const bg = art ? `background-image:url(img/${art.sheet});background-position:${art.col * 100}% ${art.row * 100}%` : '';
           return `<button class="cl-card ${seen ? 'seen' : ''}" id="clue-${i}" onclick="SIT.openClue(${i})" aria-label="${esc(c.name)} 크게 확인하기">
-            <span class="cl-art" style="${bg}">${art ? '' : '<span class="cl-fallback">🔎</span>'}</span>
+            <span class="cl-art" style="${bg}">${art ? '' : '<span class="cl-fallback"><img class="mag3d" src="img/3d/prop-magnifier.webp" alt="" draggable="false"></span>'}</span>
             <span class="cl-meta"><span class="cl-name">${c.icon || '🔎'} ${esc(c.name)}</span><span class="cl-sub">${seen ? '✓ 확인했어요' : '👆 눌러서 돋보기로 크게 보기'}</span></span>
-            <span class="cl-mag">${seen ? '✓' : '🔍'}</span>
+            <span class="cl-mag">${seen ? '✓' : '<img class="mag3d" src="img/3d/prop-magnifier.webp" alt="돋보기" draggable="false">'}</span>
           </button>`;
         }).join('')}
       </div>

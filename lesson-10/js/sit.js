@@ -63,6 +63,7 @@ function schoolMapHtml() {
 }
 
 const SIT = {
+  ic3(o) { const x = o || {}; return x.img ? `<img class="bd-ic3d" src="${x.img}" alt="" draggable="false">` : (x.ic || ''); },
   sit: null, idx: 0, step: 1, finished: false, wrongCount: 0,
   stage: null, E: null, A: null, timers: [], _drag: null, _bound: false,
 
@@ -588,17 +589,17 @@ const SIT = {
     if (E.variant === 'path') {
       if (SMAP_SITS[this.sit.id]) html += schoolMapHtml();
       html += `<div class="xp-map">
-        <div class="xp-mstart"><span>${E.start.ic}</span><b>${esc(E.start.t)}</b><small>출발</small></div>
+        <div class="xp-mstart"><span class="${E.start.img ? 'has3d' : ''}">${this.ic3(E.start)}</span><b>${esc(E.start.t)}</b><small>출발</small></div>
         <div class="xp-mpath">${E.slots.map((sl, si) => {
           const cid = A.slots[si], c = cid ? cardOf(cid) : null;
           const here = (si === filledCount && filledCount < n);
           return `${si ? '<i class="xp-mlink"></i>' : ''}<div class="xp-node ${c ? 'filled' : ''}" data-z="${si}" onclick="SIT.xpSlot(${si})">
             ${here ? `<span class="xp-walker"><img src="${faceSrc(E.walker)}" alt=""></span>` : ''}
             <span class="xp-node-l">${esc(sl)}</span>
-            ${c ? `<span class="xp-scard"><em>${c.ic}</em>${esc(c.t)}</span>` : `<span class="xp-plus">＋ 여기에 카드 놓기</span>`}
+            ${c ? `<span class="xp-scard"><em class="${c.img ? 'has3d' : ''}">${this.ic3(c)}</em>${esc(c.t)}</span>` : `<span class="xp-plus">＋ 여기에 카드 놓기</span>`}
           </div>`;
         }).join('')}</div>
-        <div class="xp-mgoal ${filledCount === n ? 'on' : ''}"><span>${E.goal.ic}</span><b>${esc(E.goal.t)}</b><small style="margin-left:auto;font-size:10.5px;color:var(--muted)">${filledCount === n ? '도착!' : '도착 지점'}</small></div>
+        <div class="xp-mgoal ${filledCount === n ? 'on' : ''}"><span class="${E.goal.img ? 'has3d' : ''}">${this.ic3(E.goal)}</span><b>${esc(E.goal.t)}</b><small style="margin-left:auto;font-size:10.5px;color:var(--muted)">${filledCount === n ? '도착!' : '도착 지점'}</small></div>
       </div>`;
     } else {
       html += `<div class="xp-q">${esc(E.q)}</div>`;
@@ -608,13 +609,13 @@ const SIT = {
           const cid = A.slots[si], c = cid ? cardOf(cid) : null;
           return `<div class="xp-slot ${c ? 'filled' : ''}" data-z="${si}" onclick="SIT.xpSlot(${si})">
             <span class="xp-slot-l">${esc(sl)}</span>
-            ${c ? `<span class="xp-scard"><em>${c.ic}</em>${esc(c.t)}</span>` : `<span class="xp-plus">＋</span>`}
+            ${c ? `<span class="xp-scard"><em class="${c.img ? 'has3d' : ''}">${this.ic3(c)}</em>${esc(c.t)}</span>` : `<span class="xp-plus">＋</span>`}
           </div>${si < n - 1 ? '<span class="xp-arrow">›</span>' : ''}`;
         }).join('')}
       </div>`;
     }
     html += `<div class="bd-sub">🎴 카드를 눌러 자리에 놓거나, 자리로 끌어다 놓아요 <small>${filledCount}/${n}</small></div>`;
-    html += `<div class="xp-pool">${E.cards.map((c, i) => `<button class="xp-card ${A.sel === i ? 'sel' : ''}" data-i="${i}" data-label="${esc((c.ic || '') + ' ' + c.t)}" onclick="SIT.xpCardTap(${i})"><em>${c.ic}</em>${esc(c.t)}</button>`).join('')}</div>`;
+    html += `<div class="xp-pool">${E.cards.map((c, i) => `<button class="xp-card ${A.sel === i ? 'sel' : ''}" data-i="${i}" data-label="${esc((c.ic || '') + ' ' + c.t)}" onclick="SIT.xpCardTap(${i})"><em class="${c.img ? 'has3d' : ''}">${this.ic3(c)}</em>${esc(c.t)}</button>`).join('')}</div>`;
     if (!A.done) html += `<div class="bd-foot"><button class="bd-go" id="xpGo" onclick="SIT.xpGo()" ${filledCount < n ? 'disabled' : ''}>${esc(E.go || '완성!')}</button></div>`;
     return html;
   },
@@ -631,12 +632,12 @@ const SIT = {
       for (let c = 0; c < E.cols; c++) {
         const key = r + ',' + c, m = cellMap[key];
         if (m && m.kind === 'fixed') {
-          cells += `<div class="xp-cell fixed"><span>${m.f.ic}</span><small>${esc(m.f.t)}</small></div>`;
+          cells += `<div class="xp-cell fixed"><span class="${m.f.img ? 'has3d' : ''}">${this.ic3(m.f)}</span><small>${esc(m.f.t)}</small></div>`;
         } else if (m && m.kind === 'slot') {
           const cid = A.placed[m.s.z];
           const cd = cid ? E.cards.find(x => x.id === cid) : null;
           cells += `<button class="xp-cell slot ${cd ? 'filled' : ''}" data-z="${m.s.z}" onclick="SIT.xpSlot('${m.s.z}')">
-              ${cd ? `<span>${cd.ic}</span><small>${esc(cd.t)}</small>` : `<span class="xp-plus">＋</span><small>점선 자리</small>`}
+              ${cd ? `<span class="${cd.img ? 'has3d' : ''}">${this.ic3(cd)}</span><small>${esc(cd.t)}</small>` : `<span class="xp-plus">＋</span><small>점선 자리</small>`}
             </button>`;
         } else {
           const why = E.blockers && E.blockers[key];
@@ -646,7 +647,7 @@ const SIT = {
     }
     const pool = E.cards.map((c, i) => {
       const used = usedCards.indexOf(c.id) >= 0;
-      return `<button class="xp-card ${A.sel === i ? 'sel' : ''} ${used ? 'used' : ''}" data-i="${i}" data-label="${esc(c.ic + ' ' + c.t)}" onclick="SIT.xpCardTap(${i})" ${used ? 'disabled' : ''}><em>${c.ic}</em>${esc(c.t)}${used ? ' ✓' : ''}</button>`;
+      return `<button class="xp-card ${A.sel === i ? 'sel' : ''} ${used ? 'used' : ''}" data-i="${i}" data-label="${esc(c.ic + ' ' + c.t)}" onclick="SIT.xpCardTap(${i})" ${used ? 'disabled' : ''}><em class="${c.img ? 'has3d' : ''}">${this.ic3(c)}</em>${esc(c.t)}${used ? ' ✓' : ''}</button>`;
     }).join('');
 
     let html = this.head(E.icon || '🚌', E.title, E.sub);

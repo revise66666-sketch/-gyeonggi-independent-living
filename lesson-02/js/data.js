@@ -91,13 +91,15 @@ window.L02_DATA = {
       ],
       act: {
         stage: 1,
+        bgByStep: { stairs: 'img/3d/bg-stairs.jpg' },
         steps: [
-          { id: 'towel', kind: 'tap', icon: '🧻', label: '젖은 수건 챙기기', doneMsg: '물에 적신 수건을 챙겼어요.' },
+          { id: 'towel', kind: 'tap', x: 41, y: 75, img: 'img/3d/prop-handkerchief.webp', icon: '🧻', label: '젖은 손수건 찾기', doneMsg: '바닥에 떨어진 젖은 손수건을 찾았어요!' },
           { id: 'cover', kind: 'tap', icon: '😷', label: '수건으로 코·입 막기', doneMsg: '젖은 수건으로 코와 입을 막았어요.' },
           { id: 'low', kind: 'slider', icon: '🧎', label: '낮은 자세로 내려가기', min: 70, start: 15, doneMsg: '몸을 70% 이상 낮췄어요. 연기 아래로 지나갈 수 있어요.' },
           { id: 'stairs', kind: 'tap', x: 46, y: 42, icon: '🪜', label: '계단으로 이동', doneMsg: '계단으로 안전하게 이동했어요.' },
         ],
       },
+      compare: { wrong: 'img/3d/compare-evac-wrong.jpg', right: 'img/3d/compare-evac-right.jpg', title: '올바른 대피 자세' },
       ok: '젖은 수건으로 코와 입을 막고 몸을 낮춰 연기 아래로 이동해요.',
       retry: '수건 → 낮은 자세 → 계단 순서로 해요.',
     },
@@ -113,6 +115,7 @@ window.L02_DATA = {
       ],
       act: {
         stage: 1,
+        bgByStep: { elev: 'img/3d/bg-elevator.jpg', stairs: 'img/3d/bg-stairs.jpg', field: 'img/3d/bg-playground.jpg', reenter: 'img/3d/bg-playground.jpg' },
         steps: [
           { id: 'elev', kind: 'tap', x: 32.5, y: 42, icon: '🛗', label: '엘리베이터 금지 ✕ 누르기', xmark: true, doneMsg: '엘리베이터는 절대 타지 않아요 ✕' },
           { id: 'stairs', kind: 'tap', x: 46, y: 38, icon: '🪜', label: '계단으로 내려가기', doneMsg: '계단으로 안전하게 내려왔어요.' },
@@ -179,6 +182,7 @@ window.L02_DATA = {
       ],
       act: {
         stage: 2,
+        bgByStep: { stairs: 'img/3d/bg-stairs.jpg', field: 'img/3d/bg-playground.jpg', card: 'img/3d/bg-playground.jpg' },
         steps: [
           { id: 'win', kind: 'tap', x: 14, y: 22, icon: '🪟', label: '창문 피하기 ✕', xmark: true, doneMsg: '창문에서 떨어져 이동해요.' },
           { id: 'stairs', kind: 'tap', icon: '🪜', label: '계단으로 이동', doneMsg: '계단으로 안전하게 내려왔어요.' },
@@ -250,6 +254,7 @@ window.L02_DATA = {
       ],
       act: {
         stage: 3, cardTitle: '🛗 엘리베이터 안',
+        bgByStep: { bell: 'img/3d/bg-elevator.jpg', stay: 'img/3d/bg-elevator.jpg', nodoor: 'img/3d/bg-elevator.jpg' },
         steps: [
           { id: 'bell', kind: 'field', icon: '🔔', label: '비상벨 누르기', value: '연결됨 ✓', doneMsg: '비상벨을 누르니 관리실에서 “괜찮으세요? 구조할게요”라고 답했어요.' },
           { id: 'stay', kind: 'field', icon: '🧍', label: '안내 방송 듣고 가운데서 기다리기', value: '기다리는 중', doneMsg: '안내 방송을 들으며 가운데에 서서 기다려요.' },
@@ -386,6 +391,7 @@ window.L02_DATA = {
       ],
       act: {
         stage: 5,
+        bgByStep: { class: 'img/3d/bg-classroom.jpg', handover: 'img/3d/bg-classroom.jpg' },
         steps: [
           { id: 'class', kind: 'tap', x: 20, y: 45, icon: '🏫', label: '약속한 교실에서 기다리기', doneMsg: '교실에서 기다렸어요. 17시가 되었어요.' },
           { id: 'handover', kind: 'choose', label: '정문에 보호자님이 오셨어요', options: [
@@ -433,6 +439,7 @@ window.L02_DATA = {
       ],
       act: {
         stage: 6, gauge: { label: '불편 게이지', unit: '%', start: 60 },
+        bgByStep: { with: 'img/3d/bg-counsel.jpg', quiet: 'img/3d/bg-counsel.jpg' },
         steps: [
           { id: 'with', kind: 'tap', icon: '👩‍🏫', label: '선생님과 함께 움직이기', doneMsg: '선생님과 함께 움직여요.' },
           { id: 'quiet', kind: 'tap', x: 67, y: 55, icon: '🛋️', label: '조용한 상담실로 이동', doneMsg: '조용한 상담실에 도착했어요. 큰 소리가 멀어졌어요.', gauge: 35 },

@@ -254,13 +254,13 @@ const SIM = {
     const s = this.s, hs = [];
     if (!s.talk) {
       this.cluesVisible().forEach(cl => {
-        hs.push({ key: 'clue:' + cl.id, x: cl.hot.x, y: cl.hot.y, label: (s.doneClues[cl.id] ? '✓ ' : '🔍 ') + (cl.hot.label || cl.name), done: !!s.doneClues[cl.id], urgent: !s.doneClues[cl.id] && cl.urgent });
+        hs.push({ key: 'clue:' + cl.id, x: cl.hot.x, y: cl.hot.y, label: (s.doneClues[cl.id] ? '✓ ' : '') + (cl.hot.label || cl.name), done: !!s.doneClues[cl.id], urgent: !s.doneClues[cl.id] && cl.urgent, clue: !s.doneClues[cl.id] });
       });
       this.peopleVisible().forEach(p => {
         hs.push({ key: 'talk:' + p.talk, x: p.hot.x, y: p.hot.y, label: (s.doneTalks[p.talk] ? '✓ ' : '💬 ') + (p.hot.label || (p.name + '와 대화')), done: !!s.doneTalks[p.talk], urgent: !s.doneTalks[p.talk] });
       });
     }
-    el.innerHTML = hs.map(h => `<button class="hot ${h.x > 64 ? 'rev' : ''} ${h.done ? 'done' : ''} ${h.urgent ? 'urgent' : ''}" style="left:${h.x}%;top:${h.y}%" onclick="SIM.tapHot('${h.key}')"><span class="ring">${h.done ? '✓' : ''}</span><span class="lab">${esc(h.label)}</span></button>`).join('');
+    el.innerHTML = hs.map(h => `<button class="hot ${h.x > 64 ? 'rev' : ''} ${h.done ? 'done' : ''} ${h.urgent ? 'urgent' : ''}" style="left:${h.x}%;top:${h.y}%" onclick="SIM.tapHot('${h.key}')"><span class="ring">${h.done ? '✓' : ''}</span><span class="lab">${h.clue ? '<img class="mag3d hot-mag" src="img/3d/prop-magnifier.webp" alt="" draggable="false">' : ''}${esc(h.label)}</span></button>`).join('');
   },
 
   tapHot(key) {
@@ -511,7 +511,7 @@ const SIM = {
     const causeState = { picked: s.wrongK || s.cause, wrongK: s.wrongK, wrongMsg: s.wrongMsg };
     el.innerHTML = `<div class="board ${s.tone === 'bad' ? 'bad' : s.tone === 'good' ? 'good' : ''}" id="simBoardCard">
       <div class="board-head">
-        <div class="bh-t"><span class="mag">🔍</span> 갈등 탐정 보드</div>
+        <div class="bh-t"><span class="mag"><img class="mag3d" src="img/3d/prop-magnifier.webp" alt="" draggable="false"></span> 갈등 탐정 보드</div>
         <div class="board-prog"><span class="bp ${!needC ? 'done' : ''}">단서 ${clues.filter(x => x.seen).length}/${clues.length}</span><span class="bp ${(s.flipA && s.flipB) ? 'done' : ''}">마음 ${(s.flipA ? 1 : 0) + (s.flipB ? 1 : 0)}/2</span><span class="bp ${s.cause ? 'done' : ''}">원인 ${s.cause ? '✓' : '?'}</span></div>
       </div>
       <div class="board-tint"></div>
@@ -583,7 +583,7 @@ const SIM = {
     else hint = (c.hint || '무대의 사물을 누르면 단서를 크게 볼 수 있고, 친구를 누르면 이야기를 나눌 수 있어요.') + ` <span style="opacity:.75">(${p.done}/${p.total})</span>`;
     const last = (this._lastGood || '');
     el.innerHTML = `<div class="talk-row">
-        <div class="talk-face">🔍</div>
+        <div class="talk-face"><img class="mag3d talk-mag" src="img/3d/prop-magnifier.webp" alt="" draggable="false"></div>
         <div class="talk-main">
           <div class="talk-who">갈등 탐정 노트</div>
           <div class="talk-say">${hint}</div>

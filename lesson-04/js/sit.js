@@ -52,7 +52,7 @@ const SIT = {
 
   initA(t) {
     switch (t.type) {
-      case 'basket': return { added: {}, badTried: false, badId: '' };
+      case 'basket': return { added: {}, cnt: {}, badTried: false, badId: '', pop: null };
       case 'lens': return { focus: null, seen: {}, removed: null, chosen: null };
       case 'calc': return { entry: '', lhs: null, op: null, result: null, src: null, computed: {}, chosen: null, err: '' };
       case 'budget': return { items: t.items.map(i => Object.assign({}, i)), removed: {}, swapped: {}, openAlt: null, touched: false };
@@ -193,9 +193,10 @@ const SIT = {
   /* -------- S1 · basket -------- */
   htmlBasket(t, locked) {
     const A = this.A;
-    const added = t.items.filter(i => i.req && A.added[i.id]);
-    const total = added.reduce((s, i) => s + i.price, 0);
-    const reqN = t.items.filter(i => i.req).length;
+    const reqItems = t.items.filter(i => i.req);
+    const addedN = reqItems.filter(i => A.added[i.id]).length;
+    const total = reqItems.filter(i => A.added[i.id]).reduce((s, i) => s + i.price, 0);
+    const reqN = reqItems.length;
     const memo = `<div class="memo-mini">
         <div class="mm-pin">📝</div>
         <div class="mm-t">${esc(t.memo.title)}</div>
@@ -203,16 +204,26 @@ const SIT = {
       </div>`;
     const shelf = t.items.map(it => {
       const on = !!A.added[it.id];
-      return `<button class="prod ${on ? 'in' : ''}" ${locked ? 'disabled' : `onclick="SIT.basketTap('${it.id}')"`} aria-label="${esc(it.name)} ${won(it.price)}">
-        <span class="p-ic">${it.icon}</span>
+      const need = it.qty || 1;
+      const got = on ? need : (A.cnt && A.cnt[it.id] || 0);
+      const pic = it.img ? `<img class="p-img" src="${it.img}" alt="" draggable="false">` : it.icon;
+      const badge = on ? `<span class="p-ck">✓ ${need > 1 ? need + '개 담음' : '담음'}</span>`
+        : (need > 1 && got > 0 ? `<span class="p-ck p-prog">${got}/${need}</span>` : (need > 1 ? `<span class="p-ck p-need">${need}번 탭</span>` : ''));
+      return `<button class="prod ${on ? 'in' : ''} ${got > 0 && !on ? 'part' : ''} ${A.pop === it.id ? 'just' : ''}" ${locked ? 'disabled' : `onclick="SIT.basketTap('${it.id}')"`} aria-label="${esc(it.name)} ${won(it.price)}">
+        <span class="p-ic ${it.img ? 'p-pic' : ''}">${pic}</span>
         <span class="p-nm">${esc(it.name)}</span>
         <span class="p-pr">${won(it.price)}</span>
-        ${on ? '<span class="p-ck">✓ 담음</span>' : ''}
+        ${badge}
       </button>`;
     }).join('');
-    const chips = added.length
-      ? added.map(i => `<span class="bk-chip">${i.icon} ${esc(i.name)}</span>`).join('')
-      : '<span class="bk-empty">바구니가 비어 있어요</span>';
+    const chips = addedN
+      ? reqItems.filter(i => A.added[i.id]).map(i => {
+          const need = i.qty || 1;
+          return `<span class="bk-chip ${A.pop === i.id ? 'drop' : ''}">${i.img ? `<img class="bk-ic" src="${i.img}" alt="">` : i.icon} ${esc(i.name)}${need > 1 ? ` ×${need}` : ''}</span>`;
+        }).join('')
+      : (reqItems.some(i => (A.cnt && A.cnt[i.id]) > 0)
+          ? reqItems.filter(i => (A.cnt && A.cnt[i.id]) > 0).map(i => `<span class="bk-chip drop">${i.img ? `<img class="bk-ic" src="${i.img}" alt="">` : i.icon} ${esc(i.name)} ${A.cnt[i.id]}/${i.qty || 1}</span>`).join('')
+          : '<span class="bk-empty">바구니가 비어 있어요</span>');
     const budgetLine = t.budget ? `<div class="bk-budget ${total > t.budget ? 'over' : ''}">예산 ${won(t.budget)} · 사용 ${won(total)}</div>` : '';
     return `${shopHead('🧺', '필요한 물건만 바구니에 담기')}
       <div class="basket-wrap">
@@ -222,9 +233,14 @@ const SIT = {
         </div>
       </div>
       <div class="basket-bar">
-        <div class="bk-top"><span>🧺 내 바구니</span><b>${added.length}/${reqN}개 · ${won(total)}</b></div>
-        <div class="bk-items">${chips}</div>
-        ${budgetLine}
+        <div class="bk-row">
+          <div class="bk-visual ${A.pop ? 'pop' : ''}" aria-hidden="true"><img class="bk-img" src="img/3d/prop-basket.webp" alt=""><span class="bk-badge">${addedN}</span></div>
+          <div class="bk-info">
+            <div class="bk-top"><span>🧺 내 바구니</span><b>${addedN}/${reqN}개 · ${won(total)}</b></div>
+            <div class="bk-items">${chips}</div>
+            ${budgetLine}
+          </div>
+        </div>
       </div>`;
   },
   basketTap(id) {
@@ -232,16 +248,27 @@ const SIT = {
     const t = this.sit.task, A = this.A, it = t.items.find(x => x.id === id);
     if (!it) return;
     if (it.req) {
-      if (A.added[id]) { delete A.added[id]; Snd.tap(); this.refresh(); return; }
-      A.added[id] = true; Snd.pop();
+      const need = it.qty || 1;
+      if (A.added[id]) {
+        if (need > 1) { Snd.tap(); this.setFb({ kind: 'hint', text: `${it.name}은(는) 이미 ${need}개를 다 담았어요.` }); return; }
+        delete A.added[id]; delete A.cnt[id]; Snd.tap(); this.refresh(); return;
+      }
+      A.cnt[id] = (A.cnt[id] || 0) + 1;
+      A.pop = id;
+      if (A.cnt[id] >= need) A.added[id] = true;
+      Snd.pop();
       this.refresh();
       const n = t.items.filter(i => i.req && A.added[i.id]).length, reqN = t.items.filter(i => i.req).length;
-      if (n === reqN) this.complete();
+      if (A.cnt[id] < need) {
+        this.setFb({ kind: 'ok', text: `${it.name} ${A.cnt[id]}/${need}${it.unit || '개'} 담았어요. 하나씩 더 눌러요!` });
+      } else if (n === reqN) this.complete();
       else this.setFb({ kind: 'ok', text: `바구니에 담았어요! (${n}/${reqN}) 남은 물건을 찾아 담아요.` });
+      this.later(() => { if (this.A === A) { A.pop = null; const el = document.querySelector('.bk-visual'); if (el) el.classList.remove('pop'); } }, 500);
     } else {
       A.badTried = true; A.badId = id; Snd.err();
       this.refresh();
       this.setFb({ kind: 'err', text: it.bad || '메모에 없는 물건이에요. 참아요!' });
+      this.later(() => { const el = document.getElementById('shelfGrid'); if (el) el.classList.remove('shake'); }, 400);
     }
   },
 
@@ -447,12 +474,12 @@ const SIT = {
       <div class="scan-desk">
         <div class="scan-items">${left.map((it, k) => {
           const idx = t.items.indexOf(it);
-          return `<button class="scan-item" onclick="SIT.scanTap(${idx})" aria-label="${esc(it.name)} 스캔"><span class="p-ic">${it.icon}</span><span class="p-nm">${esc(it.name)}</span><span class="barcode"></span></button>`;
+          return `<button class="scan-item" onclick="SIT.scanTap(${idx})" aria-label="${esc(it.name)} 스캔"><span class="p-ic ${it.img ? 'p-pic' : ''}">${it.img ? `<img class="p-img" src="${it.img}" alt="">` : it.icon}</span><span class="p-nm">${esc(it.name)}</span><span class="barcode"></span></button>`;
         }).join('') || '<div class="scan-empty">모두 스캔했어요! 아래 결제하기를 눌러요.</div>'}</div>
-        <div class="scan-beam ${A.beep ? 'beep' : ''}">📷 <span>${A.beep ? '삑!' : '스캐너'}</span></div>
+        <div class="scan-beam ${A.beep ? 'beep' : ''}"><img class="scan-scanner" src="img/3d/prop-scanner.webp" alt="바코드 스캐너"><span>${A.beep ? '삑!' : '스캐너에 대기'}</span></div>
       </div>
       <div class="scan-list">
-        ${doneList.map(it => `<div class="scan-line"><span>${it.icon} ${esc(it.name)}</span><b>${won(it.price)}</b></div>`).join('') || '<div class="scan-none">아직 스캔한 물건이 없어요</div>'}
+        ${doneList.map(it => `<div class="scan-line"><span>${it.img ? `<img class="bk-ic" src="${it.img}" alt="">` : it.icon} ${esc(it.name)}</span><b>${won(it.price)}</b></div>`).join('') || '<div class="scan-none">아직 스캔한 물건이 없어요</div>'}
         <div class="scan-total"><span>합계</span><b>${won(total)}</b></div>
         <button class="btn scan-pay" ${all ? '' : 'disabled'} onclick="SIT.scanPay()">결제하기 →</button>
       </div>`;
@@ -480,7 +507,7 @@ const SIT = {
         <div class="cardpay">
           <div class="cp-amt"><small>결제 금액</small><b>${won(t.total)}</b></div>
           <div class="cp-reader">
-            <button class="cp-card" onclick="SIT.cardTap()" aria-label="카드 꺼내기"><span class="cp-chip"></span><span class="cp-tx">💳 내 카드</span></button>
+            <button class="cp-card cp-3d" onclick="SIT.cardTap()" aria-label="카드 꺼내기"><img class="cp-card-img" src="img/3d/prop-card.webp" alt="내 카드"><span class="cp-tx">내 카드</span></button>
             <div class="cp-reader-slot"><span class="cp-num">${won(t.total)}</span><small>카드 리더기</small></div>
           </div>
           <div class="cp-hint">💳 카드를 눌러 결제를 시작해요</div>

@@ -456,17 +456,18 @@ const HANDS = {
   racketHtml(H) {
     const found = H.t.spot === 'grip', tr = H.t.tryId;
     return `<div class="rk">
+      <img class="rk-img" src="img/3d/prop-badminton-racket.webp" alt="배드민턴 라켓 3D" draggable="false">
       <button class="rk-head ${tr === 'head' ? 'try' : ''}" onclick="HANDS.spotTap('head')" aria-label="라켓 면"><span class="rk-lbl">라켓 면</span></button>
       <button class="rk-shaft ${tr === 'shaft' ? 'try' : ''}" onclick="HANDS.spotTap('shaft')" aria-label="라켓 가운데"><i></i><span class="rk-lbl">가운데</span></button>
       <button class="rk-grip ${found ? 'found' : ''}" onclick="HANDS.spotTap('grip')" aria-label="라켓 손잡이"><span class="rk-lbl">손잡이</span>${found ? '<span class="hnd-mark">📍 여기!</span>' : ''}</button>
-      <button class="rk-shuttle ${tr === 'shuttle' ? 'try' : ''}" onclick="HANDS.spotTap('shuttle')" aria-label="셔틀콕"><span aria-hidden="true">🏸</span><span class="rk-lbl">셔틀콕</span></button>
+      <button class="rk-shuttle ${tr === 'shuttle' ? 'try' : ''}" onclick="HANDS.spotTap('shuttle')" aria-label="셔틀콕"><img class="rk-shuttle-img" src="img/3d/prop-shuttlecock.webp" alt="셔틀콕 3D" draggable="false"><span class="rk-lbl">셔틀콕</span></button>
     </div>`;
   },
   zipperHtml(H) {
     const found = H.t.spot === 'cloth', tr = H.t.tryId;
     const hot = (id, cls, t) => `<button class="zp-hot ${cls} ${tr === id ? 'try' : ''} ${found && id === 'cloth' ? 'found' : ''}" onclick="HANDS.spotTap('${id}')">${t}${found && id === 'cloth' ? '<span class="hnd-mark">📍 여기!</span>' : ''}</button>`;
     return `<div class="zp-stage">
-      <span class="zp-emoji" aria-hidden="true">🧥</span>
+      <img class="zp-img" src="img/3d/prop-coat-zipper.webp" alt="지퍼에 셔츠 천이 낀 외투 3D" draggable="false">
       ${hot('collar', 'h-collar', '옷깃')}
       ${hot('sleeve', 'h-sleeve', '소매')}
       ${hot('pocket', 'h-pocket', '주머니')}

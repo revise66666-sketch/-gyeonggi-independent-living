@@ -1,0 +1,17 @@
+/* ==== VN 브리지 — 대화 턴 동안만 승인 시안 VN 화면을 화면 전체에 얹는다 ==== */
+#vn-stage { position: fixed; inset: 0; z-index: 9000; display: none; }
+body.vn-on #simRoot { display: none !important; }
+body.vn-on { overflow: hidden; }
+/* 3D 얼굴 포트레이트(pt-*.jpg)는 오른쪽 위 둥근 카드로 */
+#vn-stage .vn-portrait-layer {
+  inset: auto 4.5% 27% auto;
+  width: min(34vh, 24vw);
+  height: min(34vh, 24vw);
+  border-radius: 26px;
+  background-size: cover;
+  background-position: center 18%;
+  background-color: #fff;
+  border: 3px solid rgba(255, 255, 255, 0.94);
+  box-shadow: 0 14px 34px rgba(15, 23, 42, 0.3);
+}
+#vn-stage .vn-back { cursor: pointer; }

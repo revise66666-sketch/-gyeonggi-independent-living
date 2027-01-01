@@ -26,7 +26,7 @@ window.L01_EXP = {
       { id: 'board', x: 75, y: 16, label: '벽의 게시판', ok: false, why: '벽에 붙은 게시판은 통로를 막지 않아요.' },
     ],
     tools: [
-      { id: 'cone', icon: '🚧', label: '안전 콘', ok: true },
+      { id: 'cone', icon: '🚧', img: 'img/3d/safety-cone.webp', label: '안전 콘', ok: true },
       { id: 'chalk', icon: '🖍️', label: '분필', why: '분필은 눈에 잘 띄지 않아요. 안전 콘처럼 눈에 띄는 표시를 놓아요.' },
       { id: 'eraser', icon: '🧽', label: '칠판 지우개', why: '위험을 알리는 표시가 아니에요.' },
     ],
@@ -48,9 +48,10 @@ window.L01_EXP = {
       { id: 'dry', x: 78, y: 88, label: '마른 오른쪽 바닥', ok: false, why: '여기는 젖지 않은 마른 바닥이에요. 위험 요소가 아니에요.' },
     ],
     tools: [
-      { id: 'marker', icon: '🟢', label: '마른 길 마커', ok: true },
-      { id: 'broom', icon: '🧹', label: '빗자루', why: '빗자루로는 젖은 바닥을 안전하게 표시할 수 없어요.' },
-      { id: 'towel', icon: '🧻', label: '휴지', why: '휴지로는 친구들이 마른 길을 알아보기 어려워요.' },
+      { id: 'marker', icon: '🟢', img: 'img/3d/dry-path-marker.webp', label: '마른 길 마커', ok: true },
+      { id: 'sign', icon: '⚠️', img: 'img/3d/wet-floor-sign.webp', label: '미끄럼 주의 입간판', why: '입간판은 젖은 곳을 알려 주지만, 친구들이 지나갈 마른 길을 표시하지는 못해요.' },
+      { id: 'mop', icon: '🧹', img: 'img/3d/mop.webp', label: '대걸레', why: '대걸레로는 친구들이 마른 길을 한눈에 알아보기 어려워요.' },
+      { id: 'towel', icon: '🧻', img: 'img/3d/cleaning-towel.webp', label: '행주', why: '행주로는 친구들이 마른 길을 알아보기 어려워요.' },
     ],
     place: { x: 66, y: 88, label: '마른 길 마커 놓기', result: '마른 길에 마커를 놓았어요! 친구들이 안전한 길을 알아볼 수 있어요.' },
     hint: '왼쪽의 젖은 곳을 모두 찾아요. 오른쪽 마른 바닥은 위험 요소가 아니에요.',
@@ -70,7 +71,7 @@ window.L01_EXP = {
       { id: 'balloon', x: 64, y: 18, label: '테이블 위 풍선', ok: false, why: '테이블 위 풍선은 바닥 통로 위험이 아니에요.' },
     ],
     tools: [
-      { id: 'cone', icon: '🚧', label: '안전 콘', ok: true },
+      { id: 'cone', icon: '🚧', img: 'img/3d/safety-cone.webp', label: '안전 콘', ok: true },
       { id: 'tape', icon: '🟨', label: '색 테이프', why: '색 테이프만으로는 전선 앞을 막기 어려워요. 안전 콘을 놓아요.' },
       { id: 'scissors', icon: '✂️', label: '가위', why: '전선을 자르면 위험해요. 만지지 말고 표시만 해요.' },
     ],
@@ -243,7 +244,7 @@ window.L01_EXP = {
     sub: '거리 슬라이더를 안전 거리까지 벌리고, 거절 말을 보내요',
     note: '거리 벌리기 → 거절 말풍선 → 사람 있는 곳으로 이동',
     lock: '거리를 벌리고, 거절하고,<br>사람 있는 곳으로 이동해요!',
-    person: { name: '낯선 사람', em: '🧍' },
+    person: { name: '낯선 사람', em: '🧍', img: 'img/3d/person-stranger.webp' },
     place: '하굣길 골목',
     slider: { label: '상대와의 거리', stops: ['바짝 붙음', '반 걸음', '한 걸음', '두 팔 길이 (안전)'], target: 3 },
     msgs: [
@@ -258,6 +259,7 @@ window.L01_EXP = {
       { t: '집으로 가는 좁은 골목', icon: '🌆', why: '골목은 막다른 길이 될 수 있어요.' },
     ],
     placeDone: '편의점 도착! 직원에게 상황을 알려요.',
+    bg: 'img/3d/bg-convenience-store.jpg',
     hint: '슬라이더를 오른쪽 끝까지 옮겨 두 팔 길이 이상 벌려요.',
     doneMsg: '안전 거리를 만들고 거절한 뒤, 사람이 있는 곳으로 이동했어요!',
   },
@@ -266,7 +268,7 @@ window.L01_EXP = {
     sub: '거리 슬라이더를 안전 거리까지 벌리고, 거절 말을 보내요',
     note: '거리 벌리기 → 거절 말풍선 → 사람 있는 곳으로 이동',
     lock: '거리를 벌리고, 거절하고,<br>사람 있는 곳으로 이동해요!',
-    person: { name: '아는 선배', em: '🧑' },
+    person: { name: '아는 선배', em: '🧑', img: 'img/3d/person-senior.webp' },
     place: '학원 가는 길',
     slider: { label: '선배와의 거리', stops: ['바짝 붙음', '반 걸음', '한 걸음', '두 팔 길이 (안전)'], target: 3 },
     msgs: [
@@ -289,7 +291,7 @@ window.L01_EXP = {
     sub: '거리 슬라이더를 안전 거리까지 벌리고, 거절 말을 보내요',
     note: '거리 벌리기 → 거절 말풍선 → 사람 있는 곳으로 이동',
     lock: '거리를 벌리고, 거절하고,<br>사람 많은 곳으로 이동해요!',
-    person: { name: '모르는 사람', em: '🧍' },
+    person: { name: '모르는 사람', em: '🧍', img: 'img/3d/person-unknown.webp' },
     place: '전시관 복도',
     slider: { label: '상대와의 거리', stops: ['바짝 붙음', '반 걸음', '한 걸음', '두 팔 길이 (안전)'], target: 3 },
     msgs: [

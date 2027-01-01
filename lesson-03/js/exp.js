@@ -373,9 +373,9 @@ const XP = {
         <span class="xp-ptask">
           ${swapped
             ? `<span class="xp-old">${xpEsc(r.t)}</span><span class="xp-new">${swapped.em || '✅'} ${xpEsc(swapped.t)}</span>`
-            : `<span class="xp-ptask-old">${xpEsc(r.t)}</span><span class="xp-reason">⚡ ${xpEsc(r.reason || '상황이 바뀌었어요')}</span>`}
+            : `<span class="xp-ptask-old">${xpEsc(r.t)}</span><span class="xp-reason has-note"><img class="xp-note-ic" src="img/3d/prop-sticky-note.webp" alt=""><b>${xpEsc(r.reason || '상황이 바뀌었어요')}</b></span>`}
         </span>
-        ${swapped ? '<span class="xp-changed-tag">✓</span>' : '<span class="xp-empty-slot">바꿔요</span>'}
+        ${swapped ? '<span class="xp-changed-tag">✓</span>' : '<span class="xp-empty-slot"><img class="xp-clock-ic" src="img/3d/prop-change-clock.webp" alt="">바꿔요</span>'}
       </div>`;
     }).join('');
     const paper = `<div class="xp-tt">

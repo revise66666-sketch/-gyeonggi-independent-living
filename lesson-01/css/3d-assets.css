@@ -1,0 +1,17 @@
+/* ==== 3D 실감 소품 (realism batch 1·2) — 1차시 ==== */
+.ic3d { width: 30px; height: 30px; object-fit: contain; flex: none; display: inline-block; vertical-align: middle; border-radius: 8px; background: #fff; box-shadow: 0 1px 3px rgba(16,24,40,.16); padding: 2px; }
+.xp-chip .ic3d { width: 34px; height: 34px; margin-right: 2px; }
+.hz-zone .ic3d { width: 46px; height: 46px; background: transparent; box-shadow: none; padding: 0; }
+.hz-zone span { display: inline-flex; align-items: center; justify-content: center; }
+.hz-placed span { display: inline-flex; }
+.hz-placed .ic3d { width: 92px; height: 92px; background: transparent; box-shadow: none; padding: 0; filter: drop-shadow(0 6px 10px rgba(0,0,0,.5)); }
+.xp-scene.ds-scene .ds-fig { height: clamp(64px, 17vh, 116px); width: auto; object-fit: contain; border-radius: 12px; background: #fff; box-shadow: 0 5px 12px rgba(0,0,0,.4); display: block; }
+.xp-scene.ds-scene .ds-me .ds-fig { height: clamp(56px, 14vh, 100px); }
+.xp-scene.ds-scene .ds-me span, .xp-scene.ds-scene .ds-person span { font-size: 0; }
+.ds-person.close .ds-fig { box-shadow: 0 0 0 3px rgba(240,68,82,.9), 0 5px 12px rgba(0,0,0,.4); }
+.ds-person.safe .ds-fig { box-shadow: 0 0 0 3px rgba(8,126,112,.9), 0 5px 12px rgba(0,0,0,.4); }
+.xp-scene.ds-scene.arrived { background-size: cover; background-position: center; }
+.xp-scene.ds-scene.arrived::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(8,20,30,0) 35%, rgba(8,20,30,.55) 100%); pointer-events: none; }
+.xp-scene.ds-scene.arrived .ds-road { display: none; }
+.xp-scene.ds-scene.arrived .ds-me, .xp-scene.ds-scene.arrived .ds-person, .xp-scene.ds-scene.arrived .ds-gap { display: none; }
+.ds-arrive-tag { position: absolute; left: 12px; top: 10px; z-index: 5; background: rgba(255,255,255,.94); color: #0F766E; font-weight: 900; font-size: 13px; padding: 5px 11px; border-radius: 99px; box-shadow: 0 3px 10px rgba(0,0,0,.3); }

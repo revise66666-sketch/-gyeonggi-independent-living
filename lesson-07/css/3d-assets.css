@@ -1,0 +1,23 @@
+/* ==== 3D 실감 소품 (realism batch 2) — 7차시 ==== */
+/* 라켓: CSS 타원 → 3D 라켓 이미지 + 투명 핫스팟 */
+.rk { background: #fff; }
+.rk-img { position: absolute; left: 50%; top: 4px; height: calc(100% - 8px); width: auto; max-width: 86%; object-fit: contain; transform: translateX(-50%); filter: drop-shadow(0 8px 14px rgba(25,31,40,.18)); pointer-events: none; z-index: 1; }
+.rk-head { left: 50%; top: 3%; width: 36%; height: 44%; transform: translateX(-50%); border: 0; border-radius: 50%; background: transparent; padding: 4px 0 0; box-shadow: none; z-index: 2; }
+.rk-head:hover { background: rgba(124,58,237,.08); box-shadow: inset 0 0 0 2px rgba(124,58,237,.35); }
+.rk-head.try { background: rgba(245,158,11,.16); box-shadow: inset 0 0 0 2px #F59E0B; }
+.rk-shaft { top: 45%; width: 26%; height: 26%; z-index: 2; }
+.rk-shaft i { display: none; }
+.rk-shaft:hover { background: rgba(124,58,237,.08); border-radius: 10px; }
+.rk-shaft.try { background: rgba(245,158,11,.16); border-radius: 10px; }
+.rk-grip { top: 70%; width: 26%; height: 27%; transform: translateX(-50%); border-radius: 12px; background: transparent; box-shadow: none; z-index: 2; }
+.rk-grip:hover { background: rgba(124,58,237,.10); }
+.rk-grip.found { background: rgba(124,58,237,.14); box-shadow: 0 0 0 4px rgba(139,92,246,.45); }
+.rk-shuttle { right: 8px; top: 10px; width: 70px; height: auto; padding: 4px 2px; gap: 2px; font-size: 0; z-index: 3; background: rgba(255,255,255,.9); border: 1.5px dashed #DDD6FE; border-radius: 14px; }
+.rk-shuttle-img { width: 56px; height: 62px; object-fit: contain; display: block; pointer-events: none; }
+.rk-shuttle:hover { border-color: #A78BFA; background: #FAF8FF; }
+.rk-shuttle.try { border-color: #F59E0B; background: #FFFBEB; }
+
+/* 지퍼(외투): 이모지 → 3D 외투 이미지 */
+.zp-stage { padding: 0; }
+.zp-img { height: 100%; width: 100%; object-fit: contain; display: block; pointer-events: none; }
+.zp-emoji { display: none; }

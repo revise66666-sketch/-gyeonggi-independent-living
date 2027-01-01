@@ -9,12 +9,12 @@
 
   /* ================= 스테이지 3 · S07 신분증 스캐너 ================= */
   const ID_CARDS = [
-    { id: 'jumin',  icon: '🪪', name: '주민등록증',        sub: '실물 · 주민등록번호 있음', ok: true,  okMsg: '삐- 실물 주민등록증 인식 완료!' },
-    { id: 'dis',    icon: '🎫', name: '장애인등록증',      sub: '실물 · 공공기관 발급',      ok: true,  okMsg: '삐- 실물 장애인등록증 인식 완료!' },
-    { id: 'qr',     icon: '📱', name: '모바일 건강보험증', sub: '앱으로 직접 보여 주는 QR', ok: true,  okMsg: '삐- 모바일 건강보험증 QR 인식 완료!' },
-    { id: 'photo',  icon: '🖼️', name: '신분증 사진 캡처',  sub: '갤러리에 저장한 사진',     ok: false, fb: '인식 불가! 사진·캡처·사본은 신분증으로 인정되지 않아요.' },
-    { id: 'friend', icon: '👤', name: '친구 신분증',       sub: '이름을 빌린 것',            ok: false, fb: '인식 불가! 본인 것이 아니면 안 돼요. 타인 명의 진료는 부정수급이에요.' },
-    { id: 'school', icon: '🎒', name: '학생증',            sub: '학교에서 받은 것',          ok: false, fb: '인식 불가! 학생증은 공공기관 발급 신분증이 아니라서 안 돼요.' },
+    { id: 'jumin',  icon: '🪪', img: 'img/3d/card-id-jumin.webp', name: '주민등록증',        sub: '실물 · 주민등록번호 있음', ok: true,  okMsg: '삐- 실물 주민등록증 인식 완료!' },
+    { id: 'dis',    icon: '🎫', img: 'img/3d/card-id-disability.webp', name: '장애인등록증',      sub: '실물 · 공공기관 발급',      ok: true,  okMsg: '삐- 실물 장애인등록증 인식 완료!' },
+    { id: 'qr',     icon: '📱', img: 'img/3d/card-mobile-qr.webp', name: '모바일 건강보험증', sub: '앱으로 직접 보여 주는 QR', ok: true,  okMsg: '삐- 모바일 건강보험증 QR 인식 완료!' },
+    { id: 'photo',  icon: '🖼️', img: 'img/3d/card-photo-capture.webp', name: '신분증 사진 캡처',  sub: '갤러리에 저장한 사진',     ok: false, fb: '인식 불가! 사진·캡처·사본은 신분증으로 인정되지 않아요.' },
+    { id: 'friend', icon: '👤', img: 'img/3d/card-friend-id.webp', name: '친구 신분증',       sub: '이름을 빌린 것',            ok: false, fb: '인식 불가! 본인 것이 아니면 안 돼요. 타인 명의 진료는 부정수급이에요.' },
+    { id: 'school', icon: '🎒', img: 'img/3d/card-student-id.webp', name: '학생증',            sub: '학교에서 받은 것',          ok: false, fb: '인식 불가! 학생증은 공공기관 발급 신분증이 아니라서 안 돼요.' },
   ];
   const ID_VALID = ['jumin', 'dis', 'qr'];
 
@@ -52,10 +52,10 @@
       const cards = ID_CARDS.map(c => {
         const done = !!st.scanned[c.id];
         return `<button class="id-card c-${c.id} ${st.sel === c.id ? 'sel' : ''} ${done ? 'done' : ''}" draggable="${done ? 'false' : 'true'}" ondragstart="XP.drag(event,'${c.id}')" ondragend="XP.dragEnd()" data-hit="card:${c.id}" onclick="XP.hit('card','${c.id}')">
-          <span class="id-ic">${c.icon}</span><span class="id-tx"><b>${esc(c.name)}</b><small>${esc(c.sub)}</small></span>${done ? '<i>✓</i>' : ''}</button>`;
+          <span class="id-ic has-img"><img class="id3d" src="${c.img}" alt="" draggable="false"></span><span class="id-tx"><b>${esc(c.name)}</b><small>${esc(c.sub)}</small></span>${done ? '<i>✓</i>' : ''}</button>`;
       }).join('');
       return `<div class="scan-zone ${r ? r.k : ''}" role="button" tabindex="0" data-hit="scan" onclick="XP.hit('scan')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}" ondragover="XP.over(event)" ondrop="XP.drop(event,'scan')">
-          <div class="scan-top"><span class="scan-led ${r ? r.k : ''}"></span><b>신분증 인식대</b><small>본인 확인</small></div>
+          <div class="scan-top"><span class="scan-led ${r ? r.k : ''}"></span><img class="scan-dev" src="img/3d/prop-id-scanner.webp" alt="신분증 인식기"><b>신분증 인식대</b><small>본인 확인</small></div>
           ${status}
         </div>
         <div class="id-tray">${cards}</div>`;
@@ -79,11 +79,11 @@
 
   /* ================= 스테이지 3 · S08 본인확인 창구 (예외 / 스캔) ================= */
   const PEOPLE = [
-    { id: 'under', icon: '🧒', name: '19세 미만', zone: 'pass', okMsg: '19세 미만은 본인 확인을 생략할 수 있어요!' },
-    { id: 'again', icon: '🔁', name: '같은 병원 6개월 이내 재진', zone: 'pass', okMsg: '같은 병원 6개월 이내 재진이면 생략할 수 있어요!' },
-    { id: 'er',    icon: '🚑', name: '응급환자', zone: 'pass', okMsg: '응급환자는 본인 확인 예외예요!' },
-    { id: 'sev',   icon: '♿', name: '장애 정도가 심한 장애인', zone: 'pass', okMsg: '장애 정도가 심한 장애인은 예외예요!' },
-    { id: 'adult', icon: '🧑', name: '처음 방문한 성인', zone: 'scan', okMsg: '처음 방문한 성인은 신분증으로 본인 확인을 해요!' },
+    { id: 'under', icon: '🧒', img: 'img/3d/ic-patient-under19.webp', name: '19세 미만', zone: 'pass', okMsg: '19세 미만은 본인 확인을 생략할 수 있어요!' },
+    { id: 'again', icon: '🔁', img: 'img/3d/ic-patient-again.webp', name: '같은 병원 6개월 이내 재진', zone: 'pass', okMsg: '같은 병원 6개월 이내 재진이면 생략할 수 있어요!' },
+    { id: 'er',    icon: '🚑', img: 'img/3d/ic-patient-er.webp', name: '응급환자', zone: 'pass', okMsg: '응급환자는 본인 확인 예외예요!' },
+    { id: 'sev',   icon: '♿', img: 'img/3d/ic-patient-severe.webp', name: '장애 정도가 심한 장애인', zone: 'pass', okMsg: '장애 정도가 심한 장애인은 예외예요!' },
+    { id: 'adult', icon: '🧑', img: 'img/3d/ic-patient-adult.webp', name: '처음 방문한 성인', zone: 'scan', okMsg: '처음 방문한 성인은 신분증으로 본인 확인을 해요!' },
   ];
 
   XP.reg('S08', {
@@ -109,14 +109,14 @@
       }
     },
     html(st) {
-      const inZone = z => PEOPLE.filter(p => st.placed[p.id] && p.zone === z).map(p => `<span class="ex-pill">${p.icon} ${esc(p.name)} ✓</span>`).join('');
-      const cards = PEOPLE.filter(p => !st.placed[p.id]).map(p => `<button class="ex-card ${st.sel === p.id ? 'sel' : ''}" draggable="true" ondragstart="XP.drag(event,'${p.id}')" ondragend="XP.dragEnd()" data-hit="person:${p.id}" onclick="XP.hit('person','${p.id}')"><span>${p.icon}</span><b>${esc(p.name)}</b></button>`).join('');
+      const inZone = z => PEOPLE.filter(p => st.placed[p.id] && p.zone === z).map(p => `<span class="ex-pill"><img class="pill3d" src="${p.img}" alt="">${esc(p.name)} ✓</span>`).join('');
+      const cards = PEOPLE.filter(p => !st.placed[p.id]).map(p => `<button class="ex-card ${st.sel === p.id ? 'sel' : ''}" draggable="true" ondragstart="XP.drag(event,'${p.id}')" ondragend="XP.dragEnd()" data-hit="person:${p.id}" onclick="XP.hit('person','${p.id}')"><span class="ex-ic"><img class="id3d" src="${p.img}" alt="" draggable="false"></span><b>${esc(p.name)}</b></button>`).join('');
       return `<div class="ex-zones">
           <div class="ex-zone pass" role="button" tabindex="0" data-hit="zone:pass" onclick="XP.hit('zone','pass')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}" ondragover="XP.over(event)" ondrop="XP.drop(event,'pass')">
-            <b>🟢 예외 — 바로 접수</b><small>신분증 없이 접수해요</small><div class="ex-in">${inZone('pass') || '<em>여기에 놓아요</em>'}</div>
+            <b><img class="ex-badge" src="img/3d/badge-pass-check.webp" alt="">예외 — 바로 접수</b><small>신분증 없이 접수해요</small><div class="ex-in">${inZone('pass') || '<em>여기에 놓아요</em>'}</div>
           </div>
           <div class="ex-zone scan ${st.sel ? 'aim' : ''}" role="button" tabindex="0" data-hit="zone:scan" onclick="XP.hit('zone','scan')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}" ondragover="XP.over(event)" ondrop="XP.drop(event,'scan')">
-            <b>🖥️ 신분증 스캔대</b><small>본인 확인이 필요해요</small><div class="ex-in">${inZone('scan') || '<em>여기에 놓아요</em>'}</div>
+            <b><img class="ex-badge" src="img/3d/prop-id-scanner.webp" alt="">신분증 스캔대</b><small>본인 확인이 필요해요</small><div class="ex-in">${inZone('scan') || '<em>여기에 놓아요</em>'}</div>
           </div>
         </div>
         <div class="ex-queue">

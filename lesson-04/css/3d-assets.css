@@ -1,0 +1,27 @@
+/* ==== 3D 실감 소품 (realism batch 1) — 4차시 ==== */
+.prod .p-pic { width: 100%; height: 48px; display: flex; align-items: center; justify-content: center; }
+.p-img { max-width: 100%; max-height: 100%; width: auto; height: 48px; object-fit: contain; filter: drop-shadow(0 4px 6px rgba(10,20,30,.22)); display: block; pointer-events: none; }
+.shelf-scene .p-img { height: 52px; }
+.prod.part { border-color: #F59E0B; background: #FFF7E6; }
+.shelf-scene .prod.part { background: rgba(255,247,230,.96); border-color: #F59E0B; }
+.prod.just { animation: prodPop .34s cubic-bezier(.2,1.5,.4,1); }
+@keyframes prodPop { 0% { transform: scale(.9); } 55% { transform: scale(1.07); } 100% { transform: scale(1); } }
+.p-ck.p-prog { background: #F59E0B; }
+.p-ck.p-need { background: #64748B; }
+.bk-row { display: flex; align-items: center; gap: 10px; }
+.bk-visual { position: relative; flex: none; width: 60px; height: 52px; display: flex; align-items: center; justify-content: center; }
+.bk-visual.pop { animation: bkPop .42s cubic-bezier(.2,1.5,.4,1); }
+@keyframes bkPop { 0% { transform: scale(.86) translateY(2px); } 55% { transform: scale(1.1) translateY(-3px); } 100% { transform: scale(1); } }
+.bk-img { max-width: 100%; max-height: 100%; object-fit: contain; filter: drop-shadow(0 3px 5px rgba(10,20,30,.22)); display: block; }
+.bk-badge { position: absolute; right: -2px; top: -2px; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 99px; background: #16A34A; color: #fff; font-size: 11.5px; font-weight: 900; display: grid; place-items: center; box-shadow: 0 2px 6px rgba(0,0,0,.25); }
+.bk-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 5px; }
+.bk-ic { width: 20px; height: 20px; object-fit: contain; vertical-align: -5px; margin-right: 2px; }
+.bk-chip.drop { animation: chipDrop .34s cubic-bezier(.2,1.4,.4,1); border-color: #16A34A; }
+@keyframes chipDrop { 0% { transform: translateY(-8px) scale(.9); opacity: .4; } 100% { transform: none; opacity: 1; } }
+.scan-item .p-pic { width: 34px; height: 34px; flex: none; }
+.scan-item .p-img { height: 34px; }
+.scan-beam .scan-scanner { width: 34px; height: 34px; object-fit: contain; background: #fff; border-radius: 9px; padding: 1px; display: block; }
+.scan-beam.beep .scan-scanner { box-shadow: 0 0 0 2px #16A34A; }
+.cp-card.cp-3d { background: #fff; padding: 5px 6px 4px; }
+.cp-card.cp-3d .cp-card-img { width: 100%; height: 50px; object-fit: contain; display: block; }
+.cp-card.cp-3d .cp-tx { color: #1F2937; font-size: 11.5px; }

@@ -146,7 +146,28 @@ const SIT = {
   renderBoard() {
     const el = document.getElementById('svBoard');
     if (!el) return;
+    const prev = el.querySelector('.sbd-scene');
+    const prevBg = prev ? prev.style.backgroundImage : '';
     el.innerHTML = this.boardHtml();
+    const fr = el.querySelector('.sbd-frame');
+    if (fr && prevBg) {
+      fr.style.backgroundImage = prevBg;
+      fr.style.backgroundSize = 'cover';
+      fr.style.backgroundPosition = 'center';
+      const sc = fr.querySelector('.sbd-scene');
+      if (sc) sc.classList.add('bg-fade');
+    }
+  },
+  sceneBg() {
+    const A = this.A, bd = BOARDS[A.stage] || BOARDS[1];
+    const map = this.sit.act && this.sit.act.bgByStep;
+    if (!map) return bd.bg;
+    const cur = this.activeStep();
+    if (cur && map[cur.id]) return map[cur.id];
+    for (let i = A.steps.length - 1; i >= 0; i--) {
+      if (A.steps[i].done && map[A.steps[i].id]) return map[A.steps[i].id];
+    }
+    return bd.bg;
   },
   boardHtml() {
     const A = this.A, bd = BOARDS[A.stage] || BOARDS[1];
@@ -154,7 +175,7 @@ const SIT = {
     const lock = this.step === 1 ? `<div class="sbd-lock"><span>🔒 왼쪽에서 알맞은 대처를 고르면 여기서 직접 해볼 수 있어요</span></div>` : '';
     return `<div class="sboard" data-stage="${A.stage}">
       <div class="sbd-frame" id="sbdFrame">
-        <div class="sbd-scene" style="background-image:url(${bd.bg})"></div>
+        <div class="sbd-scene" id="sbdScene" data-bg="${esc(this.sceneBg())}" style="background-image:url(${this.sceneBg()})"></div>
         <div class="sbd-top"><span class="sbd-tag">${bd.icon} ${esc(bd.name)}</span>${this.gaugeHtml()}</div>
         ${spots}
         ${lock}
@@ -184,7 +205,8 @@ const SIT = {
     const wrap = ['sbd-spotwrap'];
     if (x.x < 18) wrap.push('edge-l');
     else if (x.x > 82) wrap.push('edge-r');
-    const ic = x.done ? '✓' : (x.xmark ? '✕' : (x.icon || '•'));
+    const ic = x.done ? '✓' : (x.xmark ? '✕' : (x.img ? `<img class="spot-img" src="${x.img}" alt="${esc(x.label)}">` : (x.icon || '•')));
+    if (x.img) cls.push('has-img');
     return `<div class="${wrap.join(' ')}" style="left:${x.x}%;top:${x.y}%">
       <button class="${cls.join(' ')}" id="spot-${x.id}" data-spot="${x.id}" onclick="SIT.spot('${x.id}')" aria-label="${esc(x.label)}">${ic}</button>
       <span class="lab">${esc(x.label)}</span></div>`;
@@ -245,7 +267,7 @@ const SIT = {
           <button class="safe ${st.done ? 'ok-done' : ''}" onclick="SIT.zone('safe')" ${st.done ? 'disabled' : ''}>🟢 기사님이 보이는 안전 구역</button>
         </div>`);
       } else {
-        out.push(`<button class="sbd-btn ${st.done ? 'done' : ''}" id="sbd-${st.id}" onclick="SIT.act('${st.id}')" ${st.done ? 'disabled' : ''}><span class="ic">${st.done ? '✓' : (st.icon || '👆')}</span>${esc(st.label)}</button>`);
+        out.push(`<button class="sbd-btn ${st.done ? 'done' : ''}" id="sbd-${st.id}" onclick="SIT.act('${st.id}')" ${st.done ? 'disabled' : ''}><span class="ic${st.img ? ' has3d' : ''}">${st.done ? '✓' : (st.img ? `<img class="tray3d" src="${st.img}" alt="">` : (st.icon || '👆'))}</span>${esc(st.label)}</button>`);
       }
     });
     (a.decoys || []).forEach(d => {
@@ -467,10 +489,16 @@ const SIT = {
   setFb(fb) {
     const slot = document.getElementById('fbSlot');
     if (!slot) return;
-    slot.innerHTML = `<div class="fb ${fb.kind}" id="fbBar">
+    const cmp = (fb.kind === 'err' && this.sit && this.sit.compare) ? this.sit.compare : null;
+    slot.classList.toggle('tall', !!cmp);
+    slot.innerHTML = `<div class="fb ${fb.kind}${cmp ? ' has-cmp' : ''}" id="fbBar">
       <span class="fb-ico">${fb.kind === 'ok' ? '✓' : fb.kind === 'err' ? '!' : '💡'}</span>
       <span class="fb-txt">${esc(fb.text)}${fb.sub ? `<small>${esc(fb.sub)}</small>` : ''}</span>
       ${fb.next ? `<button class="btn" id="nextBtn" ${this.finished ? '' : 'disabled'} onclick="SIT.next()">${this.nextLabel()}</button>` : ''}
+      ${cmp ? `<div class="evac-cmp" id="evacCmp" role="img" aria-label="${esc(cmp.title || '❌와 ✅ 비교')}">
+        <figure class="bad"><img src="${cmp.wrong}" alt="잘못된 대피 자세"><figcaption>❌ 자세를 펴고 수건 없이</figcaption></figure>
+        <figure class="good"><img src="${cmp.right}" alt="올바른 대피 자세"><figcaption>✅ 낮은 자세 · 젖은 수건으로 코·입 막기</figcaption></figure>
+      </div>` : ''}
     </div>`;
     requestAnimationFrame(() => { const b = document.getElementById('fbBar'); if (b) b.classList.add('show'); });
   },

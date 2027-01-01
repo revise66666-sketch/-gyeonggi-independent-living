@@ -257,6 +257,7 @@ const SIT = {
       ${A.done ? `<div class="bd-done">🎉 ${esc(E.doneMsg || '완료!')}</div>` : ''}
     </div>`;
   },
+  ico3(o) { return (o && o.img) ? `<img class="ic3d" src="${o.img}" alt="">` : ((o && o.icon) || ''); },
   head(icon, title, sub) {
     return `<div class="bd-head"><span class="bd-ico">${icon}</span><div class="bd-ht"><b>${esc(title)}</b>${sub ? `<small>${esc(sub)}</small>` : ''}</div></div>`;
   },
@@ -274,12 +275,12 @@ const SIT = {
     return `${this.head(E.icon, E.title, E.sub)}
       <div class="xp-scene hz-scene" style="background-image:url(${E.scene})">
         ${spotHtml}
-        ${(allFound && !A.placed) ? `<button class="hz-zone" style="left:${E.place.x}%;top:${E.place.y}%" onclick="SIT.xpPlaceZone()"><span>${A.toolSel != null ? E.tools[A.toolSel].icon : '＋'}</span><b>${esc(E.place.label)}</b></button>` : ''}
-        ${A.placed ? `<div class="hz-placed" style="left:${E.place.x}%;top:${E.place.y}%"><span>${A.toolSel != null ? E.tools[A.toolSel].icon : '🚧'}</span><b>${esc(E.place.result)}</b></div>` : ''}
+        ${(allFound && !A.placed) ? `<button class="hz-zone" style="left:${E.place.x}%;top:${E.place.y}%" onclick="SIT.xpPlaceZone()"><span>${A.toolSel != null ? this.ico3(E.tools[A.toolSel]) : '＋'}</span><b>${esc(E.place.label)}</b></button>` : ''}
+        ${A.placed ? `<div class="hz-placed" style="left:${E.place.x}%;top:${E.place.y}%"><span>${A.toolSel != null ? this.ico3(E.tools[A.toolSel]) : '🚧'}</span><b>${esc(E.place.result)}</b></div>` : ''}
       </div>
       <div class="xp-block">
         <div class="bd-sub">⚠️ 위험 요소 찾기 <small>${c.got}/${c.need} · 화면의 이름표를 눌러요</small></div>
-        ${allFound && !A.placed ? `<div class="xp-chips">${E.tools.map((t, i) => `<button class="xp-chip hz-tool ${A.toolSel === i ? 'on' : ''} ${A.badTool === i ? 'shake' : ''}" onclick="SIT.xpTool(${i})">${t.icon} ${esc(t.label)}</button>`).join('')}</div>
+        ${allFound && !A.placed ? `<div class="xp-chips">${E.tools.map((t, i) => `<button class="xp-chip hz-tool ${A.toolSel === i ? 'on' : ''} ${A.badTool === i ? 'shake' : ''}" onclick="SIT.xpTool(${i})">${t.img ? `<img class="ic3d" src="${t.img}" alt="">` : t.icon} ${esc(t.label)}</button>`).join('')}</div>
         <div class="hz-tip">${A.toolSel != null ? '이제 화면의 ‘' + esc(E.place.label) + '’ 자리를 눌러요.' : '알맞은 표시 도구를 고른 뒤 화면의 자리를 눌러요.'}</div>` : ''}
       </div>
       ${!A.done ? `<div class="bd-foot"><button class="bd-go" id="xpGo" onclick="SIT.xpGo()" ${!A.placed ? 'disabled' : ''}>다 확인했어요</button></div>` : ''}`;
@@ -479,11 +480,13 @@ const SIT = {
     const safe = A.dist === T;
     const pL = this.dsPersonLeft(A.dist);
     let html = this.head(E.icon, E.title, E.sub);
-    html += `<div class="xp-scene ds-scene" id="dsScene">
+    const arrived = A.placeIdx != null;
+    html += `<div class="xp-scene ds-scene${arrived ? ' arrived' : ''}" id="dsScene"${(arrived && E.bg) ? ` style="background-image:url(${E.bg})"` : ''}>
       <div class="ds-road"></div>
-      <div class="ds-me" style="left:10%"><span>🙂</span><b>나</b></div>
+      <div class="ds-me" style="left:10%"><img class="ds-fig" src="img/3d/person-me.webp" alt="나"><b>나</b></div>
       <div class="ds-gap" id="dsGap" style="left:17%;width:${8 + A.dist * 21}%"><i></i><small id="dsGapT">${safe ? '안전 거리!' : esc(E.slider.stops[A.dist])}</small></div>
-      <div class="ds-person ${safe ? 'safe' : 'close'}" id="dsPerson" style="left:${pL}%"><span>${E.person.em}</span><b>${esc(E.person.name)}</b></div>
+      <div class="ds-person ${safe ? 'safe' : 'close'}" id="dsPerson" style="left:${pL}%"><img class="ds-fig" src="${E.person.img || 'img/3d/person-stranger.webp'}" alt="${esc(E.person.name)}"><b>${esc(E.person.name)}</b></div>
+      ${arrived ? `<div class="ds-arrive-tag">📍 ${esc(E.place)}</div>` : ''}
     </div>`;
     html += `<div class="xp-slider">
       <div class="bd-sub">↔️ ${esc(E.slider.label)} <small>${safe ? '안전 거리예요!' : '오른쪽으로 밀어 거리를 벌려요'}</small></div>

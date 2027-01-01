@@ -1,0 +1,937 @@
+/* ============================================================================
+ * vn-dialogue.css — 1인칭 대화형 VN UI 공통 키트 (drop-in)
+ * 승인 시안: downloads/vn-mockup-final.png (1344×756 기준) · PC 1280×800 / 모바일 390×844 대응
+ * 모든 규칙은 .vn-root 로 스코프됨 — 차시 페이지의 기존 CSS와 충돌하지 않음.
+ * ----------------------------------------------------------------------------
+ * 구조
+ *   .vn-root
+ *     .vn-backdrop  (bg 2겹 크로스페이드 + portrait 2겹 크로스페이드 + 스크림)
+ *     .vn-topbar    (좌: 뒤로가기 + 신뢰도/미션 pill · 우: 💡 눈치 힌트 + 표정 chip + 힌트 pop)
+ *     .vn-bottom    (대화 상자 + 선택지 줄)
+ * ========================================================================== */
+
+.vn-root {
+  --vn-font: 'Pretendard', 'Pretendard Variable', -apple-system, BlinkMacSystemFont,
+    'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif;
+
+  /* 승인 시안 팔레트 */
+  --vn-ink: #1f2430;
+  --vn-ink-soft: #363840;
+  --vn-blue: #3884fc;
+  --vn-blue-deep: #2f77f7;
+  --vn-advance: #3b84f3;
+
+  /* Toss Green(정답) / Toss Red(오답) — 시안 통일값 */
+  --vn-green: #16a34a;
+  --vn-green-bg: #ecfdf5;
+  --vn-green-border: #86efac;
+  --vn-green-ink: #166534;
+  --vn-red: #dc2626;
+  --vn-red-bg: #fef2f2;
+  --vn-red-border: #fca5a5;
+  --vn-red-ink: #991b1b;
+
+  /* 글래스 */
+  --vn-glass: rgba(255, 255, 255, 0.74);
+  --vn-glass-strong: rgba(255, 255, 255, 0.82);
+  --vn-glass-border: rgba(255, 255, 255, 0.78);
+  --vn-shadow-soft: 0 6px 22px rgba(15, 23, 42, 0.1);
+  --vn-shadow-strong: 0 12px 34px rgba(15, 23, 42, 0.16);
+
+  /* 현재 장면 값 (JS 가 채움) */
+  --vn-speaker: #3884fc;
+  --vn-bg-pos: 50% 50%;
+
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  isolation: isolate;
+  font-family: var(--vn-font);
+  font-synthesis: none;
+  color: var(--vn-ink);
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  outline: none;
+  background: #0f172a;
+}
+
+.vn-root,
+.vn-root *,
+.vn-root *::before,
+.vn-root *::after { box-sizing: border-box; }
+
+.vn-root [hidden] { display: none !important; }
+
+/* 버튼 리셋은 특이도 0,0,1 로 낮춰 컴포넌트 클래스(.vn-choice 등)가 항상 이기게 한다 */
+:where(.vn-root) button {
+  font-family: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+  border: 0;
+  margin: 0;
+  padding: 0;
+  background: none;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.vn-root :focus-visible {
+  outline: 3px solid #2563eb;
+  outline-offset: 2px;
+}
+
+/* ----------------------------------------------------------------------------
+ * 1. 1인칭 3D 배경 (전체 화면 + 크로스페이드)
+ * -------------------------------------------------------------------------- */
+.vn-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  background: #1e293b;
+}
+
+.vn-bg,
+.vn-portrait {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.vn-bg-layer {
+  position: absolute;
+  inset: 0;
+  background-color: #1e293b;
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: var(--vn-bg-pos);
+  opacity: 0;
+  transform: scale(1.015);
+  transition: opacity 0.65s ease, transform 0.9s cubic-bezier(0.22, 0.61, 0.36, 1);
+  will-change: opacity;
+}
+
+.vn-bg-layer.is-active {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.vn-portrait-layer {
+  position: absolute;
+  inset: 0;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center bottom 6%;
+  opacity: 0;
+  transition: opacity 0.5s ease, transform 0.5s cubic-bezier(0.22, 0.61, 0.36, 1);
+  pointer-events: none;
+  filter: drop-shadow(0 18px 28px rgba(15, 23, 42, 0.22));
+}
+
+.vn-portrait-layer.is-active {
+  opacity: 1;
+}
+
+/* 글래스 가독성을 위한 아주 옅은 스크림 (시안의 배경감 유지) */
+.vn-scrim {
+  position: absolute;
+  left: 0;
+  right: 0;
+  pointer-events: none;
+}
+
+.vn-scrim-top {
+  top: 0;
+  height: 26%;
+  background: linear-gradient(180deg, rgba(15, 23, 42, 0.16) 0%, rgba(15, 23, 42, 0) 100%);
+}
+
+.vn-scrim-bottom {
+  bottom: 0;
+  height: 48%;
+  background: linear-gradient(180deg, rgba(15, 23, 42, 0) 0%, rgba(15, 23, 42, 0.3) 100%);
+}
+
+/* ----------------------------------------------------------------------------
+ * 2. 상단 바
+ * -------------------------------------------------------------------------- */
+.vn-topbar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 20;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px 12px;
+  padding: clamp(12px, 2.68vw, 36px) clamp(12px, 2.68vw, 36px) 0;
+  pointer-events: none;
+}
+
+.vn-topleft,
+.vn-topright {
+  display: flex;
+  align-items: center;
+  pointer-events: none;
+  min-width: 0;
+}
+
+.vn-topleft { gap: clamp(8px, 0.9vw, 12px); }
+
+.vn-topright {
+  position: relative;
+  gap: clamp(6px, 0.6vw, 8px);
+  margin-left: auto;
+}
+
+.vn-topbar button,
+.vn-pill,
+.vn-mood-chip,
+.vn-hint-pop { pointer-events: auto; }
+
+/* 뒤로가기 원형 글래스 버튼 */
+.vn-back {
+  flex: 0 0 auto;
+  width: clamp(38px, 3.9vw, 52px);
+  height: clamp(38px, 3.9vw, 52px);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #1f2937;
+  background: var(--vn-glass);
+  border: 1px solid var(--vn-glass-border);
+  box-shadow: var(--vn-shadow-soft), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  -webkit-backdrop-filter: blur(18px) saturate(1.25);
+  backdrop-filter: blur(18px) saturate(1.25);
+  transition: transform 0.14s ease, background 0.16s ease;
+}
+
+.vn-back svg { width: 48%; height: 48%; display: block; }
+
+.vn-back:hover { background: rgba(255, 255, 255, 0.92); }
+.vn-back:active { transform: scale(0.94); }
+
+/* 상단 좌측 프로스트 글래스 pill (신뢰도 / 미션 공용) */
+.vn-pill {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: clamp(8px, 1vw, 13px);
+  height: clamp(52px, 5.5vw, 74px);
+  padding: 0 clamp(10px, 1.4vw, 20px) 0 clamp(10px, 1.2vw, 17px);
+  border-radius: 999px;
+  background: var(--vn-glass);
+  border: 1px solid var(--vn-glass-border);
+  box-shadow: var(--vn-shadow-soft), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  -webkit-backdrop-filter: blur(22px) saturate(1.3);
+  backdrop-filter: blur(22px) saturate(1.3);
+}
+
+/* 신뢰도 pill 내부 */
+.vn-heart-icon {
+  flex: 0 0 auto;
+  width: clamp(26px, 3.3vw, 44px);
+  height: clamp(24px, 3.05vw, 40px);
+  display: block;
+  filter: drop-shadow(0 4px 8px rgba(244, 63, 94, 0.32));
+}
+
+.vn-heart-icon svg { width: 100%; height: 100%; display: block; }
+
+.vn-meter {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(3px, 0.35vw, 5px);
+  min-width: 0;
+}
+
+.vn-meter-head {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  line-height: 1;
+}
+
+.vn-meter-label {
+  font-size: clamp(13px, 1.66vw, 22px);
+  font-weight: 800;
+  color: #1f2430;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+}
+
+.vn-mission-icon {
+  flex: 0 0 auto;
+  font-size: clamp(20px, 2.5vw, 34px);
+  line-height: 1;
+  filter: drop-shadow(0 3px 6px rgba(15, 23, 42, 0.16));
+}
+
+/* 진행 바 */
+.vn-bar {
+  position: relative;
+  width: clamp(70px, 14.2vw, 190px);
+  height: clamp(7px, 0.82vw, 11px);
+  border-radius: 999px;
+  background: rgba(146, 138, 128, 0.42);
+  box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.12);
+}
+
+.vn-bar-fill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: var(--p, 0%);
+  max-width: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #38bdf8 0%, #60a5fa 24%, #a78bfa 56%, #f472b6 86%, #fb7185 100%);
+  box-shadow: 0 1px 3px rgba(56, 132, 252, 0.35);
+  transition: width 0.62s cubic-bezier(0.22, 0.9, 0.3, 1.12);
+  will-change: width;
+}
+
+/* 미션(진행률) 모드 바는 토스 그린 */
+.vn-mission-pill .vn-bar-fill {
+  background: linear-gradient(90deg, #34d399 0%, #16a34a 60%, #15803d 100%);
+  box-shadow: 0 1px 3px rgba(22, 163, 74, 0.35);
+}
+
+.vn-bar-knob {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translate(50%, -50%);
+  width: clamp(18px, 2.25vw, 30px);
+  height: clamp(17px, 2.1vw, 28px);
+  display: block;
+  filter: drop-shadow(0 2px 4px rgba(244, 63, 94, 0.45));
+  transform-origin: center;
+  pointer-events: none;
+}
+
+.vn-bar-knob svg { width: 100%; height: 100%; display: block; overflow: visible; }
+
+.vn-mission-pill .vn-bar-knob {
+  width: clamp(10px, 1.1vw, 15px);
+  height: clamp(10px, 1.1vw, 15px);
+  border-radius: 50%;
+  background: #ffffff;
+  border: clamp(2px, 0.2vw, 3px) solid #16a34a;
+  box-shadow: 0 1px 4px rgba(22, 163, 74, 0.4);
+  filter: none;
+}
+
+.vn-bar.is-bounce .vn-bar-knob {
+  animation: vn-knob-bounce 0.72s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes vn-knob-bounce {
+  0%   { transform: translate(50%, -50%) scale(0.72); }
+  45%  { transform: translate(50%, -50%) scale(1.4); }
+  70%  { transform: translate(50%, -50%) scale(0.93); }
+  100% { transform: translate(50%, -50%) scale(1); }
+}
+
+/* 신뢰도 델타 칩 (+15 / -10) */
+.vn-delta {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: clamp(70px, 18%, 150px);
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  height: clamp(22px, 1.9vw, 28px);
+  padding: 0 clamp(8px, 0.8vw, 12px);
+  border-radius: 999px;
+  font-size: clamp(12px, 1.15vw, 15px);
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(4px) scale(0.82);
+}
+
+.vn-delta.is-up {
+  color: var(--vn-green-ink);
+  background: var(--vn-green-bg);
+  border: 1.5px solid var(--vn-green-border);
+  box-shadow: 0 4px 12px rgba(22, 163, 74, 0.2);
+}
+
+.vn-delta.is-down {
+  color: var(--vn-red-ink);
+  background: var(--vn-red-bg);
+  border: 1.5px solid var(--vn-red-border);
+  box-shadow: 0 4px 12px rgba(220, 38, 38, 0.18);
+}
+
+.vn-delta.is-show {
+  animation: vn-delta-float 1.7s cubic-bezier(0.22, 0.9, 0.3, 1) forwards;
+}
+
+@keyframes vn-delta-float {
+  0%   { opacity: 0; transform: translateY(6px) scale(0.78); }
+  14%  { opacity: 1; transform: translateY(0) scale(1.08); }
+  26%  { transform: translateY(0) scale(1); }
+  72%  { opacity: 1; transform: translateY(-6px) scale(1); }
+  100% { opacity: 0; transform: translateY(-16px) scale(0.98); }
+}
+
+/* 단계 칩 (1/4 대화하기 etc.) */
+.vn-step-chip {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: clamp(30px, 3.42vw, 46px);
+  padding: 0 clamp(9px, 1.2vw, 17px);
+  margin-left: clamp(4px, 1.1vw, 16px);
+  border-radius: 999px;
+  background: #ffffff;
+  border: 1px solid rgba(15, 23, 42, 0.06);
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.09), inset 0 -1px 0 rgba(15, 23, 42, 0.05);
+  font-size: clamp(12.5px, 1.42vw, 19px);
+  font-weight: 800;
+  color: #10141d;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+}
+
+/* 모드 전환: 신뢰도 ↔ 미션/진행 pill */
+.vn-root[data-mode='trust'] .vn-mission-pill { display: none; }
+.vn-root[data-mode='mission'] .vn-trust-pill { display: none; }
+
+/* 상단 우측: 표정 chip + 눈치 힌트 버튼 */
+.vn-mood-chip,
+.vn-hint-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  height: clamp(34px, 3.42vw, 46px);
+  padding: 0 clamp(10px, 1.3vw, 18px);
+  border-radius: 999px;
+  background: var(--vn-glass);
+  border: 1px solid var(--vn-glass-border);
+  box-shadow: var(--vn-shadow-soft), inset 0 1px 0 rgba(255, 255, 255, 0.88);
+  -webkit-backdrop-filter: blur(20px) saturate(1.3);
+  backdrop-filter: blur(20px) saturate(1.3);
+  font-size: clamp(12px, 1.22vw, 17px);
+  font-weight: 800;
+  color: #1f2430;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+
+.vn-mood-chip b { font-weight: 800; }
+
+.vn-mood-chip.is-pop { animation: vn-mood-pop 0.36s cubic-bezier(0.34, 1.56, 0.64, 1); }
+
+@keyframes vn-mood-pop {
+  0%   { transform: scale(0.9); background: rgba(255, 255, 255, 0.95); }
+  55%  { transform: scale(1.06); }
+  100% { transform: scale(1); }
+}
+
+.vn-hint-btn {
+  font-weight: 800;
+  color: #1f2430;
+  cursor: pointer;
+  transition: transform 0.14s ease, background 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+}
+
+.vn-hint-emoji { font-size: 1.08em; line-height: 1; }
+
+.vn-hint-btn:hover { background: rgba(255, 255, 255, 0.94); }
+.vn-hint-btn:active { transform: scale(0.96); }
+
+.vn-hint-btn[aria-pressed='true'] {
+  background: #eff6ff;
+  border-color: #93c5fd;
+  color: #1d4ed8;
+  box-shadow: 0 6px 18px rgba(37, 99, 235, 0.18);
+}
+
+/* 💡 눈치 힌트 popover — 캐릭터를 가리지 않고 우상단에서 1줄로 */
+.vn-hint-pop {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  z-index: 25;
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  width: max-content;
+  max-width: min(560px, calc(100vw - 24px));
+  padding: clamp(8px, 0.8vw, 12px) clamp(12px, 1.1vw, 16px);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.93);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.18), inset 0 1px 0 #fff;
+  -webkit-backdrop-filter: blur(20px) saturate(1.3);
+  backdrop-filter: blur(20px) saturate(1.3);
+  font-size: clamp(12.5px, 1.06vw, 14.5px);
+  font-weight: 700;
+  line-height: 1.4;
+  color: #1f2430;
+  letter-spacing: -0.02em;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-6px) scale(0.97);
+  transform-origin: top right;
+  transition: opacity 0.2s ease, transform 0.24s cubic-bezier(0.22, 0.9, 0.3, 1.05), visibility 0.2s;
+  pointer-events: none;
+}
+
+.vn-hint-pop::before {
+  content: '';
+  position: absolute;
+  top: -5px;
+  right: 34px;
+  width: 10px;
+  height: 10px;
+  background: rgba(255, 255, 255, 0.95);
+  border-left: 1px solid rgba(255, 255, 255, 0.9);
+  border-top: 1px solid rgba(255, 255, 255, 0.9);
+  transform: rotate(45deg);
+  border-radius: 2px;
+}
+
+.vn-hint-pop.is-open {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0) scale(1);
+}
+
+.vn-hint-pop .vn-hint-ico { flex: 0 0 auto; line-height: 1.35; }
+.vn-hint-pop .vn-hint-text { display: block; }
+
+/* ----------------------------------------------------------------------------
+ * 3. 하단 — 대화 상자 + 선택지 (캐릭터를 절대 가리지 않음)
+ * -------------------------------------------------------------------------- */
+.vn-bottom {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 15;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(8px, 1.3vh, 10px);
+  padding: 0 clamp(12px, 1.2vw, 16px) clamp(14px, 4.6vh, 38px);
+  pointer-events: none;
+}
+
+.vn-dialog,
+.vn-choices { pointer-events: auto; }
+
+.vn-dialog {
+  position: relative;
+  width: clamp(300px, 67.7vw, 910px);
+  max-width: 100%;
+  min-height: clamp(72px, 7.15vw, 96px);
+  display: flex;
+  align-items: center;
+  padding: clamp(14px, 2.3vw, 22px) clamp(28px, 5vw, 68px) clamp(14px, 2.3vw, 22px) clamp(20px, 2.6vw, 36px);
+  border-radius: clamp(18px, 1.85vw, 24px);
+  background: var(--vn-glass-strong);
+  border: 1px solid rgba(255, 255, 255, 0.74);
+  box-shadow: var(--vn-shadow-strong), 0 2px 6px rgba(15, 23, 42, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.92);
+  -webkit-backdrop-filter: blur(24px) saturate(1.3);
+  backdrop-filter: blur(24px) saturate(1.3);
+  cursor: pointer;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* 정답/오답 피드백 — 대화 상자 보더도 같은 색으로 잠깐 물든다 */
+.vn-dialog.is-correct {
+  border-color: var(--vn-green-border);
+  box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.22), var(--vn-shadow-strong);
+}
+
+.vn-dialog.is-wrong {
+  border-color: var(--vn-red-border);
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.2), var(--vn-shadow-strong);
+}
+
+/* 발화자 이름 pill — 상자 위로 살짝 솟음 */
+.vn-speaker {
+  position: absolute;
+  top: 0;
+  left: clamp(12px, 1.9vw, 26px);
+  transform: translateY(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: clamp(5px, 0.6vw, 8px);
+  height: clamp(34px, 3.55vw, 48px);
+  padding: 0 clamp(8px, 1vw, 14px) 0 clamp(11px, 1.25vw, 17px);
+  border-radius: clamp(12px, 1.25vw, 17px);
+  background-color: var(--vn-speaker);
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.18) 0%, rgba(0, 0, 0, 0.08) 100%);
+  color: #fff;
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  white-space: nowrap;
+}
+
+.vn-speaker-name {
+  font-size: clamp(14px, 1.6vw, 21px);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  text-shadow: 0 1px 1px rgba(15, 23, 42, 0.14);
+}
+
+/* 🔊 TTS 읽어주기 버튼 (발화자 pill 안) */
+.vn-tts {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: clamp(24px, 2.5vw, 32px);
+  height: clamp(24px, 2.5vw, 32px);
+  border-radius: 50%;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.16);
+  transition: background 0.15s ease, transform 0.12s ease;
+}
+
+.vn-tts svg { width: 68%; height: 68%; display: block; }
+
+.vn-tts:hover { background: rgba(255, 255, 255, 0.3); }
+.vn-tts:active { transform: scale(0.9); }
+
+.vn-tts.is-speaking {
+  background: rgba(255, 255, 255, 0.34);
+  animation: vn-tts-pulse 1s ease-in-out infinite;
+}
+
+.vn-tts.is-speaking .vn-wave { animation: vn-wave 0.9s ease-in-out infinite; }
+.vn-tts.is-speaking .vn-wave-2 { animation-delay: 0.18s; }
+
+@keyframes vn-tts-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.45); }
+  50% { box-shadow: 0 0 0 5px rgba(255, 255, 255, 0); }
+}
+
+@keyframes vn-wave {
+  0%, 100% { opacity: 0.45; }
+  50% { opacity: 1; }
+}
+
+/* 대사 텍스트 */
+.vn-text {
+  margin: 0;
+  width: 100%;
+  padding-right: clamp(14px, 2.2vw, 30px);
+  font-size: clamp(15.5px, 1.72vw, 23px);
+  font-weight: 700;
+  line-height: 1.42;
+  color: #22252e;
+  letter-spacing: -0.025em;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.vn-text .vn-caret {
+  display: inline-block;
+  width: 0.08em;
+  margin-left: 1px;
+  color: transparent;
+}
+
+/* ▶ 진행 표시 (오른쪽 아래) */
+.vn-advance {
+  position: absolute;
+  right: clamp(12px, 2.2vw, 32px);
+  bottom: clamp(10px, 1.45vw, 20px);
+  width: clamp(14px, 1.4vw, 19px);
+  height: clamp(14px, 1.4vw, 19px);
+  color: var(--vn-advance);
+  opacity: 0.4;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  pointer-events: none;
+}
+
+.vn-advance svg { width: 100%; height: 100%; display: block; filter: drop-shadow(0 2px 4px rgba(59, 132, 243, 0.35)); }
+
+.vn-dialog.is-complete .vn-advance {
+  opacity: 1;
+  animation: vn-advance-pulse 1.2s ease-in-out infinite;
+}
+
+@keyframes vn-advance-pulse {
+  0%, 100% { transform: translateX(0); opacity: 1; }
+  50% { transform: translateX(3px); opacity: 0.7; }
+}
+
+/* 선택지 줄 — 대화 상자 아래, 항상 2·3·4개 지원 */
+.vn-choices {
+  width: clamp(300px, 67.7vw, 910px);
+  max-width: 100%;
+  display: flex;
+  gap: clamp(6px, 0.68vw, 10px);
+}
+
+.vn-choice {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: clamp(36px, 3.42vw, 46px);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 7px clamp(8px, 1.1vw, 16px);
+  border-radius: clamp(11px, 0.95vw, 13px);
+  background: rgba(255, 255, 255, 0.84);
+  border: 1.5px solid rgba(255, 255, 255, 0.82);
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  -webkit-backdrop-filter: blur(18px) saturate(1.25);
+  backdrop-filter: blur(18px) saturate(1.25);
+  font-size: clamp(12.5px, 1.24vw, 16.5px);
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--vn-ink-soft);
+  letter-spacing: -0.025em;
+  text-align: center;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+  transition: transform 0.13s ease, background 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease,
+    color 0.16s ease, opacity 0.2s ease;
+}
+
+.vn-choice:hover {
+  background: rgba(255, 255, 255, 0.97);
+  transform: translateY(-1px);
+  box-shadow: 0 10px 22px rgba(15, 23, 42, 0.14), inset 0 1px 0 #fff;
+}
+
+.vn-choice:active { transform: translateY(0) scale(0.985); }
+
+.vn-choice-num {
+  display: none;
+}
+
+/* 정답 — Toss Green */
+.vn-choice.is-correct {
+  background: var(--vn-green-bg);
+  border-color: var(--vn-green);
+  color: var(--vn-green-ink);
+  box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.18), 0 8px 18px rgba(22, 163, 74, 0.16);
+}
+
+.vn-choice.is-correct::before {
+  content: '✓';
+  font-weight: 900;
+  color: var(--vn-green);
+}
+
+/* 오답 — Toss Red */
+.vn-choice.is-wrong {
+  background: var(--vn-red-bg);
+  border-color: var(--vn-red);
+  color: var(--vn-red-ink);
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.16), 0 8px 18px rgba(220, 38, 38, 0.14);
+}
+
+.vn-choice.is-wrong::before {
+  content: '✕';
+  font-weight: 900;
+  color: var(--vn-red);
+}
+
+.vn-choices.is-locked .vn-choice { pointer-events: none; }
+
+.vn-choices.is-locked .vn-choice:not(.is-correct):not(.is-wrong) {
+  opacity: 0.55;
+  filter: saturate(0.75);
+}
+
+.vn-choice.is-selected { transform: scale(0.985); }
+
+.vn-choice.is-enter { animation: vn-choice-in 0.34s cubic-bezier(0.22, 0.9, 0.3, 1.05) both; }
+
+@keyframes vn-choice-in {
+  0% { opacity: 0; transform: translateY(8px) scale(0.97); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* 대화 상자 텍스트가 바뀔 때 아주 옅은 등장 */
+.vn-dialog.is-enter .vn-text { animation: vn-text-in 0.3s ease both; }
+
+@keyframes vn-text-in {
+  0% { opacity: 0; transform: translateY(4px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+/* TTS 안내 토스트 (미지원/차단 시 조용한 폴백) */
+.vn-toast {
+  position: absolute;
+  left: 50%;
+  bottom: clamp(150px, 22vh, 190px);
+  z-index: 30;
+  transform: translate(-50%, 8px);
+  max-width: calc(100vw - 32px);
+  padding: 9px 14px;
+  border-radius: 12px;
+  background: rgba(17, 24, 39, 0.86);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.3);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.2s ease, transform 0.22s ease, visibility 0.2s;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.vn-toast.is-show { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
+
+/* ----------------------------------------------------------------------------
+ * 4. 모바일 (≤ 640px, 390×844 기준) — 2×2 / 스택 선택지, 넘침 0
+ * -------------------------------------------------------------------------- */
+@media (max-width: 640px) {
+  .vn-topbar {
+    padding: 12px 12px 0;
+    gap: 8px;
+  }
+
+  .vn-topleft { gap: 8px; }
+
+  .vn-back { width: 40px; height: 40px; }
+
+  .vn-pill {
+    height: 52px;
+    gap: 7px;
+    padding: 0 8px 0 9px;
+  }
+
+  .vn-heart-icon { width: 26px; height: 24px; }
+  .vn-meter { gap: 3px; }
+  .vn-meter-label { font-size: 13px; }
+  .vn-bar { width: clamp(56px, 16vw, 120px); height: 7px; }
+  .vn-bar-knob { width: 19px; height: 18px; }
+
+  .vn-step-chip {
+    height: 32px;
+    padding: 0 10px;
+    margin-left: 4px;
+    font-size: 12.5px;
+  }
+
+  .vn-mood-chip,
+  .vn-hint-btn {
+    height: 32px;
+    padding: 0 11px;
+    font-size: 12px;
+  }
+
+  .vn-hint-pop {
+    right: 0;
+    max-width: calc(100vw - 24px);
+    padding: 9px 12px;
+    font-size: 12.5px;
+  }
+
+  .vn-bottom {
+    gap: 9px;
+    padding: 0 10px calc(12px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .vn-dialog {
+    width: 100%;
+    min-height: 84px;
+    padding: 22px 14px 14px 16px;
+    border-radius: 19px;
+  }
+
+  .vn-dialog > .vn-text {
+    padding-right: 22px;
+    font-size: 16.5px;
+    line-height: 1.42;
+  }
+
+  .vn-speaker {
+    left: 12px;
+    height: 33px;
+    padding: 0 6px 0 11px;
+    border-radius: 12px;
+    gap: 4px;
+  }
+
+  .vn-speaker-name { font-size: 15px; }
+
+  .vn-tts { width: 24px; height: 24px; }
+
+  .vn-advance {
+    right: 12px;
+    bottom: 10px;
+    width: 14px;
+    height: 14px;
+  }
+
+  .vn-choices {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .vn-choice {
+    min-height: 44px;
+    padding: 9px 10px;
+    border-radius: 13px;
+    font-size: 13px;
+    line-height: 1.25;
+  }
+
+  .vn-choice:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .vn-choice:only-child { grid-column: 1 / -1; }
+
+  .vn-delta { top: calc(100% + 6px); left: 74px; }
+  .vn-toast { bottom: 170px; }
+}
+
+/* 아주 좁은 화면(≤ 360px) 안전 여백 */
+@media (max-width: 360px) {
+  .vn-step-chip { font-size: 11.5px; padding: 0 8px; }
+  .vn-meter-label { font-size: 12px; }
+  .vn-choice { font-size: 12.5px; }
+}
+
+/* 가로가 짧고 높이가 낮은 화면(가로폰·작은 창) */
+@media (max-height: 480px) {
+  .vn-topbar { padding-top: 10px; }
+  .vn-bottom { padding-bottom: 10px; gap: 6px; }
+  .vn-dialog { min-height: 64px; }
+  .vn-choice { min-height: 34px; }
+}
+
+/* ----------------------------------------------------------------------------
+ * 5. 접근성 — 모션 줄이기
+ * -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  .vn-root *,
+  .vn-root *::before,
+  .vn-root *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}

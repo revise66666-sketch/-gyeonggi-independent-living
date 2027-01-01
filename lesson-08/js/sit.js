@@ -51,6 +51,12 @@ const TK_MOOD = [
 ];
 const TK_TICKS = ['편안해요', '괜찮아요', '조금 불편', '많이 불편', '매우 힘들어요'];
 
+
+/* 3D 얼굴·신호 배지 (realism batch 2) — 쌩 이모지 대체 */
+const EMO3D = { '🙂':'face-smile','😊':'face-happy','😄':'face-laugh','😌':'face-calm','😟':'face-worried','😢':'face-sad','😠':'face-angry','😶':'face-blank','😐':'face-blank','😴':'face-sleepy','🥲':'face-teary-smile','😩':'face-exhausted','😖':'face-grimace','😣':'face-pained','😜':'face-playful','😅':'face-awkward' };
+const SIG3D = { '💓':'sig-heart-pounding','✊':'sig-fist-clenched','🔥':'sig-face-hot','🍜':'prop-noodle-bowl','🥱':'face-sleepy' };
+function pic3(e, cls) { const n = SIG3D[e] || EMO3D[e]; return n ? `<img class="ic3 ${cls || ''}" src="img/3d/${n}.webp" alt="" draggable="false">` : esc(e || ''); }
+
 const SIT = {
   sit: null, idx: 0, step: 1, finished: false, wrongCount: 0,
   stage: null, repair: false, repairBad: 0, fb: null, _timers: [], _wrongToken: 0,
@@ -346,15 +352,15 @@ const SIT = {
     const E = this.E, A = this.A;
     const chosen = E.ok.filter(id => A.picked.indexOf(id) >= 0);
     const n = chosen.length, total = E.ok.length, all = n >= total;
-    let mFace = '🪞', mText = '아직 마음이 흐려요';
+    let mFace = '', mText = '아직 마음이 흐려요';
     if (n === 1) { const m = E.moods.find(x => x.id === chosen[0]); mFace = m.e; mText = '나는 지금 ' + m.t; }
     else if (n >= 2) { mFace = E.fullFace; mText = E.fullText; }
     return `
     <div class="exp-stage">
       <div class="ex-scene">
         <div class="ex-mirror ${all ? 'full' : ''}">
-          <span class="mir-lbl">🪞 마음 거울</span>
-          <span class="mir-face">${A.spoke ? E.after.face : mFace}</span>
+          <span class="mir-lbl"><img class="mir3d" src="img/3d/prop-mirror.webp" alt=""> 마음 거울</span>
+          <span class="mir-face">${(A.spoke || mFace) ? pic3(A.spoke ? E.after.face : mFace, 'mir-face3d') : '<img class="ic3 mir-wait" src="img/3d/prop-mirror.webp" alt="" draggable="false">'}</span>
           <span class="mir-txt">${esc(A.spoke ? E.say : mText)}</span>
         </div>
       </div>
@@ -365,7 +371,7 @@ const SIT = {
       <div class="mood-grid">${E.moods.map(m => {
         const on = A.picked.indexOf(m.id) >= 0;
         return `<button class="mood-btn ${on ? 'on' : ''} ${A.wrongId === m.id ? 'wrong' : ''}" onclick="SIT.mood('${m.id}')" aria-pressed="${on}">
-          <span class="mb-e">${m.e}</span><b>${esc(m.t)}</b><i>${on ? '✓' : ''}</i></button>`;
+          <span class="mb-e">${pic3(m.e)}</span><b>${esc(m.t)}</b><i>${on ? '✓' : ''}</i></button>`;
       }).join('')}</div>
       <button class="ex-primary ${(!all || A.spoke) ? (A.spoke ? 'done' : 'off') : ''}" onclick="SIT.feelSpeak()">${A.spoke ? '✓ 말했어요!' : '🗣️ ' + esc(E.speakBtn)}</button>
     </div>`;
@@ -429,7 +435,7 @@ const SIT = {
     <div class="exp-ctrl">
       <div class="ex-q"><span>1</span>${esc(E.choiceQ)} <em class="${choice ? 'ok' : ''}">${choice ? '골랐어요 ✓' : '톡 누르기'}</em></div>
       <div class="pick-row">${E.choices.map(c => `<button class="pick-card ${A.choice === c.id ? 'on' : ''} ${A.wrongId === c.id ? 'wrong' : ''}" onclick="SIT.opPick('${c.id}')">
-        <span class="pc-e">${c.e}</span><b>${esc(c.t)}</b><small>${esc(c.sub)}</small></button>`).join('')}</div>
+        <span class="pc-e">${pic3(c.e)}</span><b>${esc(c.t)}</b><small>${esc(c.sub)}</small></button>`).join('')}</div>
       ${showReason ? `
       <div class="ex-q"><span>2</span>${esc(E.reasonQ)} <em class="${reason ? 'ok' : ''}">${reason ? '붙였어요 ✓' : '하나 고르기'}</em></div>
       <div class="reason-list">${E.reasons.map((r, i) => `<button class="reason-btn ${A.reason === i ? 'on' : ''} ${A.wrongId === 'r' + i ? 'wrong' : ''}" onclick="SIT.opReason(${i})">${esc(r.t)}</button>`).join('')}</div>` : ''}
@@ -681,10 +687,10 @@ const SIT = {
     <div class="exp-stage">
       <div class="ex-scene">
         <div class="ex-field ${person ? 'person photo' : 'hand'} ${ok ? 'ok' : ''}">
-          <div class="ex-me">${person ? '🙂' : '🧑'}<small>나</small></div>
+          <div class="ex-me"><img class="ic3 ex-me3d" src="img/3d/person-me.webp" alt="나" draggable="false"><small>나</small></div>
           ${person
             ? `<div class="ex-friend" id="exFriend" style="background-image:url('${esc(this.sit.avatar)}')"><span>${A.face}</span></div>`
-            : `<div class="ex-hand" id="exHand">🤚</div>`}
+            : `<div class="ex-hand" id="exHand"><img class="hand3d" src="img/3d/prop-hand-stop.webp" alt="손바닥 멈춤 신호" draggable="false"></div>`}
           <span class="ex-dstate" id="dState">${ok ? esc(E.okTxt || '한 팔 거리 ✓') : esc(E.nearTxt || '너무 가까워요!')}</span>
         </div>
       </div>
@@ -739,11 +745,11 @@ const SIT = {
       <div class="ex-scene">
         <div class="ex-view">
           <div class="vf ${A.covered ? 'covered' : ''} ${A.said ? 'stopped' : ''}">
-            <span class="vf-rec">${A.said ? '■ 촬영 취소' : (A.covered ? '✋ 가림!' : '● REC')}</span>
-            <span class="vf-people">🧑‍🤝‍🧑</span>
-            ${A.covered ? '<span class="vf-hand">✋</span>' : ''}
+            <span class="vf-rec">${A.said ? '■ 촬영 취소' : (A.covered ? '<img class="mini3d" src="img/3d/prop-hand-stop.webp" alt=""> 가림!' : '● REC')}</span>
+            <span class="vf-people"><img class="vf-people3d" src="img/3d/prop-people-group.webp" alt="단체 사진 속 친구들" draggable="false"></span>
+            ${A.covered ? '<span class="vf-hand"><img class="vf-hand3d" src="img/3d/prop-hand-stop.webp" alt="손으로 셔터 가림" draggable="false"></span>' : ''}
             <span class="vf-cap">${A.said ? '사진을 찍지 않았어요' : (A.covered ? '셔터를 손으로 가렸어요' : '단체 사진 찍는 중…')}</span>
-            <span class="vf-shutter">${A.covered ? '✋' : '📷'}</span>
+            <span class="vf-shutter"><img class="vf-shutter3d" src="img/3d/${A.covered ? 'prop-hand-stop' : 'prop-camera'}.webp" alt="${A.covered ? '손' : '카메라'}" draggable="false"></span>
           </div>
         </div>
       </div>
@@ -751,7 +757,7 @@ const SIT = {
     </div>
     <div class="exp-ctrl">
       <div class="ex-q"><span>1</span>${esc(E.coverQ || '셔터를 손으로 가려요')} <em class="${A.covered ? 'ok' : ''}">${A.covered ? '가렸어요 ✓' : '아직 촬영 중'}</em></div>
-      <button class="cam-btn ${A.covered ? 'on' : ''}" onclick="SIT.camCover()">${A.covered ? '✓ 손으로 가렸어요' : '✋ ' + esc(E.coverBtn || '손으로 셔터 가리기')}</button>
+      <button class="cam-btn ${A.covered ? 'on' : ''}" onclick="SIT.camCover()">${A.covered ? '✓ 손으로 가렸어요' : '<img class="mini3d" src="img/3d/prop-hand-stop.webp" alt=""> ' + esc(E.coverBtn || '손으로 셔터 가리기')}</button>
       <div class="ex-q"><span>2</span>${esc(E.sayQ || '선생님께 말해요')} <em class="${A.said ? 'ok' : ''}">${A.said ? '말했어요 ✓' : '말하기'}</em></div>
       <button class="ex-primary ${A.said ? 'done' : (!A.covered ? 'off' : '')}" onclick="SIT.camRefuse()">${A.said ? '✓ 말했어요!' : '🙅 ' + esc(E.refBtn)}</button>
     </div>`;
@@ -869,13 +875,13 @@ const SIT = {
       <div class="mood-grid tk-siggrid">${sigChips.map(c => {
         const on = tk.sig.indexOf(c.id) >= 0;
         return `<button class="mood-btn ${on ? 'on' : ''} ${wId === 'sig:' + c.id ? 'wrong' : ''}" onclick="SIT.tkSig('${c.id}')" aria-pressed="${on}">
-          <span class="mb-e">${c.e}</span><b>${esc(c.t)}</b><i>${on ? '✓' : ''}</i></button>`;
+          <span class="mb-e">${pic3(c.e)}</span><b>${esc(c.t)}</b><i>${on ? '✓' : ''}</i></button>`;
       }).join('')}</div>`;
     } else if (actK === 'b') {
       ctrl = `
       <div class="ex-q"><span>2</span>이 생각은 어떤 유형일까요? <em class="${bT ? 'ok' : ''}">${bT ? bT.e + ' ' + esc(bT.t) : '4개 중 하나'}</em></div>
       <div class="tk-types">${E.b.types.map(t => `<button class="tk-type ${tk.bType === t.id ? 'on' : ''} ${wId === 'b:' + t.id ? 'wrong' : ''}" onclick="SIT.tkB('${t.id}')">
-        <span class="tt-e">${t.e}</span><b>${esc(t.t)}</b><small>${esc(t.sub)}</small></button>`).join('')}</div>`;
+        <span class="tt-e">${pic3(t.e)}</span><b>${esc(t.t)}</b><small>${esc(t.sub)}</small></button>`).join('')}</div>`;
     } else if (actK === 'd') {
       ctrl = `
       <div class="ex-q"><span>3</span>${esc(E.dQ || '스스로에게 물어볼 반박 질문을 하나 골라요')} <em>3개 중 하나</em></div>
@@ -893,7 +899,7 @@ const SIT = {
       ctrl = `
       <div class="ex-q"><span>5</span>생각을 바꾸니 마음 온도는? <em id="tkMoodState" class="${tk.moodSet ? 'ok' : ''}">${tk.moodSet ? '4 → ' + tk.mood : '생각 전 4'}</em></div>
       <div class="tk-mood ${tk.moodSet ? 'ok' : ''}">
-        <div class="tk-mface" id="tkMoodFace">${m.e}</div>
+        <div class="tk-mface" id="tkMoodFace">${pic3(m.e)}</div>
         <div class="tk-mmeta"><b id="tkMoodLab">지금 마음 온도 ${tk.mood}</b><small id="tkMoodSub">${esc(m.t)}</small></div>
         <div class="tk-mprev">생각 전 <b>4</b> → 지금 <b id="tkMoodNow">${tk.mood}</b></div>
       </div>
@@ -903,7 +909,7 @@ const SIT = {
     } else if (actK === 'cool') {
       ctrl = `
       <div class="ex-q"><span>6</span>${esc(E.cooldown.q)} <em>4개 중 하나</em></div>
-      <div class="tk-cools">${E.cooldown.opts.map(o => `<button class="tk-coolopt ${wId === 'cool:' + o.id ? 'wrong' : ''}" onclick="SIT.tkCool('${o.id}')"><span>${o.e}</span><b>${esc(o.t)}</b></button>`).join('')}</div>`;
+      <div class="tk-cools">${E.cooldown.opts.map(o => `<button class="tk-coolopt ${wId === 'cool:' + o.id ? 'wrong' : ''}" onclick="SIT.tkCool('${o.id}')"><span>${pic3(o.e)}</span><b>${esc(o.t)}</b></button>`).join('')}</div>`;
     } else {
       ctrl = `<div class="ex-donebox">✓ 생각 카드를 뒤집었어요. 새 생각으로 마음이 조금 가라앉았어요!</div>`;
     }
@@ -911,7 +917,7 @@ const SIT = {
     let stage = '';
     if (sigChips && !sigDone) {
       stage = `<div class="tk-sigvis">
-        <div class="tk-bodyfig">🧍<span class="tk-aura">💓 ✊ 🔥</span></div>
+        <div class="tk-bodyfig"><img class="tk-body3d" src="img/3d/prop-body-signal.webp" alt="몸이 보내는 신호를 보여 주는 학생" draggable="false"><span class="tk-aura"><img class="aura3d" src="img/3d/sig-heart-pounding.webp" alt="" draggable="false"><img class="aura3d" src="img/3d/sig-fist-clenched.webp" alt="" draggable="false"><img class="aura3d" src="img/3d/sig-face-hot.webp" alt="" draggable="false"></span></div>
         <div class="tk-sigmsg"><b>몸이 먼저 보내는 신호</b><span>화가 터지기 직전, 내 몸에서 어떤 신호가 올라오나요?</span></div>
       </div>`;
     } else {
@@ -1016,7 +1022,7 @@ const SIT = {
     v = Math.max(0, Math.min(4, +v || 0));
     tk.mood = v;
     const m = TK_MOOD[v];
-    const f = document.getElementById('tkMoodFace'); if (f) f.textContent = m.e;
+    const f = document.getElementById('tkMoodFace'); if (f) f.innerHTML = pic3(m.e);
     const lb = document.getElementById('tkMoodLab'); if (lb) lb.textContent = '지금 마음 온도 ' + v;
     const sb = document.getElementById('tkMoodSub'); if (sb) sb.textContent = m.t;
     const nw = document.getElementById('tkMoodNow'); if (nw) nw.textContent = v;

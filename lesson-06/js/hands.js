@@ -38,7 +38,7 @@ window.HANDS = {
     switch (ph.scene) {
       case 'pill': return ph.mode === 'powder' ? { tear: false, pour: false, drink: false, done: false } : { pill: false, drink: false, done: false };
       case 'measure': return { ml: 0, done: false };
-      case 'eyedrop': return { tilt: false, lid: false, drop: false, done: false };
+      case 'eyedrop': return { tilt: false, lid: false, drop: false, done: false, cmp: false };
       case 'ointment': return { sq: false, rub: false, done: false };
       case 'patch': return { peel: false, stick: false, done: false };
       case 'env':
@@ -371,27 +371,32 @@ window.HANDS = {
      ============================================================ */
   html_eyedrop(ph, pst) {
     const guide = !pst.tilt ? '① 얼굴을 눌러 고개를 뒤로 젖혀요'
-      : !pst.lid ? '② 눈 아래 👇 를 눌러 눈꺼풀을 살짝 당겨요'
+      : !pst.lid ? '② 얼굴을 한 번 더 눌러 아래 눈꺼풀을 살짝 당겨요'
         : !pst.drop ? '③ 안약병을 눌러 한 방울 톡!'
           : '한 방울 톡! 눈에 들어갔어요';
+    const pose = (pst.drop || pst.lid) ? 'pose-lookup-eye-open' : (pst.tilt ? 'pose-head-tilted-back' : 'pose-front-neutral');
+    const cap = pst.drop ? '한 방울 ✓' : pst.lid ? '눈꺼풀 당김 ✓' : pst.tilt ? '고개 젖힘 ✓' : '눌러서 고개 젖히기';
     return `${this.head('💧', ph.title || '안약 — 고개 젖히고 한 방울 톡!', '안약은 눈에 한 방울만 넣어요')}
       <div class="hs-guide">${guide}</div>
       <div class="hs-stage he-stage">
-        <button class="he-face ${pst.tilt ? 'tilt' : ''}" onclick="HANDS.edTilt()" aria-label="눌러서 고개를 뒤로 젖히기">
-          <img src="img/p-boy.jpg" alt="민준">
-          <span class="he-face-l">${pst.tilt ? '고개 젖힘 ✓' : '눌러서 고개 젖히기'}</span>
+        <button class="he-face he-pose${pst.tilt ? ' tilted' : ''}${pst.lid ? ' lid' : ''}${pst.drop ? ' done-eye' : ''}" onclick="HANDS.edFace()" aria-label="눌러서 고개를 뒤로 젖히기">
+          <img class="he-pose-img" src="img/3d/${pose}.webp" alt="민준 3D 포즈" draggable="false">
+          <span class="he-face-l">${cap}</span>
         </button>
-        <div class="he-eye ${pst.lid ? 'lid' : ''} ${pst.drop ? 'blink' : ''}" onclick="HANDS.edLid()" role="button" aria-label="눈꺼풀">
-          <span class="he-iris"></span>
-          <span class="he-lidlow"></span>
-          ${(pst.tilt && !pst.lid) ? '<span class="he-hand">👇</span>' : ''}
-          ${pst.drop ? '<span class="he-shine">✨</span>' : ''}
-        </div>
-        <button class="he-bottle ${pst.drop ? 'squish' : ''}" onclick="HANDS.edDrop()" aria-label="안약병">
-          <span class="he-tip"></span><span class="he-body">안약</span>
+        <button class="he-bottle he-bottle3d ${pst.drop ? 'squish' : ''}" onclick="HANDS.edDrop()" aria-label="안약병">
+          <img class="he-bottle-img" src="img/3d/eyedrop-bottle.webp" alt="안약병 3D" draggable="false"><span class="he-bottle-l">안약</span>
         </button>
         ${pst.drop ? '<span class="he-drop"></span>' : ''}
-      </div>`;
+      </div>
+      ${pst.cmp ? `<div class="hs-cmp" id="heCmp" role="img" aria-label="안약 넣는 자세 비교">
+        <figure class="bad"><img src="img/3d/compare-eyedrop-wrong.jpg" alt="잘못된 안약 넣는 자세"><figcaption>❌ 고개를 젖히지 않고 병 끝을 눈에 대고 짜요</figcaption></figure>
+        <figure class="good"><img src="img/3d/compare-eyedrop-right.jpg" alt="바른 안약 넣는 자세"><figcaption>✅ 고개를 젖히고 아래 눈꺼풀을 당겨 위에서 한 방울</figcaption></figure>
+      </div>` : ''}`;
+  },
+  edFace() {
+    const pst = this.pst(); if (!pst || pst.done) return;
+    if (!pst.tilt) { this.edTilt(); return; }
+    if (!pst.lid) { this.edLid(); return; }
   },
   edTilt() {
     const pst = this.pst(); if (!pst || pst.done || pst.tilt) return;
@@ -401,14 +406,14 @@ window.HANDS = {
   },
   edLid() {
     const pst = this.pst(); if (!pst || pst.done || pst.lid) return;
-    if (!pst.tilt) { if (window.Snd) Snd.err(); this.say('hint', '먼저 얼굴을 눌러 고개를 뒤로 젖혀요.', true); return; }
+    if (!pst.tilt) { if (window.Snd) Snd.err(); pst.cmp = true; this.say('hint', '먼저 얼굴을 눌러 고개를 뒤로 젖혀요. 고개를 젖히지 않고 넣으면 안 돼요!', true); return; }
     pst.lid = true; this.sndTap();
     this.say('ok', '아래 눈꺼풀을 살짝 당겼어요! 이제 안약병을 눌러요.');
     this.upd();
   },
   edDrop() {
     const ph = this.ph(), pst = this.pst(); if (!pst || pst.done || pst.drop) return;
-    if (!pst.tilt) { if (window.Snd) Snd.err(); this.say('hint', '먼저 고개를 뒤로 젖혀요.', true); return; }
+    if (!pst.tilt) { if (window.Snd) Snd.err(); pst.cmp = true; this.say('hint', '먼저 고개를 뒤로 젖혀요. 고개를 젖히지 않고 넣으면 안 돼요!', true); return; }
     if (!pst.lid) { if (window.Snd) Snd.err(); this.say('hint', '먼저 아래 눈꺼풀을 살짝 눌러요.', true); return; }
     pst.drop = true; this.sndDot();
     this.say('ok', '한 방울 톡! 안약이 눈에 들어갔어요.');
@@ -426,17 +431,17 @@ window.HANDS = {
     return `${this.head('🧴', ph.title || '연고 — 면봉에 짜서 상처에 쓱쓱', '연고는 아픈 피부에 얇게 발라요')}
       <div class="hs-guide">${guide}</div>
       <div class="hs-stage ho-stage">
-        <button class="ho-arm" onclick="HANDS.oiRub()" aria-label="상처 부위에 연고 바르기">
-          <span class="ho-wound ${pst.rub ? 'rubbed' : ''}"></span>
-          <span class="ho-smear ${pst.rub ? 'on' : ''}"></span>
+        <button class="ho-arm ho-pic" onclick="HANDS.oiRub()" aria-label="상처 부위에 연고 바르기">
+          <img class="ho-arm-img" src="img/3d/${pst.rub ? 'arm-scrape-smeared' : 'arm-scrape'}.webp" alt="팔과 상처 3D" draggable="false">
           <span class="ho-arm-l">${pst.rub ? '연고 쓱쓱 ✓' : '상처 부위'}</span>
         </button>
-        <button class="ho-tube ${pst.sq ? 'squish' : ''}" onclick="HANDS.oiSqueeze()" aria-label="연고 튜브 짜기">
-          <span class="ho-cap"></span><span class="ho-tube-b">연고</span>
+        <button class="ho-tube ho-pic ${pst.sq ? 'squish' : ''}" onclick="HANDS.oiSqueeze()" aria-label="연고 튜브 짜기">
+          <img class="ho-tube-img" src="img/3d/${pst.sq ? 'ointment-tube-squeezed' : 'ointment-tube'}.webp" alt="연고 튜브 3D" draggable="false">
+          <span class="ho-tube-l">${pst.sq ? '짜짐 ✓' : '연고'}</span>
         </button>
-        <button class="ho-swab ${pst.sq ? 'full' : ''} ${pst.sq && !pst.rub ? 'ready' : ''}" onclick="HANDS.oiRub()" aria-label="면봉으로 바르기">
-          <span class="ho-stick"></span><span class="ho-tip"></span>
-          <span class="ho-swab-l">면봉</span>
+        <button class="ho-swab ho-pic ${pst.sq ? 'full' : ''} ${pst.sq && !pst.rub ? 'ready' : ''}" onclick="HANDS.oiRub()" aria-label="면봉으로 바르기">
+          <img class="ho-swab-img" src="img/3d/${pst.sq ? 'cotton-swab-ointment' : 'cotton-swab'}.webp" alt="면봉 3D" draggable="false">
+          <span class="ho-swab-l">${pst.sq ? '연고 묻음' : '면봉'}</span>
         </button>
       </div>`;
   },
@@ -465,14 +470,14 @@ window.HANDS = {
     return `${this.head('🩹', ph.title || '파스 — 필름을 벗겨 무릎에 챱!', '파스는 아픈 곳에 붙이는 약이에요')}
       <div class="hs-guide">${guide}</div>
       <div class="hs-stage hpa-stage">
-        <button class="hpa-knee ${pst.stick ? 'stuck' : ''}" onclick="HANDS.ptStick()" aria-label="아픈 무릎에 붙이기">
+        <button class="hpa-knee hpa-pic ${pst.stick ? 'stuck' : ''}" onclick="HANDS.ptStick()" aria-label="아픈 무릎에 붙이기">
+          <img class="hpa-knee-img" src="img/3d/${pst.stick ? 'knee-patched' : 'knee-sore'}.webp" alt="무릎 3D" draggable="false">
           <span class="hpa-knee-l">${pst.stick ? '파스 붙임 ✓' : '아픈 무릎'}</span>
-          ${pst.stick ? '<span class="hpa-onpatch">파스</span>' : ''}
         </button>
         ${!pst.stick ? `<div class="hpa-patchwrap">
-          <div class="hpa-patch">파스</div>
+          <div class="hpa-patch hpa-patch3d"><img class="hpa-patch-img" src="img/3d/${pst.peel ? 'patch-adhesive' : 'patch'}.webp" alt="파스 3D" draggable="false"></div>
           ${!pst.peel
-            ? `<button class="hpa-film" onclick="HANDS.ptPeel()" aria-label="보호 필름 벗기기">보호 필름<small>눌러서 벗기기</small></button>`
+            ? `<button class="hpa-film hpa-film3d" onclick="HANDS.ptPeel()" aria-label="보호 필름 벗기기">보호 필름<small>눌러서 벗기기</small></button>`
             : `<span class="hpa-ready">접착면! 이제 무릎에 붙여요</span>`}
         </div>` : ''}
       </div>`;

@@ -212,8 +212,8 @@ const F02 = window.L03_SIM_CTRL.F02 = {
         <span class="xp-ptime">${simEsc(r.time)}</span>
         <span class="xp-ptask">${sw
           ? `<span class="xp-old">${simEsc(r.t)}</span><span class="xp-new">${sw.em} ${simEsc(sw.t)}</span><span class="xp-changed-tag">✓ 수정 완료</span>`
-          : `<span class="xp-ptask-old">${simEsc(r.t)}</span><span class="xp-reason">⚡ ${simEsc(r.reason)}</span>`}</span>
-        ${sw ? '' : '<span class="xp-empty-slot">바꿔요</span>'}
+          : `<span class="xp-ptask-old">${simEsc(r.t)}</span><span class="xp-reason has-note"><img class="xp-note-ic" src="img/3d/prop-sticky-note.webp" alt=""><b>${simEsc(r.reason)}</b></span>`}</span>
+        ${sw ? '' : '<span class="xp-empty-slot"><img class="xp-clock-ic" src="img/3d/prop-change-clock.webp" alt="">바꿔요</span>'}
       </div>`;
     }).join('');
     let swap = '';
