@@ -171,7 +171,7 @@
     var agg = rc.agg();
     var student = normStudent((agg && agg.name) || (typeof rc.name === 'function' ? rc.name() : '')) || getStudent();
     var line = (rc && typeof rc.line === 'function') ? rc.line(agg) : '';
-    return {
+    var out = {
       student: student,
       lesson: lessonNo + '차시',
       lessonNo: lessonNo,
@@ -184,6 +184,14 @@
       ts: nowISO(),
       app: 'autosave/1.0'
     };
+    /* 2단계 진단 — 뒤에 붙는 선택 필드 3개. 구버전 Code.gs(v1.0)는 모르는 필드는 그냥 무시한다. */
+    try {
+      var dg = diagPayload(agg);
+      out.wrongTotal = dg.wrongTotal;
+      out.diagSummary = dg.diagSummary;
+      out.diagJson = dg.diagJson;
+    } catch (e) { /* 진단 필드를 못 붙여도 기존 저장은 그대로 동작 */ }
+    return out;
   }
 
   function sigOf(p) {
@@ -479,6 +487,7 @@
     s = normStudent(s);
     if (!s) return;
     storeSet(K.student, s);
+    try { diagUseStudent(s, true); } catch (e) { /* ignore */ }
     closePicker();
     applyName(s);
     submit(true);
@@ -540,6 +549,7 @@
     var rc = ctx.rc;
     var stu = resolveStudent(rc);
     if (stu) {
+      try { diagUseStudent(stu, true); } catch (e) { /* ignore */ }
       var cur = '';
       try { cur = normStudent(rc.name()); } catch (e) { cur = ''; }
       if (cur !== stu) applyName(stu);
@@ -567,10 +577,271 @@
       if (!s) return;
       if (getStudent() === s) return;
       storeSet(K.student, s);
+      try { diagUseStudent(s, !DIAG.student); } catch (e) { /* ignore */ }
       if (!document.querySelector('.rc-card')) return;   // 카드가 닫혀 있으면 저장만
       if (ctx.state === 'need') { closePicker(); }
       submit(true);
     }, 800);
+  }
+
+  /* ==========================================================================
+     2단계 · 문항별 오답·재시도 진단 (비침습 텔레메트리)
+     — 점수·퀴즈·화면 로직은 한 줄도 바꾸지 않고, 이미 있던 신호만 조용히 엿본다.
+       · 저장: localStorage['autosave:diag:<학생>:<차시>'] = { w, r, items:{ id:{w,r,t} }, at }
+         번호를 고르기 전에는 'autosave:diag:_:<차시>' 에 쌓아 두었다가 번호가 정해지면 합쳐 옮긴다.
+       · 오답 신호: Snd.err / Snd.broken  +  .wrong · .fb.err · #simFlash.bad 클래스
+         (같은 순간에 여러 신호가 겹쳐도 0.32초 안에는 한 번만 센다)
+       · 재시도 신호: SIM.restart(다시 하기·↻) · 이미 끝낸 상황 문제 다시 열기 · 끝낸 실전 다시 시작
+     ========================================================================== */
+  var DIAG = {
+    lesson: 0, student: '', rec: null, lastWrongAt: 0,
+    hooked: false, mo: null, inRestart: false, ready: false
+  };
+  var DIAG_GAP_MS = 320;
+
+  function pad2(n) { return n < 10 ? '0' + n : '' + n; }
+  function diagKey(student, lesson) { return 'autosave:diag:' + (student || '_') + ':' + lesson; }
+  function diagBlank() { return { w: 0, r: 0, items: {} }; }
+  function diagNorm(raw) {
+    var d = diagBlank();
+    if (!raw || typeof raw !== 'object') return d;
+    d.w = Math.max(0, parseInt(raw.w, 10) || 0);
+    d.r = Math.max(0, parseInt(raw.r, 10) || 0);
+    var it = (raw.items && typeof raw.items === 'object') ? raw.items : {};
+    var keys = Object.keys(it);
+    for (var i = 0; i < keys.length; i++) {
+      var k = keys[i], v = it[k] || {};
+      var w = Math.max(0, parseInt(v.w, 10) || 0);
+      var r = Math.max(0, parseInt(v.r, 10) || 0);
+      if (w || r) d.items[k] = { w: w, r: r, t: String(v.t || '').slice(0, 48) };
+    }
+    return d;
+  }
+  function diagRead(student, lesson) { return diagNorm(readJSON(diagKey(student, lesson), null)); }
+  function diagMerge(a, b) {                       // a <- a + b
+    a = diagNorm(a); b = diagNorm(b);
+    a.w += b.w; a.r += b.r;
+    var keys = Object.keys(b.items);
+    for (var i = 0; i < keys.length; i++) {
+      var k = keys[i];
+      var x = a.items[k] || (a.items[k] = { w: 0, r: 0, t: '' });
+      x.w += b.items[k].w; x.r += b.items[k].r;
+      if (!x.t && b.items[k].t) x.t = b.items[k].t;
+    }
+    return a;
+  }
+  function diagWrite() {
+    if (!DIAG.ready || !DIAG.rec || !DIAG.lesson) return;
+    writeJSON(diagKey(DIAG.student, DIAG.lesson), {
+      w: DIAG.rec.w, r: DIAG.rec.r, items: DIAG.rec.items,
+      at: nowISO(), lesson: DIAG.lesson, student: DIAG.student || '_'
+    });
+  }
+  function diagInit(lessonNo) {
+    DIAG.lesson = lessonNo;
+    DIAG.ready = true;
+    var stu = getStudent();
+    if (stu) { diagUseStudent(stu, true); }
+    else { DIAG.student = ''; DIAG.rec = diagRead('', lessonNo); }
+  }
+  /** 번호가 정해졌을 때: 그 학생 기록으로 갈아탄다. 번호 없이 쌓아 둔 기록이 있으면 합쳐서 옮긴다. */
+  function diagUseStudent(stu, mergeAnon) {
+    if (!DIAG.ready || !DIAG.lesson) return;
+    stu = normStudent(stu);
+    if (!stu) return;
+    if (stu === DIAG.student && DIAG.rec) return;
+    var mine = diagRead(stu, DIAG.lesson);
+    if (mergeAnon) {
+      var anon = diagRead('', DIAG.lesson);
+      if (anon.w || anon.r) {
+        mine = diagMerge(mine, anon);
+        try { global.localStorage.removeItem(diagKey('', DIAG.lesson)); } catch (e) { /* ignore */ }
+      }
+    }
+    DIAG.student = stu;
+    DIAG.rec = mine;
+    diagWrite();
+  }
+  /** 지금 화면에 떠 있는 활동(상황 문제 S01… / 실전 F01…)의 ID 와 짧은 이름 */
+  function diagCtx() {
+    try {
+      if (document.getElementById('simRoot')) {
+        var sim = (typeof SIM !== 'undefined') ? SIM : null;
+        if (sim && sim.id) {
+          var c = sim.ctrl || {};
+          return { id: String(sim.id), title: String(c.title || c.short || c.badge || sim.id) };
+        }
+      }
+      if (document.querySelector('.sv')) {
+        var sit = (typeof SIT !== 'undefined') ? SIT : null;
+        if (sit && sit.sit && sit.sit.id) {
+          var s = sit.sit;
+          return { id: String(s.id), title: String(s.title || s.goal || s.name || s.id) };
+        }
+      }
+    } catch (e) { /* ignore */ }
+    return null;
+  }
+  function diagRecord(kind, c) {
+    if (!DIAG.ready || !DIAG.lesson) return;
+    if (!DIAG.rec) DIAG.rec = diagRead(DIAG.student, DIAG.lesson);
+    c = c || diagCtx() || { id: '', title: '' };
+    var id = String(c.id || '기타');
+    var it = DIAG.rec.items[id] || (DIAG.rec.items[id] = { w: 0, r: 0, t: '' });
+    if (c.title && !it.t) it.t = String(c.title).slice(0, 48);
+    if (kind === 'retry') { DIAG.rec.r += 1; it.r += 1; }
+    else { DIAG.rec.w += 1; it.w += 1; }
+    diagWrite();
+  }
+  function diagWrong() {
+    var t = Date.now();
+    if (t - DIAG.lastWrongAt < DIAG_GAP_MS) return;
+    DIAG.lastWrongAt = t;
+    try { diagRecord('wrong', null); } catch (e) { /* ignore */ }
+  }
+  function diagRetry(c) { try { diagRecord('retry', c || null); } catch (e) { /* ignore */ } }
+
+  /** 지금까지의 진단 합계 — items 는 (오답+재시도) 많은 순 */
+  function diagTotals() {
+    var rec = diagNorm(DIAG.rec);
+    var list = [], keys = Object.keys(rec.items);
+    for (var i = 0; i < keys.length; i++) {
+      var it = rec.items[keys[i]];
+      var n = (it.w || 0) + (it.r || 0);
+      if (n > 0) list.push({ id: keys[i], n: n, w: it.w || 0, r: it.r || 0, t: it.t || '' });
+    }
+    list.sort(function (a, b) { return (b.n - a.n) || (a.id < b.id ? -1 : 1); });
+    return { w: rec.w || 0, r: rec.r || 0, list: list };
+  }
+  /** 'F03:3회, S01:2회' (400자 이내) */
+  function diagSummaryStr() {
+    var tt = diagTotals(), parts = [];
+    for (var i = 0; i < tt.list.length && i < 12; i++) parts.push(tt.list[i].id + ':' + tt.list[i].n + '회');
+    var s = parts.join(', ');
+    while (s.length > 400 && parts.length > 1) { parts.pop(); s = parts.join(', '); }
+    return s.slice(0, 400);
+  }
+  /** { w, r, s:{id:횟수}, sit, sitTot, sim, simTot } — 1800자 이내 */
+  function diagJsonStr(agg) {
+    var tt = diagTotals(), s = {};
+    for (var i = 0; i < tt.list.length; i++) s[tt.list[i].id] = tt.list[i].n;
+    var o = {
+      w: tt.w, r: tt.r, s: s,
+      sit: agg ? (agg.done || 0) : 0, sitTot: agg ? (agg.total || 0) : 0,
+      sim: agg ? (agg.simDone || 0) : 0, simTot: agg ? ((agg.sims || []).length) : 0
+    };
+    var j = JSON.stringify(o);
+    while (j.length > 1800 && Object.keys(s).length > 1) {
+      var minId = null, minV = 1e9;
+      for (var k in s) { if (s[k] < minV) { minV = s[k]; minId = k; } }
+      if (minId == null) break;
+      delete s[minId];
+      j = JSON.stringify(o);
+    }
+    return j.slice(0, 1800);
+  }
+  function diagPayload(agg) {
+    var tt = diagTotals();
+    return { wrongTotal: tt.w, retryTotal: tt.r, diagSummary: diagSummaryStr(), diagJson: diagJsonStr(agg) };
+  }
+
+  /** 이미 있던 함수·화면 클래스에만 조용히 얹는다(원래 동작은 그대로 호출). 실패해도 앱은 그대로. */
+  function diagHook() {
+    if (DIAG.hooked) return;
+    DIAG.hooked = true;
+    try {
+      var snd = (typeof Snd !== 'undefined') ? Snd : null;
+      if (snd) {
+        var sndFns = ['err', 'broken'];
+        for (var si = 0; si < sndFns.length; si++) {
+          (function (fn) {
+            if (typeof snd[fn] === 'function') {
+              var orig = snd[fn];
+              snd[fn] = function () { diagWrong(); return orig.apply(this, arguments); };
+            }
+          })(sndFns[si]);
+        }
+      }
+    } catch (e) { /* ignore */ }
+    try {
+      var sim = (typeof SIM !== 'undefined') ? SIM : null;
+      if (sim && typeof sim.restart === 'function') {
+        var origRestart = sim.restart;
+        sim.restart = function () {
+          try {
+            var cc = sim.ctrl || {};
+            if (sim.id) diagRetry({ id: String(sim.id), title: String(cc.title || cc.short || cc.badge || '') });
+          } catch (e) { /* ignore */ }
+          DIAG.inRestart = true;
+          try { return origRestart.apply(this, arguments); } finally { DIAG.inRestart = false; }
+        };
+      }
+      if (sim && typeof sim.enter === 'function') {
+        var origEnter = sim.enter;
+        sim.enter = function (id) {
+          var r = origEnter.apply(this, arguments);
+          try {
+            if (!DIAG.inRestart && DIAG.lesson) {
+              var sid = String(id || (sim && sim.id) || '');
+              var raw = storeGet('l' + pad2(DIAG.lesson) + ':sim:' + sid), prev = null;
+              try { prev = raw ? JSON.parse(raw) : null; } catch (e2) { prev = null; }
+              if (prev && prev.stars > 0) {
+                var cc2 = sim.ctrl || {};
+                diagRetry({ id: sid || String(sim.id || ''), title: String(cc2.title || cc2.short || cc2.badge || '') });
+              }
+            }
+          } catch (e) { /* ignore */ }
+          return r;
+        };
+      }
+    } catch (e) { /* ignore */ }
+    try {
+      var sit = (typeof SIT !== 'undefined') ? SIT : null;
+      if (sit && typeof sit.open === 'function') {
+        var origOpen = sit.open;
+        sit.open = function () {
+          var r = origOpen.apply(this, arguments);
+          try {
+            var s = this.sit;
+            if (s && s.id && DIAG.lesson && storeGet('l' + pad2(DIAG.lesson) + ':done:' + s.id) === '1') {
+              diagRetry({ id: String(s.id), title: String(s.title || s.goal || s.name || s.id) });
+            }
+          } catch (e) { /* ignore */ }
+          return r;
+        };
+      }
+    } catch (e) { /* ignore */ }
+    try { diagObserve(); } catch (e) { /* ignore */ }
+  }
+  /** 화면에 '오답 표시'가 새로 나타나면(소리 없이 끝나는 경우까지) 한 번 세어 준다 */
+  function diagObserve() {
+    if (DIAG.mo || typeof MutationObserver !== 'function') return;
+    var mo = new MutationObserver(function (muts) {
+      try {
+        for (var i = 0; i < muts.length; i++) {
+          var m = muts[i];
+          if (m.type === 'attributes') {
+            var el = m.target;
+            if (!el || !el.classList) continue;
+            var old = ' ' + String(m.oldValue || '') + ' ';
+            if (el.classList.contains('wrong') && old.indexOf(' wrong ') < 0) { diagWrong(); return; }
+            if (el.id === 'simFlash' && el.classList.contains('bad') && old.indexOf(' bad ') < 0) { diagWrong(); return; }
+            if (el.classList.contains('fb') && el.classList.contains('err') && old.indexOf(' err ') < 0) { diagWrong(); return; }
+          } else if (m.type === 'childList' && m.addedNodes && m.addedNodes.length) {
+            for (var j = 0; j < m.addedNodes.length; j++) {
+              var n = m.addedNodes[j];
+              if (!n || n.nodeType !== 1 || !n.classList) continue;
+              if (n.classList.contains('wrong') || (n.classList.contains('fb') && n.classList.contains('err'))) { diagWrong(); return; }
+              if (n.querySelector && n.querySelector('.wrong, .fb.err')) { diagWrong(); return; }
+            }
+          }
+        }
+      } catch (e) { /* ignore */ }
+    });
+    mo.observe(document.documentElement || document.body, {
+      subtree: true, childList: true, attributes: true, attributeFilter: ['class'], attributeOldValue: true
+    });
+    DIAG.mo = mo;
   }
 
   /* ------------------------------------------------------------------- 설치 */
@@ -595,6 +866,7 @@
     ctx.lessonNo = toLessonNo(lessonNo) || detectLessonNo();
     if (!ctx.lessonNo) return false;
     ctx.installed = true;
+    try { diagInit(ctx.lessonNo); diagHook(); } catch (e) { /* 진단은 붙지 않아도 저장은 그대로 */ }
 
     if (typeof rc.open === 'function') {
       var _open = rc.open;
@@ -617,6 +889,7 @@
     try {
       var stu = resolveStudent(rc);
       if (stu) {
+        try { diagUseStudent(stu, true); } catch (e) { /* ignore */ }
         var cur = normStudent(rc.name ? rc.name() : '');
         if (cur !== stu) applyName(stu);
       }
@@ -650,6 +923,10 @@
     state: function () { return ctx.state; },
     payloadFor: function (rc, n) { return payloadFor(rc || ctx.rc, n || ctx.lessonNo); },
     scoreOf: scoreOf, starsOf: starsOf, summaryOf: summaryOf,
-    _ctx: ctx
+    diag: function () { return diagTotals(); },
+    diagSummary: function () { return diagSummaryStr(); },
+    diagJson: function (agg) { return diagJsonStr(agg); },
+    _ctx: ctx,
+    _diag: DIAG
   };
 })(window);
