@@ -1,6 +1,10 @@
 /* ==== VN 브리지 — 대화 턴 동안만 승인 시안 VN 화면을 화면 전체에 얹는다 ==== */
 #vn-stage { position: fixed; inset: 0; z-index: 9000; display: none; }
 body.vn-on #simRoot { display: none !important; }
+/* SIM·상황연습(SIT)·체험(HANDS) 어느 화면이든 VN 이 열려 있는 동안은 앱 본문을 숨긴다 */
+body.vn-on #app { display: none !important; }
+/* 가족 T(TALK) 대화 레이어 — VN 이 대신 보여 주므로 숨긴다 */
+body.vn-on #simTalk { display: none !important; }
 body.vn-on { overflow: hidden; }
 /* 3D 얼굴 포트레이트(pt-*.jpg)는 오른쪽 위 둥근 카드로 */
 #vn-stage .vn-portrait-layer {
@@ -15,3 +19,165 @@ body.vn-on { overflow: hidden; }
   box-shadow: 0 14px 34px rgba(15, 23, 42, 0.3);
 }
 #vn-stage .vn-back { cursor: pointer; }
+
+/* ============================================================================
+   모드 분위기 — 상황연습(vn-mode-sit · 💡 연습) vs 실전 시뮬(vn-mode-sim · 🔥 실전 미션)
+   같은 실제 장소 배경은 그대로 두고 '연습'과 '실전'의 감각만 또렷하게 구분한다.
+   ============================================================================ */
+
+/* 상단 모드 태그 (뒤로가기 버튼 옆) */
+#vn-stage .vn-mode-tag {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: clamp(38px, 4.1vw, 56px);
+  padding: 0 clamp(12px, 1.4vw, 20px);
+  border-radius: 999px;
+  font-size: clamp(13px, 1.42vw, 19px);
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  white-space: nowrap;
+  pointer-events: none;
+  background: var(--vn-glass);
+  border: 1px solid var(--vn-glass-border);
+  box-shadow: var(--vn-shadow-soft), inset 0 1px 0 rgba(255, 255, 255, 0.88);
+  -webkit-backdrop-filter: blur(20px) saturate(1.3);
+  backdrop-filter: blur(20px) saturate(1.3);
+  color: #1f2430;
+}
+
+/* ---------- 상황연습 · 코칭 모드 (💡 연습) ---------- */
+/* 배경: 살짝 밝고 부드럽게 (연습장 느낌) */
+#vn-stage.vn-mode-sit .vn-bg-layer {
+  filter: blur(4px) brightness(1.06);
+}
+#vn-stage.vn-mode-sit .vn-bg-layer.is-active {
+  transform: scale(1.045);
+}
+/* 대화 상자: Light White Glass + 부드러운 웜·뉴트럴 테두리 */
+#vn-stage.vn-mode-sit .vn-dialog {
+  background: rgba(255, 255, 255, 0.92);
+  border: 1.5px solid rgba(214, 199, 178, 0.8);
+  box-shadow: 0 14px 36px rgba(15, 23, 42, 0.16), 0 2px 6px rgba(15, 23, 42, 0.06), inset 0 1px 0 #ffffff;
+  -webkit-backdrop-filter: blur(20px) saturate(1.15);
+  backdrop-filter: blur(20px) saturate(1.15);
+}
+#vn-stage.vn-mode-sit .vn-text { color: #22252e; }
+/* 저압박: 연습에서는 신뢰도 게이지를 숨긴다 */
+#vn-stage.vn-mode-sit .vn-trust-pill { display: none !important; }
+/* 상단 칩: 💡 연습 */
+#vn-stage.vn-mode-sit .vn-mode-tag {
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(214, 199, 178, 0.9);
+  color: #4b3f2f;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.12), inset 0 1px 0 #ffffff;
+}
+
+/* ---------- 실전 시뮬 · 미션 모드 (🔥 실전 미션) ---------- */
+/* 배경: 선명하게(블러 0) + 가장자리 시네마틱 비네트 */
+#vn-stage.vn-mode-sim .vn-bg-layer {
+  filter: none;
+}
+#vn-stage.vn-mode-sim .vn-backdrop::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  background: radial-gradient(115% 92% at 50% 42%, rgba(15, 23, 42, 0) 48%, rgba(2, 6, 23, 0.5) 100%);
+  box-shadow: inset 0 0 140px rgba(2, 6, 23, 0.55);
+}
+/* 신뢰도 하트 게이지 강조 */
+#vn-stage.vn-mode-sim .vn-trust-pill {
+  border-color: rgba(251, 191, 36, 0.82);
+  box-shadow: 0 8px 24px rgba(245, 158, 11, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+/* 상단 칩: 🔥 실전 미션 */
+#vn-stage.vn-mode-sim .vn-mode-tag {
+  background: linear-gradient(180deg, #f59e0b 0%, #ea580c 100%);
+  border: 1px solid rgba(255, 255, 255, 0.42);
+  color: #ffffff;
+  box-shadow: 0 8px 22px rgba(234, 88, 12, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  text-shadow: 0 1px 1px rgba(120, 53, 15, 0.35);
+}
+/* 대화 상자: Dark Slate Glass + 액센트(앰버) 테두리 + 흰 글씨 */
+#vn-stage.vn-mode-sim .vn-dialog {
+  background: rgba(15, 23, 42, 0.86);
+  border: 1.5px solid rgba(245, 158, 11, 0.78);
+  box-shadow: 0 20px 46px rgba(2, 6, 23, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  color: #f8fafc;
+  -webkit-backdrop-filter: blur(22px) saturate(1.25);
+  backdrop-filter: blur(22px) saturate(1.25);
+}
+#vn-stage.vn-mode-sim .vn-text { color: #f8fafc; }
+#vn-stage.vn-mode-sim .vn-advance { color: #fbbf24; }
+#vn-stage.vn-mode-sim .vn-dialog.is-correct {
+  border-color: #22c55e;
+  box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.3), 0 20px 46px rgba(2, 6, 23, 0.55);
+}
+#vn-stage.vn-mode-sim .vn-dialog.is-wrong {
+  border-color: #ef4444;
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.3), 0 20px 46px rgba(2, 6, 23, 0.55);
+}
+/* 선택지: 짙은 슬레이트 유리 + 고대비 흰 글씨 */
+#vn-stage.vn-mode-sim .vn-choice {
+  background: rgba(30, 41, 59, 0.84);
+  border: 1.5px solid rgba(148, 163, 184, 0.5);
+  color: #f1f5f9;
+  box-shadow: 0 8px 20px rgba(2, 6, 23, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  -webkit-backdrop-filter: blur(16px) saturate(1.2);
+  backdrop-filter: blur(16px) saturate(1.2);
+}
+#vn-stage.vn-mode-sim .vn-choice:hover {
+  background: rgba(51, 65, 85, 0.96);
+  border-color: #fbbf24;
+  color: #ffffff;
+  box-shadow: 0 10px 24px rgba(2, 6, 23, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+#vn-stage.vn-mode-sim .vn-choice.is-correct {
+  background: #16a34a;
+  border-color: #4ade80;
+  color: #ffffff;
+  box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.35), 0 10px 22px rgba(22, 163, 74, 0.35);
+}
+#vn-stage.vn-mode-sim .vn-choice.is-correct::before { color: #ffffff; }
+#vn-stage.vn-mode-sim .vn-choice.is-wrong {
+  background: #dc2626;
+  border-color: #f87171;
+  color: #ffffff;
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.35), 0 10px 22px rgba(220, 38, 38, 0.35);
+}
+#vn-stage.vn-mode-sim .vn-choice.is-wrong::before { color: #ffffff; }
+#vn-stage.vn-mode-sim .vn-choices.is-locked .vn-choice:not(.is-correct):not(.is-wrong) {
+  opacity: 0.5;
+}
+/* 실전 모드의 힌트 팝·토스트도 어두운 유리에 맞춰 살짝 진하게 */
+#vn-stage.vn-mode-sim .vn-hint-pop {
+  background: rgba(15, 23, 42, 0.92);
+  border: 1px solid rgba(245, 158, 11, 0.55);
+  color: #f8fafc;
+  box-shadow: 0 12px 28px rgba(2, 6, 23, 0.5);
+}
+#vn-stage.vn-mode-sim .vn-hint-pop::before {
+  background: rgba(15, 23, 42, 0.94);
+  border-left-color: rgba(245, 158, 11, 0.55);
+  border-top-color: rgba(245, 158, 11, 0.55);
+}
+#vn-stage.vn-mode-sim .vn-hint-btn[aria-pressed='true'] {
+  background: #1e293b;
+  border-color: #fbbf24;
+  color: #fde68a;
+}
+
+/* 작은 화면(≤640px) 보정 */
+@media (max-width: 640px) {
+  #vn-stage .vn-mode-tag {
+    height: 34px;
+    padding: 0 11px;
+    font-size: 12.5px;
+  }
+}
