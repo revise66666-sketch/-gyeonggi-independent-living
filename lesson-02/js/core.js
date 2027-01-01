@@ -1,5 +1,5 @@
 /* ============================================================
-   2차시 · 위험할 땐 이렇게 대처해요 — core (state, sound, home, chapter)
+   2차시 · 위험 상황별 즉각 대처 — core (state, sound, home, chapter)
    ============================================================ */
 'use strict';
 const D = window.L02_DATA;
@@ -145,8 +145,8 @@ function renderHome() {
       <button class="icon-btn mute-btn" data-mute onclick="Snd.toggle()" aria-label="소리 켜기/끄기">${Snd.on ? '🔊' : '🔇'}</button>
       <div class="hero-in">
         <div class="hero-kicker">경기온라인학교 · 내일을 여는 독립생활 준비, 실천편</div>
-        <h1>2차시 · 위험할 땐 이렇게 대처해요</h1>
-        <p>화재·지진·교통·하교 변경·감각 과부하까지, 위험이 벌어졌을 때의 즉각 대처를 직접 조작하며 익혀요.</p>
+        <h1>2차시 · 위험 상황별 즉각 대처</h1>
+        <p>화재 · 지진 · 교통 · 감각 과부하 대처</p>
         <div class="hero-stats">
           <div class="stat"><b>${dtotal}</b>/${total} 상황 연습</div>
           <div class="stat"><b>${simDone.length}</b>/${simIds.length} 실전 시뮬레이션</div>
@@ -323,7 +323,7 @@ const RC = {
     this.root().innerHTML = `<div class="rc-veil" id="rcVeil" onclick="if(event.target===this)RC.close()">
       <div class="rc-card" role="dialog" aria-modal="true" aria-label="내 결과 카드">
         <div class="rc-top">
-          <div><span class="chip blue">📊 내 결과 카드</span><h2>2차시 · 위험할 땐 이렇게 대처해요</h2></div>
+          <div><span class="chip blue">📊 내 결과 카드</span><h2>2차시 · 위험 상황별 즉각 대처</h2></div>
           <button class="icon-btn rc-x" onclick="RC.close()" aria-label="닫기">✕</button>
         </div>
         <div class="rc-main">
@@ -498,8 +498,8 @@ function drawResultCard(cv, a) {
 
   /* title */
   c.fillStyle = '#191F28'; c.font = `800 74px ${RC_TITLE_FONT}`;
-  _rcFit(c, '2차시 · 위험할 땐 이렇게 대처해요', 800, 74, RC_TITLE_FONT, 760, 40);
-  c.fillText('2차시 · 위험할 땐 이렇게 대처해요', 62, 200);
+  _rcFit(c, '2차시 · 위험 상황별 즉각 대처', 800, 74, RC_TITLE_FONT, 760, 40);
+  c.fillText('2차시 · 위험 상황별 즉각 대처', 62, 200);
 
   /* emblem */
   {
@@ -674,7 +674,7 @@ function drawResultCard(cv, a) {
   c.textAlign = 'center';
   c.font = `800 22px ${RC_FONT}`; c.fillText('2차시', 0, -30);
   c.font = `800 34px ${RC_FONT}`; c.fillText(allDone ? '도전 완료' : ((a.done + a.simDone) > 0 ? '도전 중' : '도전 시작'), 0, 10);
-  c.font = `800 16px ${RC_FONT}`; c.fillText('위험할 땐 이렇게 대처해요', 0, 42);
+  c.font = `800 16px ${RC_FONT}`; c.fillText('위험 상황별 즉각 대처', 0, 42);
   c.restore();
   c.restore();
 }

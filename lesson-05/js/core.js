@@ -145,7 +145,7 @@ function renderHome() {
       <div class="hero-in">
         <div class="hero-kicker">경기온라인학교 · 내일을 여는 독립생활 준비, 실천편</div>
         <h1>5차시 · 병원 이용하기</h1>
-        <p>아픈 곳을 말하고, 예약·접수·수납을 차근차근 해내요. 병원 접수·서류 보드에서 직접 고르고 옮겨 보는 연습을 해요.</p>
+        <p>증상 · 예약 · 본인확인 · 수납</p>
         <div class="hero-stats">
           <div class="stat"><b>${dtotal}</b>/${total} 상황 연습</div>
           <div class="stat"><b>${simDone.length}</b>/${simIds.length} 실전 시뮬레이션</div>

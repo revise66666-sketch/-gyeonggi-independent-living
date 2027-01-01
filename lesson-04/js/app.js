@@ -1,8 +1,8 @@
 /* 실전 시뮬레이션 목록 (홈 카드) */
 window.L04_SIMS = [
-  { id: 'F01', badge: '실전 1', thumb: 'img/w-f01.jpg', title: '편의점 5,000원 간식 미션', desc: '메모 확인 · 젤리 유혹 참기 · 품절 대체 문의 · 현금 계산·거스름돈' },
-  { id: 'F02', badge: '실전 2', thumb: 'img/w-f02.jpg', title: '동아리 모둠 요리 장보기', desc: '15,000원 예산 · 전단지·소비기한·100g당 비교 · 예산 조정 · 셀프 계산대' },
-  { id: 'F03', badge: '실전 3', thumb: 'img/w-f03.jpg', title: '학교 준비물·학용품 알뜰 구매', desc: '10,000원 · 집에 있는 것 체크 · 단품 vs 세트 · 현금 거스름돈 5,700원' },
-  { id: 'F04', badge: '실전 4', thumb: 'img/w-f04.jpg', title: '1+1 · 행사 코너의 함정', desc: '8,000원 · 필요 없는 2+1 거르기 · 1개당 가격 계산 · 영수증 오결제 확인' },
-  { id: 'F05', badge: '실전 5', thumb: 'img/w-f05.jpg', title: '비 오는 날 편의점 생필품 구매', desc: '12,000원 · 배달앱 vs 직접 픽업 · 우산·죽·음료 · 모바일 쿠폰·봉투·영수증' },
+  { id: 'F01', badge: '실전 1', thumb: 'img/w-f01.jpg', title: '5,000원 간식 장보기', desc: '젤리 참기·현금 계산' },
+  { id: 'F02', badge: '실전 2', thumb: 'img/w-f02.jpg', title: '모둠 요리 장보기', desc: '15,000원·단위가격 비교' },
+  { id: 'F03', badge: '실전 3', thumb: 'img/w-f03.jpg', title: '학용품 알뜰 구매', desc: '단품·세트 비교' },
+  { id: 'F04', badge: '실전 4', thumb: 'img/w-f04.jpg', title: '행사 코너 함정', desc: '2+1 거르기·영수증 확인' },
+  { id: 'F05', badge: '실전 5', thumb: 'img/w-f05.jpg', title: '우천 생필품 구매', desc: '픽업·쿠폰·영수증' },
 ];

@@ -3,27 +3,25 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#F2F4F7">
+<meta name="theme-color" content="#FFFBF5">
 <title>내일을 여는 독립생활 준비, 실천편 — 경기온라인학교 1~12차시</title>
 <style>
   :root {
-    --bg: #F2F4F7;
+    --bg: #FFFBF5;
     --card: #FFFFFF;
-    --fill: #EEF1F5;
-    --line: #E3E7EC;
-    --text: #191F28;
-    --sub: #4E5968;
-    --muted: #6B7684;
-    --blue: #3182F6;
-    --blue-d: #1B64DA;
-    --blue-s: #E8F3FF;
-    --green-d: #00876F;
-    --green-dd: #065F55;
-    --green-s: #E3F8F4;
-    --amber: #D97706;
-    --amber-s: #FFF4DE;
-    --amber-dd: #8A5A00;
-    --shadow: 0 1px 2px rgba(25,31,40,.04), 0 8px 22px rgba(25,31,40,.06);
+    --cream: #FFF8EF;
+    --ink: #2A211B;
+    --sub: #6F6155;
+    --muted: #A29283;
+    --line: #F0E5D8;
+    --line-s: #F6EEE4;
+    --orange: #F97316;
+    --orange-d: #EA580C;
+    --orange-s: #FFF1E2;
+    --orange-line: #FDBA74;
+    --green: #16A34A;
+    --green-s: #EAF7EE;
+    --shadow: 0 1px 2px rgba(84, 58, 32, .04), 0 10px 26px rgba(84, 58, 32, .06);
     --safe-t: env(safe-area-inset-top, 0px);
     --safe-b: env(safe-area-inset-bottom, 0px);
   }
@@ -32,7 +30,7 @@
   html { background: var(--bg); }
   body {
     background: var(--bg);
-    color: var(--text);
+    color: var(--ink);
     font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
     letter-spacing: -0.02em;
     word-break: keep-all;
@@ -41,193 +39,324 @@
     -webkit-tap-highlight-color: transparent;
     font-variant-numeric: tabular-nums;
   }
-  a { color: inherit; }
+  a { color: inherit; text-decoration: none; }
   button { font-family: inherit; letter-spacing: inherit; }
+  [hidden] { display: none !important; }
 
-  /* ---------- 상단 진행률 바 (sticky) ---------- */
+  /* ---------- 상단 바 ---------- */
   .topbar {
-    position: sticky; top: 0; z-index: 20;
+    position: sticky; top: 0; z-index: 30;
     padding-top: var(--safe-t);
-    background: rgba(242,244,247,.88);
-    -webkit-backdrop-filter: saturate(180%) blur(16px);
-    backdrop-filter: saturate(180%) blur(16px);
-    border-bottom: 1px solid rgba(25,31,40,.05);
+    background: rgba(255, 251, 245, .9);
+    -webkit-backdrop-filter: saturate(180%) blur(14px);
+    backdrop-filter: saturate(180%) blur(14px);
+    border-bottom: 1px solid var(--line-s);
   }
   .topbar-in {
-    max-width: 1120px; margin: 0 auto; min-height: 48px; padding: 6px 16px;
-    display: flex; align-items: center; gap: 10px;
+    max-width: 1200px; margin: 0 auto; min-height: 62px; padding: 10px 28px;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
   }
-  .tb-label { font-size: 12.5px; font-weight: 800; color: var(--sub); white-space: nowrap; }
-  .bar { flex: 1 1 auto; min-width: 0; height: 10px; border-radius: 999px; background: #E1E5EA; overflow: hidden; }
-  .bar-fill {
-    display: block; height: 100%; width: 0%; border-radius: 999px;
-    background: linear-gradient(90deg, #087E70 0%, #D97706 25%, #6D28D9 50%, #059669 75%, #2563EB 100%);
-    transition: width .38s cubic-bezier(.22,.8,.24,1);
+  .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .logo { flex: none; width: 24px; height: 24px; display: grid; grid-template-columns: 1fr 1fr; gap: 3px; }
+  .logo i { display: block; border-radius: 4px; background: var(--orange); }
+  .logo i:nth-child(2) { background: #FDBA74; }
+  .logo i:nth-child(3) { background: #FDBA74; }
+  .brand-t { font-size: 18px; font-weight: 800; letter-spacing: -0.03em; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .top-act { display: flex; align-items: center; gap: 8px; flex: none; }
+  .lock-badge {
+    display: inline-flex; align-items: center; gap: 6px; padding: 8px 13px; border-radius: 12px;
+    background: var(--cream); border: 1px solid var(--line); font-size: 13.5px; font-weight: 800; color: var(--sub); white-space: nowrap;
   }
-  .tb-count { flex: none; min-width: 54px; text-align: right; font-size: 13px; font-weight: 800; color: var(--text); white-space: nowrap; }
+  .lock-badge svg { flex: none; }
+  .lock-badge .lb-short { display: none; }
+  .btn-change {
+    padding: 8px 13px; border-radius: 12px; border: 1px solid var(--line); background: #FFFFFF; color: var(--sub);
+    font-size: 13.5px; font-weight: 800; cursor: pointer; white-space: nowrap;
+    transition: background .15s ease, border-color .15s ease, color .15s ease;
+  }
+  .btn-change:hover { background: var(--orange-s); border-color: var(--orange-line); color: var(--orange-d); }
+  .btn-change:focus-visible, .pick-btn:focus-visible, .cta-main:focus-visible, .cta-sub:focus-visible, .lcard:focus-visible, .modal-x:focus-visible {
+    outline: 3px solid var(--orange); outline-offset: 2px;
+  }
 
-  /* ---------- 본문 ---------- */
-  .wrap { max-width: 1120px; margin: 0 auto; padding: 16px 16px calc(40px + var(--safe-b)); }
+  .wrap { max-width: 1200px; margin: 0 auto; padding: 22px 28px calc(48px + var(--safe-b)); }
 
-  /* ---------- 히어로 ---------- */
-  .hero {
-    position: relative; overflow: hidden; border-radius: 28px;
-    background: var(--card); border: 1px solid rgba(25,31,40,.05); box-shadow: var(--shadow);
-    padding: 24px 20px 22px;
+  /* ---------- 번호 고르기 (선택 전 메인) ---------- */
+  .picker-card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 26px; box-shadow: var(--shadow);
+    padding: 34px 28px 30px; text-align: center; position: relative; overflow: hidden;
   }
-  .orb { position: absolute; border-radius: 50%; filter: blur(42px); pointer-events: none; }
-  .orb.a { width: 190px; height: 190px; background: #087E70; opacity: .17; top: -80px; right: -50px; }
-  .orb.b { width: 150px; height: 150px; background: #D97706; opacity: .14; bottom: -70px; left: -40px; }
-  .orb.c { width: 140px; height: 140px; background: #6D28D9; opacity: .12; top: -50px; left: 38%; }
-  .orb.d { width: 120px; height: 120px; background: #2563EB; opacity: .13; bottom: -60px; right: 18%; }
-  .hero-in { position: relative; }
-  .pill {
-    display: inline-flex; align-items: center; gap: 5px; padding: 5px 11px; border-radius: 999px;
-    background: var(--green-s); color: var(--green-dd); font-size: 12.5px; font-weight: 800; line-height: 1.3;
+  .picker-card::before {
+    content: ""; position: absolute; width: 320px; height: 320px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(249,115,22,.13), rgba(249,115,22,0) 70%);
+    top: -160px; right: -100px; pointer-events: none;
   }
-  .hero h1 {
-    margin: 12px 0 0; font-size: clamp(23px, 5.8vw, 34px); line-height: 1.28; font-weight: 800;
-    letter-spacing: -0.035em; color: var(--text);
+  .pick-chip {
+    display: inline-flex; align-items: center; gap: 5px; padding: 5px 12px; border-radius: 999px;
+    background: var(--orange-s); color: var(--orange-d); font-size: 12.5px; font-weight: 800;
   }
-  .hero h1 em { font-style: normal; color: #00876F; }
-  .hero .sub { margin: 10px 0 0; font-size: 14px; line-height: 1.55; color: var(--sub); font-weight: 600; }
-
-  /* ---------- 학생 번호 고르기 ---------- */
-  .who {
-    margin-top: 18px; padding: 16px 14px 14px; border-radius: 22px;
-    background: #F7F9FB; border: 1.5px solid #E3E7EC;
+  .picker-card h1 { margin: 14px 0 0; font-size: clamp(23px, 4.6vw, 32px); font-weight: 800; letter-spacing: -0.035em; }
+  .picker-card p { margin: 10px 0 0; font-size: 14.5px; line-height: 1.55; color: var(--sub); font-weight: 600; }
+  .pick-grid {
+    margin: 22px auto 0; max-width: 760px;
+    display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px;
   }
-  .who.now { background: #F2FBF8; border-color: #B5E3D9; }
-  .who-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
-  .who-k { font-size: 12.5px; font-weight: 800; color: var(--sub); margin-right: 6px; }
-  .who-now { font-size: clamp(20px, 5vw, 26px); font-weight: 800; letter-spacing: -0.03em; color: var(--text); }
-  .who.now .who-now { color: #00876F; }
-  .who-tip { font-size: 12.5px; font-weight: 700; color: var(--muted); }
-  .pick {
-    margin-top: 12px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px;
-  }
-  .pick button {
-    min-height: 56px; border: 2px solid #E3E7EC; border-radius: 16px; background: #FFFFFF; color: var(--text);
-    font-size: 19px; font-weight: 800; letter-spacing: -0.02em; cursor: pointer;
+  .pick-btn {
+    min-height: 62px; border: 2px solid var(--line); border-radius: 16px; background: var(--cream); color: var(--ink);
+    font-size: 20px; font-weight: 800; letter-spacing: -0.02em; cursor: pointer;
     transition: transform .1s ease, background .15s ease, border-color .15s ease, color .15s ease;
     -webkit-user-select: none; user-select: none;
   }
-  .pick button:hover { background: var(--blue-s); border-color: #B8D3FF; }
-  .pick button:active { transform: scale(.96); }
-  .pick button:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
-  .pick button[aria-pressed="true"] {
-    background: var(--green-d); border-color: var(--green-d); color: #FFFFFF;
-    box-shadow: 0 6px 16px rgba(0,135,111,.25);
+  .pick-btn:hover { background: var(--orange-s); border-color: var(--orange-line); color: var(--orange-d); }
+  .pick-btn:active { transform: scale(.96); }
+  .pick-btn[aria-pressed="true"] { background: var(--orange); border-color: var(--orange); color: #FFFFFF; box-shadow: 0 6px 16px rgba(249,115,22,.28); }
+
+  /* ---------- 히어로 ---------- */
+  .hero {
+    position: relative; overflow: hidden; border: 1px solid var(--line); border-radius: 26px; box-shadow: var(--shadow);
+    background: linear-gradient(180deg, #FFFFFF 0%, #FFFDF9 100%);
+    display: grid; grid-template-columns: minmax(0, 1.16fr) minmax(0, .84fr); align-items: stretch;
+  }
+  .hero-main { padding: 28px 10px 26px 30px; min-width: 0; position: relative; z-index: 1; }
+  .hero-title { margin: 0; display: flex; align-items: center; gap: 9px; font-size: clamp(21px, 3.2vw, 27px); font-weight: 800; letter-spacing: -0.035em; }
+  .hero-title svg { flex: none; }
+  .kpis { margin-top: 16px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .kpi { background: var(--cream); border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px 13px; min-width: 0; }
+  .kpi-k { font-size: 12.5px; font-weight: 800; color: var(--sub); white-space: nowrap; }
+  .kpi-v { margin-top: 5px; font-size: clamp(23px, 3.2vw, 29px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.15; color: var(--ink); }
+  .kpi-v .stars { font-size: .58em; letter-spacing: 0; color: var(--orange); margin-left: 2px; white-space: nowrap; }
+  .kpi-s { margin-top: 5px; font-size: 12px; font-weight: 700; color: var(--muted); white-space: nowrap; }
+  .hero-cta { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 10px; }
+  .cta-main {
+    display: inline-flex; align-items: center; gap: 7px; min-height: 50px; padding: 10px 22px; border-radius: 14px;
+    background: var(--orange); color: #FFFFFF; font-size: clamp(14.5px, 1.7vw, 16.5px); font-weight: 800; letter-spacing: -0.02em;
+    box-shadow: 0 8px 18px rgba(249,115,22,.26); transition: transform .12s ease, filter .15s ease;
+  }
+  .cta-main:hover { filter: brightness(.97); }
+  .cta-main:active { transform: scale(.985); }
+  .cta-sub {
+    display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 10px 20px; border-radius: 14px;
+    background: #F3EFE9; color: var(--sub); font-size: 15px; font-weight: 800; border: 0; cursor: pointer;
+    transition: background .15s ease, color .15s ease;
+  }
+  .cta-sub:hover { background: var(--orange-s); color: var(--orange-d); }
+  .hero-art { position: relative; min-height: 240px; }
+  .hero-art img {
+    position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 52% 22%; display: block;
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 26%);
+    mask-image: linear-gradient(to right, transparent 0%, #000 26%);
   }
 
-  /* ---------- 카드 그리드 ---------- */
-  .grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; margin-top: 16px; }
-  .card {
-    display: flex; flex-direction: column; min-width: 0; background: var(--card);
-    border: 1.5px solid rgba(25,31,40,.055); border-radius: 22px; padding: 15px 15px 14px;
-    box-shadow: 0 1px 2px rgba(25,31,40,.03), 0 6px 16px rgba(25,31,40,.045);
-    transition: border-color .2s ease, background .2s ease, transform .15s ease;
+  /* ---------- 두 패널 ---------- */
+  .two { margin-top: 18px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px; }
+  .panel { background: var(--card); border: 1px solid var(--line); border-radius: 22px; box-shadow: var(--shadow); padding: 20px 22px 18px; min-width: 0; }
+  .panel-h { margin: 0 0 14px; display: flex; align-items: center; gap: 8px; font-size: 17px; font-weight: 800; letter-spacing: -0.03em; }
+  .pico {
+    flex: none; width: 24px; height: 24px; border-radius: 8px; background: var(--orange-s); color: var(--orange-d);
+    display: inline-flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 800;
   }
-  .card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 44px; }
-  .num {
-    flex: none; width: 44px; height: 44px; border-radius: 14px; background: var(--c); color: #FFFFFF;
-    font-size: 19px; font-weight: 800; line-height: 1; display: inline-flex; align-items: center; justify-content: center;
-    letter-spacing: 0; box-shadow: inset 0 -2px 0 rgba(0,0,0,.10);
+  .recent { display: flex; flex-direction: column; gap: 9px; }
+  .rec-row {
+    display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 8px 10px 8px 12px;
+    border: 1px solid var(--line-s); border-radius: 14px; background: #FFFDFA; min-width: 0;
   }
-  .state {
-    display: inline-flex; align-items: center; gap: 5px; min-height: 32px; padding: 0 11px; border-radius: 999px;
-    font-size: 12.5px; font-weight: 800; white-space: nowrap; background: var(--fill); color: var(--sub);
+  .rec-ic {
+    flex: none; width: 22px; height: 22px; border-radius: 50%; background: var(--green); color: #FFFFFF;
+    display: inline-flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 900;
   }
-  .state:empty { display: none; }
-  .state.ok { background: var(--green-s); color: var(--green-dd); }
-  .state.local { background: #EEF1F5; color: var(--sub); }
-  .state.run { background: var(--blue-s); color: var(--blue-d); }
-  .ctitle { margin: 12px 0 0; font-size: 17px; line-height: 1.38; font-weight: 800; letter-spacing: -0.03em; color: var(--text); }
-  .cdesc { margin: 5px 0 0; font-size: 13.5px; line-height: 1.45; color: var(--sub); font-weight: 600; flex: 1 1 auto; }
-  .open {
-    margin-top: 13px; display: flex; align-items: center; justify-content: space-between; gap: 8px;
-    min-height: 46px; padding: 0 14px 0 16px; border-radius: 14px;
-    background: #EFF3F5; background: color-mix(in srgb, var(--c) 11%, #FFFFFF);
-    color: var(--text); font-size: 15px; font-weight: 800; text-decoration: none;
-    transition: transform .12s ease, filter .15s ease; -webkit-user-select: none; user-select: none;
+  .rec-t { flex: 1 1 auto; min-width: 0; font-size: 14px; font-weight: 800; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .rec-t a { display: block; overflow: hidden; text-overflow: ellipsis; }
+  .rec-pill {
+    flex: none; padding: 5px 10px; border-radius: 999px; background: var(--orange-s); border: 1px solid #FDE1C4;
+    color: var(--orange-d); font-size: 12.5px; font-weight: 800; white-space: nowrap;
   }
-  .open:hover { filter: brightness(.965); }
-  .open:active { transform: scale(.98); }
-  .open:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
-  .open .go { display: inline-flex; align-items: center; gap: 6px; }
-  .open .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--c); display: inline-block; }
-  .open .chev { font-size: 19px; line-height: 1; color: var(--c); transform: translateY(-1px); }
-  .card.done { border-color: #B5E3D9; background: #F5FCF9; }
-  .card.done .ctitle { color: #2E4A45; }
+  .rec-pill .st { font-size: 11px; letter-spacing: 0; }
+  .rec-retry {
+    flex: none; padding: 5px 10px; border-radius: 999px; border: 1px solid var(--orange-line); background: #FFFFFF;
+    color: var(--orange-d); font-size: 12px; font-weight: 800; white-space: nowrap;
+  }
+  .rec-retry:hover { background: var(--orange-s); }
+  .empty { padding: 20px 10px; text-align: center; font-size: 13.5px; line-height: 1.6; color: var(--muted); font-weight: 600; }
 
-  /* ---------- 하단 안내 ---------- */
-  .foot {
-    margin: 20px 4px 0; font-size: 12.5px; line-height: 1.7; color: var(--muted); text-align: center; font-weight: 500;
-  }
-  .foot b { color: var(--sub); font-weight: 800; }
+  .domains { display: flex; flex-direction: column; gap: 13px; padding-top: 4px; }
+  .dom-row { display: grid; grid-template-columns: 44px minmax(0, 1fr) 42px; align-items: center; gap: 12px; }
+  .dom-n { font-size: 14px; font-weight: 800; color: var(--ink); }
+  .dom-track { height: 13px; border-radius: 999px; background: #F2ECE4; overflow: hidden; }
+  .dom-track i { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, #FDBA74 0%, #F97316 100%); transition: width .5s cubic-bezier(.22,.8,.24,1); min-width: 0; }
+  .dom-p { text-align: right; font-size: 13px; font-weight: 800; color: var(--sub); }
 
-  /* ---------- 넓은 화면 ---------- */
-  @media (min-width: 640px) {
+  /* ---------- 전체 12차시 ---------- */
+  .all { margin-top: 22px; }
+  .sec-h { margin: 0 2px 12px; font-size: 18px; font-weight: 800; letter-spacing: -0.03em; }
+  .lesson-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
+  .lcard {
+    display: flex; flex-direction: column; min-width: 0; min-height: 132px; padding: 13px 13px 12px;
+    background: var(--card); border: 1.5px solid var(--line); border-radius: 18px;
+    transition: transform .12s ease, border-color .15s ease, background .15s ease;
+  }
+  .lcard:hover { transform: translateY(-2px); border-color: var(--orange-line); }
+  .lno { font-size: 19px; font-weight: 800; letter-spacing: -0.02em; color: #B6A695; line-height: 1; }
+  .lt { margin-top: 8px; font-size: 14.5px; line-height: 1.32; font-weight: 800; letter-spacing: -0.03em; color: var(--ink); flex: 1 1 auto; }
+  .tags { margin-top: 8px; display: flex; flex-wrap: wrap; gap: 4px; }
+  .tags em { font-style: normal; font-size: 10.5px; font-weight: 800; padding: 3px 6px; border-radius: 6px; background: #F6F0E8; color: var(--sub); white-space: nowrap; }
+  .lst { margin-top: 8px; font-size: 11.5px; font-weight: 800; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .lst .st { font-size: 10.5px; letter-spacing: 0; }
+  .lcard.is-done .lst { color: var(--green); }
+  .lcard.is-done .lno { color: var(--orange); }
+  .lcard.next { border-color: var(--orange-line); background: #FFF9F1; box-shadow: 0 6px 16px rgba(249,115,22,.10); }
+  .lcard.next .lno { color: var(--orange); }
+  .lcard.next .lst { color: var(--orange-d); }
+  .lcard.is-prog .lst { color: var(--orange-d); }
+
+  /* ---------- 번호 변경 모달 ---------- */
+  .modal { position: fixed; inset: 0; z-index: 80; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(42, 33, 27, .5); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
+  .modal-card { width: min(640px, 100%); max-height: calc(100dvh - 32px); overflow-y: auto; background: #FFFFFF; border-radius: 24px; padding: 20px 20px 22px; box-shadow: 0 24px 70px rgba(42,33,27,.35); }
+  .modal-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .modal-head strong { font-size: 19px; font-weight: 800; letter-spacing: -0.03em; }
+  .modal-x { flex: none; width: 40px; height: 40px; border-radius: 50%; border: 0; background: var(--cream); color: var(--sub); font-size: 16px; font-weight: 800; cursor: pointer; }
+  .modal-p { margin: 6px 0 0; font-size: 13.5px; font-weight: 600; color: var(--sub); line-height: 1.5; }
+  .modal .pick-grid { max-width: none; margin-top: 16px; }
+  .modal .pick-btn { min-height: 56px; font-size: 18px; }
+
+  /* ---------- 반응형 ---------- */
+  @media (max-width: 1080px) {
+    .lesson-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .hero-main { padding: 24px 6px 22px 24px; }
     .wrap { padding: 20px 22px calc(44px + var(--safe-b)); }
-    .topbar-in { padding: 6px 22px; }
-    .hero { padding: 30px 28px 28px; }
-    .who { padding: 18px 18px 16px; }
-    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 18px; }
+    .topbar-in { padding: 10px 22px; }
   }
-  @media (min-width: 1000px) {
-    .hero { padding: 34px 34px 30px; border-radius: 30px; }
-    .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-    .card:hover { transform: translateY(-2px); }
+  @media (max-width: 860px) {
+    .hero { grid-template-columns: minmax(0, 1fr); }
+    .hero-art { order: -1; min-height: 190px; max-height: 240px; }
+    .hero-art img { -webkit-mask-image: linear-gradient(to bottom, #000 62%, transparent 100%); mask-image: linear-gradient(to bottom, #000 62%, transparent 100%); object-position: 50% 24%; }
+    .hero-main { padding: 6px 20px 22px; }
+    .two { grid-template-columns: minmax(0, 1fr); }
+    .lesson-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   }
-  @media (max-width: 400px) {
-    .pick { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
-    .pick button { min-height: 50px; font-size: 17px; border-radius: 13px; }
+  @media (max-width: 620px) {
+    .topbar-in { padding: 9px 16px; min-height: 56px; }
+    .brand-t { font-size: 15.5px; }
+    .lock-badge { padding: 7px 10px; font-size: 12px; }
+    .lock-badge .lb-long { display: none; }
+    .lock-badge .lb-short { display: inline; }
+    .btn-change { padding: 7px 10px; font-size: 12.5px; }
+    .wrap { padding: 14px 14px calc(40px + var(--safe-b)); }
+    .hero { border-radius: 22px; }
+    .hero-main { padding: 4px 16px 18px; }
+    .kpis { gap: 8px; }
+    .kpi { padding: 11px 11px 10px; border-radius: 14px; }
+    .kpi-k { font-size: 11.5px; }
+    .kpi-s { font-size: 10.5px; white-space: normal; }
+    .hero-cta { gap: 8px; }
+    .cta-main { width: 100%; justify-content: center; min-height: 48px; padding: 10px 14px; }
+    .cta-sub { width: 100%; min-height: 44px; font-size: 14px; }
+    .two { gap: 12px; }
+    .panel { padding: 16px 14px 14px; border-radius: 18px; }
+    .panel-h { font-size: 15.5px; }
+    .rec-t { font-size: 13px; }
+    .rec-pill { font-size: 11.5px; padding: 4px 8px; }
+    .rec-retry { font-size: 11px; padding: 4px 8px; }
+    .lesson-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .lcard { min-height: 118px; padding: 12px 12px 11px; border-radius: 16px; }
+    .lt { font-size: 13.5px; }
+    .pick-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    .pick-btn { min-height: 56px; font-size: 18px; }
+    .picker-card { padding: 24px 14px 22px; border-radius: 22px; }
   }
-  @media (prefers-reduced-motion: reduce) {
-    * { transition: none !important; }
-  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
 </head>
 <body>
 
 <header class="topbar">
   <div class="topbar-in">
-    <span class="tb-label" id="tbLabel">학습 진행</span>
-    <div class="bar" id="bar" role="progressbar" aria-label="학습 완료 진행률" aria-valuemin="0" aria-valuemax="12" aria-valuenow="0">
-      <span class="bar-fill" id="barFill"></span>
+    <div class="brand">
+      <span class="logo" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <span class="brand-t">내일을 여는 독립생활 · 실천편</span>
     </div>
-    <span class="tb-count" id="tbCount">0 / 12</span>
+    <div class="top-act" id="topAct" hidden>
+      <span class="lock-badge" id="lockBadge">
+        <svg width="13" height="14" viewBox="0 0 13 14" fill="none" aria-hidden="true"><rect x="1.5" y="5.6" width="10" height="7.4" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M4 5.4V4.1a2.5 2.5 0 0 1 5 0v1.3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <span><span id="lockWho">3번</span> 학생 · <span class="lb-long">내 기록만 보기</span><span class="lb-short">내 기록</span></span>
+      </span>
+      <button type="button" class="btn-change" id="btnChange">번호 변경</button>
+    </div>
   </div>
 </header>
 
 <main class="wrap">
-  <section class="hero" aria-labelledby="courseTitle">
-    <span class="orb a" aria-hidden="true"></span>
-    <span class="orb b" aria-hidden="true"></span>
-    <span class="orb c" aria-hidden="true"></span>
-    <span class="orb d" aria-hidden="true"></span>
-    <div class="hero-in">
-      <span class="pill">🏫 경기온라인학교</span>
-      <h1 id="courseTitle">내일을 여는 독립생활 준비, <em>실천편</em></h1>
-      <p class="sub" id="heroSub">1~12차시 생활 시뮬레이션 · 내 번호를 한 번만 고르면 결과가 이 기기에 <b>저장</b>돼요 (선생님 시트 연결 전)</p>
-
-      <div class="who" id="who">
-        <div class="who-head">
-          <div><span class="who-k">내 번호</span><b class="who-now" id="whoNow">아직 안 골랐어요</b></div>
-          <span class="who-tip" id="whoTip">아래에서 내 번호를 한 번만 누르세요</span>
-        </div>
-        <div class="pick" id="pick" role="group" aria-label="학생 번호 고르기"></div>
-      </div>
-    </div>
+  <!-- 번호를 아직 고르지 않았을 때 -->
+  <section class="picker-card" id="pickerCard" hidden aria-labelledby="pickTitle">
+    <span class="pick-chip">👋 시작하기</span>
+    <h1 id="pickTitle">내 번호를 골라 주세요</h1>
+    <p>번호를 한 번만 고르면 이 기기에서 <b>내 기록만</b> 따로 보여요.<br>아래에서 내 번호를 누르세요.</p>
+    <div class="pick-grid" id="pickGrid" role="group" aria-label="학생 번호 고르기"></div>
   </section>
 
-  <section class="grid" id="grid" aria-label="12차시 목록"></section>
+  <!-- 번호를 고른 뒤 대시보드 -->
+  <div id="dash" hidden>
+    <section class="hero" aria-labelledby="heroTitle">
+      <div class="hero-main">
+        <h1 class="hero-title" id="heroTitleWrap">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3.2" y="3.2" width="17.6" height="17.6" rx="5" stroke="#F97316" stroke-width="2"/><path d="M8 12.2l2.6 2.6L16 9.4" stroke="#F97316" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span id="heroTitle">3번의 독립생활 기록</span>
+        </h1>
+        <div class="kpis">
+          <div class="kpi">
+            <div class="kpi-k">이수율</div>
+            <div class="kpi-v" id="kpiRate">0%</div>
+            <div class="kpi-s" id="kpiRateSub">(0/12차시)</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-k">나의 평균 점수</div>
+            <div class="kpi-v"><span id="kpiAvg">0점</span><span class="stars" id="kpiStars" aria-hidden="true"></span></div>
+            <div class="kpi-s">100점 만점 기준</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-k">해낸 활동 상황</div>
+            <div class="kpi-v" id="kpiAct">0</div>
+            <div class="kpi-s" id="kpiActSub">· 실전 0</div>
+          </div>
+        </div>
+        <div class="hero-cta">
+          <a class="cta-main" id="ctaMain" href="#all">▶ 시작하기</a>
+          <button type="button" class="cta-sub" id="ctaSub">점수 올리기 (다시 도전)</button>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <img src="./lesson-01/img/cover.jpg" alt="">
+      </div>
+    </section>
 
-  <p class="foot" id="saveFoot">
-    차시를 열고 <b>📊 내 결과 카드</b>를 누르면 이 기기에 <b>저장</b>돼요 (선생님 시트 연결 전).<br>
-    저장된 차시는 위 카드에 <b>💾 기기에만 저장</b> 으로 표시돼요.
-  </p>
+    <div class="two">
+      <section class="panel" aria-labelledby="recentH">
+        <h2 class="panel-h" id="recentH"><span class="pico" aria-hidden="true">✓</span> 내가 해낸 최근 활동</h2>
+        <div class="recent" id="recentList"></div>
+      </section>
+      <section class="panel" aria-labelledby="domainH">
+        <h2 class="panel-h" id="domainH"><span class="pico" aria-hidden="true">▥</span> 영역별 성취도</h2>
+        <div class="domains" id="domainList"></div>
+      </section>
+    </div>
+
+    <section class="all" id="all" aria-labelledby="allH">
+      <h2 class="sec-h" id="allH">전체 12차시</h2>
+      <div class="lesson-grid" id="lessonGrid"></div>
+    </section>
+  </div>
 </main>
+
+<!-- 번호 변경 모달 -->
+<div class="modal" id="pickerModal" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-head">
+      <strong id="modalTitle">내 번호 고르기</strong>
+      <button type="button" class="modal-x" id="btnClosePick" aria-label="닫기">✕</button>
+    </div>
+    <p class="modal-p">번호를 바꾸면 그 번호의 기록만 따로 보여요. 다른 친구 기록과 섞이지 않아요.</p>
+    <div class="pick-grid" id="pickGridModal" role="group" aria-label="학생 번호 고르기"></div>
+  </div>
+</div>
 
 <script>
 (function () {
@@ -238,60 +367,68 @@
      ========================================================================== */
   var ROSTER = ['1번','2번','3번','4번','5번','6번','7번','8번','9번','10번','11번','12번','13번','14번','15번'];
 
-  /* 시트 자동 저장(Apps Script /exec) 연결 상태 — 주소가 비어 있으면 '이 기기에 저장' 문구로 안내한다.
-     pack_site.py --endpoint 로 배포할 때 window.AUTOSAVE_ENDPOINT 가 주입되면 시트 자동 저장 문구로 바뀐다. */
+  /* 시트 자동 저장(Apps Script /exec) 연결 상태 — 차시 안의 autosave.js 가 같은 주소를 쓴다.
+     허브는 차시의 '이 학생 것'으로 저장된 기록(autosave:done:<학생>:<차시>)만 읽어서 보여 준다. */
   var SHEET_ENDPOINT = 'https://script.google.com/macros/s/AKfycbybUytm7Yi9VianvELhBlXOBhJ6-q_2a7LC_yyrVDVOquoLt-wyBEh5PAxnSGhGoFwYdw/exec';
   function sheetConnected() {
     var v = (typeof window.AUTOSAVE_ENDPOINT !== 'undefined' && window.AUTOSAVE_ENDPOINT != null)
       ? window.AUTOSAVE_ENDPOINT : SHEET_ENDPOINT;
     return String(v || '').trim() !== '';
   }
-  function paintSaveCopy() {
-    var on = sheetConnected();
-    var subEl = $('heroSub'), footEl = $('saveFoot');
-    if (subEl) subEl.innerHTML = on
-      ? '1~12차시 생활 시뮬레이션 · 내 번호를 한 번만 고르면 결과가 선생님 시트에 <b>자동으로 저장</b>돼요'
-      : '1~12차시 생활 시뮬레이션 · 내 번호를 한 번만 고르면 결과가 이 기기에 <b>저장</b>돼요 (선생님 시트 연결 전)';
-    if (footEl) footEl.innerHTML = on
-      ? '차시를 열고 <b>📊 내 결과 카드</b>를 누르면 선생님 시트에 <b>자동으로 저장</b>돼요.<br>저장된 차시는 위 카드에 <b>✅ 제출 완료</b> 로 표시돼요.'
-      : '차시를 열고 <b>📊 내 결과 카드</b>를 누르면 이 기기에 <b>저장</b>돼요 (선생님 시트 연결 전).<br>저장된 차시는 위 카드에 <b>💾 기기에만 저장</b> 으로 표시돼요.';
-  }
 
   /* ==========================================================================
-     2. 12차시 목록 — 링크는 이 파일과 같은 위치의 lesson-01 ~ lesson-12 폴더
+     2. 12차시 목록 (명사형 제목 + 키워드 2개) — 링크는 같은 위치의 lesson-01 ~ lesson-12
      ========================================================================== */
-  var THEMES = ['#087E70', '#347E91', '#D97706', '#6D28D9', '#059669', '#2563EB'];   // 테마색 6종
   var LESSONS = [
-    { n: 1,  title: '이 상황, 안전할까 위험할까?',        desc: '일상 사전 위험 판별' },
-    { n: 2,  title: '위험할 땐 이렇게 대처해요',          desc: '화재·지진·교통 대피' },
-    { n: 3,  title: '내 선택의 결과는 무엇일까?',          desc: '자기결정·시간·계획 수정' },
-    { n: 4,  title: '예산 안에서 장보기 미션!',            desc: '소비·예산·비교 구매' },
-    { n: 5,  title: '병원 이용하기',                       desc: '예약·신분증·진료·수납' },
-    { n: 6,  title: '약국에서 받은 약, 어떻게 쓸까?',      desc: '복약·안약·연고·파스·심야약국' },
-    { n: 7,  title: '도움을 청하고 감사 인사를 해요',      desc: '요청·대기·감사·AAC' },
-    { n: 8,  title: '내 생각을 표현하고 거절해요',         desc: '거절·거리 두기·감정 조절' },
-    { n: 9,  title: '갈등이 생기는 이유를 찾아요',         desc: '단서·속마음·원인 찾기' },
-    { n: 10, title: '서로 다른 의견, 어떻게 해결할까?',    desc: '타협·순서·합의' },
-    { n: 11, title: '전화로 대화해요',                     desc: '수신·발신·메모·스팸 차단' },
-    { n: 12, title: '문자와 메신저',                       desc: '예약·음성·사칭 차단·답장' }
+    { n: 1,  title: '생활 속 위험 찾기와 안전 판단', tags: ['위험 찾기', '안전 판단'] },
+    { n: 2,  title: '위험 상황별 즉각 대처',          tags: ['화재', '지진'] },
+    { n: 3,  title: '선택과 결과, 계획 수정',          tags: ['결과 예측', '계획 수정'] },
+    { n: 4,  title: '예산 안에서 장보기',              tags: ['가격 비교', '결제'] },
+    { n: 5,  title: '병원 이용하기',                   tags: ['예약', '수납'] },
+    { n: 6,  title: '약국 이용과 올바른 복약',         tags: ['약봉투', '복용'] },
+    { n: 7,  title: '도움 요청과 감사 인사',           tags: ['도움 요청', '감사 인사'] },
+    { n: 8,  title: '생각 표현과 정중한 거절',         tags: ['표현', '거절'] },
+    { n: 9,  title: '갈등 원인 탐색',                  tags: ['단서', '원인'] },
+    { n: 10, title: '의견 조율과 절충안',              tags: ['절충', '합의'] },
+    { n: 11, title: '상황별 전화 대화',                tags: ['전화', '메모'] },
+    { n: 12, title: '문자·메신저 소통과 안전',         tags: ['메신저', '차단'] }
+  ];
+
+  /* 영역별 성취도 — 12차시를 5개 영역에 겹침 없이 한 번씩 배정(합계 12차시)
+     안전 1·2 / 계획 3 / 소비 4·9 / 건강 5·6·11 / 소통 7·8·10·12
+     영역 % = 그 영역에 속한 차시 점수(1~100)의 평균(아직 안 한 차시는 0점으로 계산) */
+  var DOMAINS = [
+    { name: '안전', lessons: [1, 2] },
+    { name: '계획', lessons: [3] },
+    { name: '소비', lessons: [4, 9] },
+    { name: '건강', lessons: [5, 6, 11] },
+    { name: '소통', lessons: [7, 8, 10, 12] }
   ];
 
   /* ==========================================================================
-     3. 저장 규약 — autosave.js 와 같은 localStorage 키를 쓴다 (같은 도메인에서 공유)
+     3. 저장 규약 — autosave.js 와 같은 localStorage 키를 쓴다
+        · autosave:student            지금 이 기기에서 고른 번호
+        · autosave:done:<번호>:<차시>  그 번호·그 차시의 결과 카드 기록(점수·별점·요약·시각)
+        · hub:owner:<차시>            그 차시의 기기 공용 진행상태(lNN:*)를 마지막으로 연 번호
+        · hub:last:<번호>             그 번호가 마지막으로 누른 차시
      ========================================================================== */
   var K_STUDENT = 'autosave:student';
   var K_ROSTER  = 'autosave:roster';
   var K_DONE    = function (student, n) { return 'autosave:done:' + student + ':' + n; };
+  var K_OWNER   = function (n) { return 'hub:owner:' + n; };
+  var K_LAST    = function (student) { return 'hub:last:' + student; };
 
   var state = { student: '' };
   var $ = function (id) { return document.getElementById(id); };
-  var gridEl = $('grid'), pickEl = $('pick'), whoEl = $('who'), whoNowEl = $('whoNow'), whoTipEl = $('whoTip');
-  var barEl = $('bar'), barFillEl = $('barFill'), tbCountEl = $('tbCount'), tbLabelEl = $('tbLabel');
 
   function lsGet(k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } }
   function lsSet(k, v) { try { window.localStorage.setItem(k, v); } catch (e) {} }
   function lsDel(k) { try { window.localStorage.removeItem(k); } catch (e) {} }
-
+  function readJSON(k) {
+    var raw = lsGet(k);
+    if (!raw) return null;
+    try { return JSON.parse(raw); } catch (e) { return null; }
+  }
   function norm(v) {
     var s = String(v == null ? '' : v).replace(/\s+/g, ' ').trim().slice(0, 30);
     if (!s) return '';
@@ -304,10 +441,9 @@
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
     });
   }
-  function readJSON(k) {
-    var raw = lsGet(k);
-    if (!raw) return null;
-    try { return JSON.parse(raw); } catch (e) { return null; }
+  function isRoster(s) {
+    for (var i = 0; i < ROSTER.length; i++) if (ROSTER[i] === s) return true;
+    return false;
   }
   function urlStudent() {
     try {
@@ -324,69 +460,49 @@
     } catch (e) {}
     return '';
   }
-
-  /* ---------------------------------------------------------------- 카드 만들기 */
-  function buildCards() {
-    var html = LESSONS.map(function (L) {
-      var c = THEMES[(L.n - 1) % THEMES.length];
-      var no = pad2(L.n);
-      var base = './lesson-' + no + '/index.html';
-      return '<article class="card" id="card-' + L.n + '" style="--c:' + c + '" data-n="' + L.n + '">' +
-        '<div class="card-top"><span class="num" aria-label="' + L.n + '차시">' + no + '</span>' +
-        '<span class="state" id="state-' + L.n + '" aria-live="polite"></span></div>' +
-        '<h2 class="ctitle">' + esc(L.title) + '</h2>' +
-        '<p class="cdesc">' + esc(L.desc) + '</p>' +
-        '<a class="open" href="' + base + '" data-base="' + base + '" aria-label="' + L.n + '차시 ' + esc(L.title) + ' 열기">' +
-        '<span class="go"><span class="dot" aria-hidden="true"></span>열기</span><span class="chev" aria-hidden="true">›</span></a>' +
-        '</article>';
-    }).join('');
-    gridEl.innerHTML = html;
+  function lessonHref(n, student) {
+    return './lesson-' + pad2(n) + '/index.html' + (student ? '?student=' + encodeURIComponent(student) : '');
   }
 
-  /* ------------------------------------------------------------- 번호 고르기 칸 */
-  function buildPicker() {
-    pickEl.innerHTML = ROSTER.map(function (s) {
-      return '<button type="button" data-s="' + esc(s) + '" aria-pressed="false">' + esc(s) + '</button>';
-    }).join('');
-    pickEl.addEventListener('click', function (ev) {
-      var b = ev.target && ev.target.closest ? ev.target.closest('button[data-s]') : null;
-      if (!b) return;
-      var s = norm(b.getAttribute('data-s'));
-      if (state.student === s) {              // 한 번 더 누르면 선택 해제
-        lsDel(K_STUDENT); state.student = '';
-      } else {
-        lsSet(K_STUDENT, s); state.student = s;
-      }
-      sync();
-    });
+  /* ---------------------------- 점수·별점 규칙 ---------------------------- */
+  /* 100점 만점 + 별 5개: 90~100 ★★★★★ · 80~89 ★★★★☆ · 60~79 ★★★☆☆ · 40~59 ★★☆☆☆ · 1~39 ★☆☆☆☆ · 0 없음 */
+  function starText(score) {
+    if (score >= 90) return '★★★★★';
+    if (score >= 80) return '★★★★☆';
+    if (score >= 60) return '★★★☆☆';
+    if (score >= 40) return '★★☆☆☆';
+    if (score >= 1)  return '★☆☆☆☆';
+    return '';
+  }
+  function parseSummary(txt) {
+    var m = /상황\s*(\d+)\s*\/\s*(\d+)[^\d]*실전\s*(\d+)\s*\/\s*(\d+)/.exec(String(txt || ''));
+    if (m) return { sit: +m[1], sitTotal: +m[2], sim: +m[3], simTotal: +m[4] };
+    return { sit: 0, sitTotal: 0, sim: 0, simTotal: 0 };
   }
 
-  function paintPicker() {
-    var btns = pickEl.querySelectorAll('button[data-s]');
-    for (var i = 0; i < btns.length; i++) {
-      var on = norm(btns[i].getAttribute('data-s')) === state.student && !!state.student;
-      btns[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+  /* 이 번호의 기록만 읽는다 — 다른 번호의 기록은 절대 섞지 않는다 */
+  function readRecords(student) {
+    var out = {};
+    if (!student) return out;
+    for (var i = 0; i < LESSONS.length; i++) {
+      var n = LESSONS[i].n;
+      var r = readJSON(K_DONE(student, n));
+      if (!r || typeof r !== 'object') continue;
+      if (r.student && norm(r.student) !== student) continue;
+      var sc = parseInt(String(r.score == null ? '' : r.score).replace(/[^\d]/g, ''), 10);
+      if (isNaN(sc)) sc = 0;
+      sc = Math.max(0, Math.min(100, sc));
+      var sm = parseSummary(r.summary);
+      out[n] = {
+        n: n, score: sc, stars: starText(sc), at: String(r.at || ''), sent: !!r.sent,
+        sit: sm.sit, sitTotal: sm.sitTotal, sim: sm.sim, simTotal: sm.simTotal
+      };
     }
-    if (state.student) {
-      whoEl.classList.add('now');
-      whoNowEl.textContent = state.student;
-      whoTipEl.textContent = '한 번 더 누르면 바꿀 수 있어요 · 차시마다 그대로 기억해요';
-    } else {
-      whoEl.classList.remove('now');
-      whoNowEl.textContent = '아직 안 골랐어요';
-      whoTipEl.textContent = '아래에서 내 번호를 한 번만 누르세요';
-    }
+    return out;
   }
 
-  function paintLinks() {
-    var links = gridEl.querySelectorAll('a.open');
-    for (var i = 0; i < links.length; i++) {
-      var base = links[i].getAttribute('data-base');
-      links[i].setAttribute('href', state.student ? base + '?student=' + encodeURIComponent(state.student) : base);
-    }
-  }
-
-  /* --------------------------------------------------------------- 배지·진행률 */
+  /* 차시 화면은 기기 공용 키(lNN:done / lNN:sim)에 진행 상황을 남긴다.
+     그 열쇠는 번호가 없으므로, 허브에서 그 차시를 마지막으로 연 번호가 지금 번호일 때만 '진행 중'으로 인정한다. */
   function localProgress(n) {
     var nn = pad2(n), done = 0, sims = 0;
     try {
@@ -404,65 +520,221 @@
     } catch (e) {}
     return { done: done, sims: sims };
   }
+  function ownedProgress(student, n) {
+    if (!student || lsGet(K_OWNER(n)) !== student) return null;
+    var lp = localProgress(n);
+    return (lp.done + lp.sims) > 0 ? lp : null;
+  }
 
-  function paintBadges() {
-    var submitted = 0;
-    LESSONS.forEach(function (L) {
-      var el = $('state-' + L.n);
-      var card = $('card-' + L.n);
-      if (!el || !card) return;
-      el.className = 'state';
-      el.textContent = '';
-      card.classList.remove('done');
-      if (!state.student) return;
-
-      var rec = readJSON(K_DONE(state.student, L.n));
-      if (rec && rec.sent) {
-        el.classList.add('ok');
-        el.textContent = '✅ 제출 완료';
-        card.classList.add('done');
-        submitted++;
-      } else if (rec) {
-        el.classList.add('local');
-        el.textContent = '💾 기기에만 저장';
-      } else {
-        var lp = localProgress(L.n);
-        if (lp.done + lp.sims > 0) {
-          el.classList.add('run');
-          el.textContent = '▶ 진행 중';
-        }
-      }
+  /* ============================== 그리기 ============================== */
+  function buildPickGrid(el, onPick) {
+    el.innerHTML = ROSTER.map(function (s) {
+      return '<button type="button" class="pick-btn" data-s="' + esc(s) + '" aria-pressed="false">' + esc(s) + '</button>';
+    }).join('');
+    el.addEventListener('click', function (ev) {
+      var b = ev.target && ev.target.closest ? ev.target.closest('.pick-btn') : null;
+      if (!b) return;
+      onPick(norm(b.getAttribute('data-s')));
     });
-
-    var pct = Math.round((submitted / LESSONS.length) * 100);
-    barFillEl.style.width = pct + '%';
-    barEl.setAttribute('aria-valuenow', String(submitted));
-    barEl.setAttribute('aria-valuetext', '12차시 중 ' + submitted + '차시 제출 완료');
-    tbCountEl.textContent = submitted + ' / ' + LESSONS.length;
-    tbLabelEl.textContent = !state.student ? '번호를 고르면 완료 표시가 켜져요'
-      : (submitted === LESSONS.length ? '모두 완료 🎉' : '학습 진행');
+  }
+  function paintPickGrid(el) {
+    var btns = el.querySelectorAll('.pick-btn');
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].setAttribute('aria-pressed', norm(btns[i].getAttribute('data-s')) === state.student && !!state.student ? 'true' : 'false');
+    }
   }
 
-  function sync() {
+  function chooseStudent(s) {
+    s = norm(s);
+    if (!s) return;
+    state.student = s;
+    lsSet(K_STUDENT, s);
+    lsSet(K_ROSTER, JSON.stringify(ROSTER));
+    closeModal();
+    try {
+      if (window.history && window.history.replaceState) {
+        var u = new URL(window.location.href);
+        u.searchParams.set('student', s);
+        window.history.replaceState(null, '', u.pathname + '?' + u.searchParams.toString() + (u.hash || ''));
+      }
+    } catch (e) {}
+    render();
+  }
+
+  function render() {
+    var st = state.student;
+    $('pickerCard').hidden = !!st;
+    $('dash').hidden = !st;
+    $('topAct').hidden = !st;
+    paintPickGrid($('pickGrid'));
+    paintPickGrid($('pickGridModal'));
+    if (!st) return;
+    $('lockWho').textContent = st;
+    renderDash(st);
+  }
+
+  function renderDash(student) {
+    var recs = readRecords(student);
+    var completed = [];
+    var sum = 0, sit = 0, sim = 0, i;
+    for (i = 0; i < LESSONS.length; i++) {
+      var n = LESSONS[i].n;
+      if (recs[n]) { completed.push(recs[n]); sum += recs[n].score; sit += recs[n].sit; sim += recs[n].sim; }
+    }
+    var count = completed.length;
+    var avg = count ? Math.round(sum / count) : 0;
+
+    $('heroTitle').textContent = student + '의 독립생활 기록';
+    $('kpiRate').textContent = Math.round(count / LESSONS.length * 100) + '%';
+    $('kpiRateSub').textContent = '(' + count + '/' + LESSONS.length + '차시)';
+    $('kpiAvg').textContent = avg + '점';
+    $('kpiStars').textContent = starText(avg);
+    $('kpiAct').textContent = String(sit);
+    $('kpiActSub').textContent = '· 실전 ' + sim;
+
+    /* 다음에 이어갈 차시 */
+    var last = parseInt(lsGet(K_LAST(student)) || '', 10);
+    if (!(last >= 1 && last <= 12)) last = 0;
+    var next = 0, allDone = count === LESSONS.length;
+    if (!allDone) {
+      if (last && !recs[last]) next = last;
+      if (!next) { for (i = 0; i < LESSONS.length; i++) { if (!recs[LESSONS[i].n]) { next = LESSONS[i].n; break; } } }
+    }
+    var ctaLesson = next;
+    var ctaVerb = count === 0 && last === 0 ? '시작하기' : '이어하기';
+    if (allDone) {
+      var low = null;
+      for (i = 0; i < completed.length; i++) if (!low || completed[i].score < low.score) low = completed[i];
+      ctaLesson = low ? low.n : (last || 1);
+      ctaVerb = '다시 도전';
+    }
+    var ctaL = LESSONS[ctaLesson - 1];
+    var cta = $('ctaMain');
+    cta.href = lessonHref(ctaLesson, student);
+    cta.setAttribute('data-n', String(ctaLesson));
+    cta.textContent = '▶ ' + pad2(ctaLesson) + '차시 · ' + ctaL.title + ' ' + ctaVerb;
+
+    /* 점수 올리기 (다시 도전): 가장 낮은 점수의 이수 차시로 이동 */
+    var lowest = null;
+    for (i = 0; i < completed.length; i++) if (!lowest || completed[i].score < lowest.score) lowest = completed[i];
+    var sub = $('ctaSub');
+    if (lowest) sub.setAttribute('data-n', String(lowest.n));
+    else sub.removeAttribute('data-n');
+
+    /* 최근 활동 (최대 4개, 최신순) */
+    var recList = completed.slice().sort(function (a, b) {
+      var ta = Date.parse(a.at) || 0, tb = Date.parse(b.at) || 0;
+      if (tb !== ta) return tb - ta;
+      return b.n - a.n;
+    }).slice(0, 4);
+    if (!recList.length) {
+      $('recentList').innerHTML = '<div class="empty">아직 해낸 활동이 없어요.<br>아래 <b>전체 12차시</b>에서 첫 차시를 열어 시작해 보세요.</div>';
+    } else {
+      $('recentList').innerHTML = recList.map(function (r) {
+        var L = LESSONS[r.n - 1];
+        var st = r.stars ? ' <span class="st">' + esc(r.stars) + '</span>' : '';
+        var retry = r.score < 90
+          ? '<a class="rec-retry" href="' + esc(lessonHref(r.n, student)) + '" data-n="' + r.n + '">다시 도전</a>'
+          : '';
+        return '<div class="rec-row">' +
+          '<span class="rec-ic" aria-hidden="true">✓</span>' +
+          '<span class="rec-t"><a href="' + esc(lessonHref(r.n, student)) + '" data-n="' + r.n + '">' + esc(L.title) + '</a></span>' +
+          '<span class="rec-pill">' + r.score + '점' + st + '</span>' + retry +
+          '</div>';
+      }).join('');
+    }
+
+    /* 영역별 성취도 */
+    $('domainList').innerHTML = DOMAINS.map(function (d) {
+      var s = 0;
+      for (i = 0; i < d.lessons.length; i++) s += (recs[d.lessons[i]] ? recs[d.lessons[i]].score : 0);
+      var pct = Math.round(s / d.lessons.length);
+      return '<div class="dom-row"><span class="dom-n">' + esc(d.name) + '</span>' +
+        '<div class="dom-track" role="img" aria-label="' + esc(d.name) + ' 성취도 ' + pct + '%"><i style="width:' + pct + '%"></i></div>' +
+        '<span class="dom-p">' + pct + '%</span></div>';
+    }).join('');
+
+    /* 전체 12차시 */
+    $('lessonGrid').innerHTML = LESSONS.map(function (L) {
+      var r = recs[L.n];
+      var prog = r ? null : ownedProgress(student, L.n);
+      var cls = 'lcard';
+      var stHtml = '';
+      if (r) {
+        cls += ' is-done';
+        stHtml = '<span class="lst">✓ ' + r.score + '점' + (r.stars ? ' <span class="st">' + esc(r.stars) + '</span>' : '') + '</span>';
+      } else if (L.n === next) {
+        cls += ' next';
+        stHtml = '<span class="lst">' + (ctaVerb === '시작하기' ? '시작하기 →' : '이어서 하기 →') + '</span>';
+      } else if (prog) {
+        cls += ' is-prog';
+        stHtml = '<span class="lst">진행 중 · ' + (prog.done + prog.sims) + '문제</span>';
+      } else {
+        stHtml = '<span class="lst">시작 전</span>';
+      }
+      return '<a class="' + cls + '" href="' + esc(lessonHref(L.n, student)) + '" data-n="' + L.n + '">' +
+        '<span class="lno">' + pad2(L.n) + '</span>' +
+        '<span class="lt">' + esc(L.title) + '</span>' +
+        '<span class="tags"><em>#' + esc(L.tags[0]) + '</em><em>#' + esc(L.tags[1]) + '</em></span>' +
+        stHtml + '</a>';
+    }).join('');
+  }
+
+  /* 차시 링크를 누를 때: 이 번호가 그 차시를 열었다는 표시(기기 공용 진행상태 소유자)와 마지막 차시를 남긴다 */
+  document.addEventListener('click', function (ev) {
+    var a = ev.target && ev.target.closest ? ev.target.closest('a[data-n]') : null;
+    if (!a || !state.student) return;
+    var n = parseInt(a.getAttribute('data-n'), 10);
+    if (!(n >= 1 && n <= 12)) return;
+    lsSet(K_OWNER(n), state.student);
+    lsSet(K_LAST(state.student), String(n));
+  });
+
+  /* 점수 올리기 버튼 */
+  $('ctaSub').addEventListener('click', function () {
+    var n = parseInt(this.getAttribute('data-n') || '', 10);
+    if (n >= 1 && n <= 12) {
+      lsSet(K_OWNER(n), state.student);
+      lsSet(K_LAST(state.student), String(n));
+      window.location.href = lessonHref(n, state.student);
+    } else {
+      var all = $('all');
+      if (all && all.scrollIntoView) all.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+
+  /* 번호 변경 모달 */
+  function openModal() {
+    if (!state.student) return;
+    paintPickGrid($('pickGridModal'));
+    $('pickerModal').hidden = false;
+  }
+  function closeModal() { $('pickerModal').hidden = true; }
+  $('btnChange').addEventListener('click', openModal);
+  $('btnClosePick').addEventListener('click', closeModal);
+  $('pickerModal').addEventListener('click', function (ev) { if (ev.target === this) closeModal(); });
+  document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape') closeModal(); });
+
+  /* ------------------------------ 시작 ------------------------------ */
+  buildPickGrid($('pickGrid'), chooseStudent);
+  buildPickGrid($('pickGridModal'), chooseStudent);
+  lsSet(K_ROSTER, JSON.stringify(ROSTER));
+
+  (function init() {
     var fromUrl = urlStudent();
-    if (fromUrl) { lsSet(K_STUDENT, fromUrl); state.student = fromUrl; }
-    else state.student = norm(lsGet(K_STUDENT) || '');
-    paintPicker();
-    paintLinks();
-    paintBadges();
-  }
+    if (fromUrl && isRoster(fromUrl)) {
+      state.student = fromUrl;
+      lsSet(K_STUDENT, fromUrl);
+    } else {
+      var saved = norm(lsGet(K_STUDENT) || '');
+      state.student = (saved && isRoster(saved)) ? saved : '';
+    }
+    render();
+  })();
 
-  /* -------------------------------------------------------------------- 시작 */
-  buildCards();
-  buildPicker();
-  paintSaveCopy();
-  lsSet(K_ROSTER, JSON.stringify(ROSTER));   // 차시 안의 번호 고르기 창도 같은 명단을 쓴다
-  sync();
-
-  window.addEventListener('storage', sync);
-  window.addEventListener('focus', sync);
-  window.addEventListener('pageshow', sync);
-  document.addEventListener('visibilitychange', function () { if (!document.hidden) sync(); });
+  window.addEventListener('pageshow', function () { render(); });
+  window.addEventListener('storage', function () { render(); });
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) render(); });
 })();
 </script>
 </body>

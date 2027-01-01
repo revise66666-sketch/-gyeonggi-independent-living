@@ -1,5 +1,5 @@
 /* ============================================================
-   1차시 · 이 상황, 안전할까 위험할까? — core
+   1차시 · 생활 속 위험 찾기와 안전 판단 — core
    (state, sound, home, stage intro, result card)
    ============================================================ */
 'use strict';
@@ -151,8 +151,8 @@ function renderHome() {
       <button class="icon-btn mute-btn" data-mute onclick="Snd.toggle()" aria-label="소리 켜기/끄기">${Snd.on ? '🔊' : '🔇'}</button>
       <div class="hero-in">
         <div class="hero-kicker">경기온라인학교 · 내일을 여는 독립생활 준비, 실천편</div>
-        <h1>1차시 · 이 상황, 안전할까 위험할까?</h1>
-        <p>멈추고 살피고 알려요. 위험 신호를 먼저 찾아 표시하고, 거리를 두고, 사람이 있는 안전한 곳으로 움직여요. 고른 대로 직접 확인하고·표시하고·알리는 손 조작 연습을 해요.</p>
+        <h1>1차시 · 생활 속 위험 찾기와 안전 판단</h1>
+        <p>위험 찾기 · 거리 두기 · 도움 알리기</p>
         <div class="hero-stats">
           <div class="stat"><b>${dtotal}</b>/${total} 상황 연습</div>
           <div class="stat"><b>${simDone.length}</b>/${simIds.length} 실전 시뮬레이션</div>
@@ -329,7 +329,7 @@ const RC = {
     this.root().innerHTML = `<div class="rc-veil" id="rcVeil" onclick="if(event.target===this)RC.close()">
       <div class="rc-card" role="dialog" aria-modal="true" aria-label="내 결과 카드">
         <div class="rc-top">
-          <div><span class="chip em">📊 내 결과 카드</span><h2>1차시 · 이 상황, 안전할까 위험할까?</h2></div>
+          <div><span class="chip em">📊 내 결과 카드</span><h2>1차시 · 생활 속 위험 찾기와 안전 판단</h2></div>
           <button class="icon-btn rc-x" onclick="RC.close()" aria-label="닫기">✕</button>
         </div>
         <div class="rc-main">
@@ -483,7 +483,7 @@ function drawResultCard(cv, a) {
 
   /* title */
   c.fillStyle = '#191F28';
-  const titleTxt = '1차시 · 이 상황, 안전할까 위험할까?';
+  const titleTxt = '1차시 · 생활 속 위험 찾기와 안전 판단';
   const ts = _rcFit(c, titleTxt, 800, 66, RC_TITLE_FONT, 800, 34);
   c.font = `800 ${ts}px ${RC_TITLE_FONT}`;
   c.fillText(titleTxt, 62, 200);

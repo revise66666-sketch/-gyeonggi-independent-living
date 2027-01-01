@@ -1,5 +1,5 @@
 /* ============================================================
-   8차시 · 갈등이 생기는 이유를 찾아요 — core (state, sound, home, stage, result card)
+   8차시 · 생각 표현과 정중한 거절 — core (state, sound, home, stage, result card)
    ============================================================ */
 'use strict';
 const D = window.L08_DATA;
@@ -143,8 +143,8 @@ function renderHome() {
       <button class="icon-btn mute-btn" data-mute onclick="Snd.toggle()" aria-label="소리 켜기/끄기">${Snd.on ? '🔊' : '🔇'}</button>
       <div class="hero-in">
         <div class="hero-kicker">경기온라인학교 · 내일을 여는 독립생활 준비, 실천편</div>
-        <h1>8차시 · 내 생각을 표현하고 거절해요</h1>
-        <p>내 마음을 찾고, 정중하고 단호하게 거절하고, 대안까지 <b>직접 말해 보는</b> 활동이에요.</p>
+        <h1>8차시 · 생각 표현과 정중한 거절</h1>
+        <p>기분 · 표현 · 거절 · 경계</p>
         <div class="hero-stats">
           <div class="stat"><b>${dtotal}</b>/${total} 상황 연습</div>
           <div class="stat"><b>${simDone.length}</b>/${simIds.length} 실전 시뮬레이션</div>
@@ -320,7 +320,7 @@ const RC = {
     this.root().innerHTML = `<div class="rc-veil" id="rcVeil" onclick="if(event.target===this)RC.close()">
       <div class="rc-card" role="dialog" aria-modal="true" aria-label="내 결과 카드">
         <div class="rc-top">
-          <div><span class="chip blue">📊 내 결과 카드</span><h2>8차시 · 내 생각을 표현하고 거절해요</h2></div>
+          <div><span class="chip blue">📊 내 결과 카드</span><h2>8차시 · 생각 표현과 정중한 거절</h2></div>
           <button class="icon-btn rc-x" onclick="RC.close()" aria-label="닫기">✕</button>
         </div>
         <div class="rc-main">
@@ -491,7 +491,7 @@ function drawResultCard(cv, a) {
 
   /* title */
   c.fillStyle = '#191F28';
-  const ttl = '8차시 · 내 생각을 표현하고 거절해요';
+  const ttl = '8차시 · 생각 표현과 정중한 거절';
   const tsz = _rcFit(c, ttl, 800, 68, RC_TITLE_FONT, 760, 34);
   c.font = `800 ${tsz}px ${RC_TITLE_FONT}`;
   c.fillText(ttl, 62, 200);

@@ -1,5 +1,5 @@
 /* ============================================================
-   10차시 · 서로 다른 의견, 어떻게 해결할까? — core
+   10차시 · 의견 조율과 절충안 — core
    (state, sound, home, stage intro, result card)
    ============================================================ */
 'use strict';
@@ -151,8 +151,8 @@ function renderHome() {
       <button class="icon-btn mute-btn" data-mute onclick="Snd.toggle()" aria-label="소리 켜기/끄기">${Snd.on ? '🔊' : '🔇'}</button>
       <div class="hero-in">
         <div class="hero-kicker">경기온라인학교 · 내일을 여는 독립생활 준비, 실천편</div>
-        <h1>10차시 · 서로 다른 의견, 어떻게 해결할까?</h1>
-        <p>다르면 말하고, 맞춰서 함께 정해요. 고른 대로 직접 표 넣고·말 바꾸고·절충안을 만들어 보는 연습을 해요.</p>
+        <h1>10차시 · 의견 조율과 절충안</h1>
+        <p>말하기 · 절충 · 순서 · 합의</p>
         <div class="hero-stats">
           <div class="stat"><b>${dtotal}</b>/${total} 상황 연습</div>
           <div class="stat"><b>${simDone.length}</b>/${simIds.length} 실전 시뮬레이션</div>
@@ -329,7 +329,7 @@ const RC = {
     this.root().innerHTML = `<div class="rc-veil" id="rcVeil" onclick="if(event.target===this)RC.close()">
       <div class="rc-card" role="dialog" aria-modal="true" aria-label="내 결과 카드">
         <div class="rc-top">
-          <div><span class="chip em">📊 내 결과 카드</span><h2>10차시 · 서로 다른 의견, 어떻게 해결할까?</h2></div>
+          <div><span class="chip em">📊 내 결과 카드</span><h2>10차시 · 의견 조율과 절충안</h2></div>
           <button class="icon-btn rc-x" onclick="RC.close()" aria-label="닫기">✕</button>
         </div>
         <div class="rc-main">
@@ -483,7 +483,7 @@ function drawResultCard(cv, a) {
 
   /* title */
   c.fillStyle = '#191F28';
-  const titleTxt = '10차시 · 서로 다른 의견, 어떻게 해결할까?';
+  const titleTxt = '10차시 · 의견 조율과 절충안';
   const ts = _rcFit(c, titleTxt, 800, 66, RC_TITLE_FONT, 800, 34);
   c.font = `800 ${ts}px ${RC_TITLE_FONT}`;
   c.fillText(titleTxt, 62, 200);

@@ -1,8 +1,8 @@
 /* 실전 시뮬레이션 목록 (홈 카드) */
 window.L07_SIMS = [
-  { id: 'F01', badge: '실전 1', thumb: 'img/w-f01.jpg', title: '과학 시간에 쓸 나비 책을 찾아요', desc: '학교 도서관 · 사서 선생님께 도움 요청 · 청구기호 495.7 확인 · 대출 마무리' },
-  { id: 'F02', badge: '실전 2', thumb: 'img/w-f02.jpg', title: '휠체어가 들어갈 작업대 공간을 부탁해요', desc: '청소년센터 공방 · 무릎 공간 부족 · 작업대 높이 조절 부탁 · 액자 만들기 시작' },
-  { id: 'F03', badge: '실전 3', thumb: 'img/w-f03.jpg', title: '바뀐 견본(연보라 원형 스티커)을 다시 확인해요', desc: '문구 포장 실습 · “다시 확인하고 말씀드릴게요” · 바뀐 견본 비교 · 포장 완료' },
-  { id: 'F04', badge: '실전 4', thumb: 'img/w-f04.jpg', title: '키오스크 주문이 막혔어요 — 직원에게 도움 요청', desc: '식당 · “기계로 주문하는 것 좀 도와주시겠어요?” · 카드 방향 돌발 · 주문 완료·감사 인사' },
-  { id: 'F05', badge: '실전 5', thumb: 'img/w-f05.jpg', title: '공사 구간을 피해 43번 버스 정류장까지 길 묻기', desc: '이동 · 공사 구간 우회 · 역무원에게 길 묻기 · 4번 출구·횡단보도·도착 확인' },
+  { id: 'F01', badge: '실전 1', thumb: 'img/w-f01.jpg', title: '도서관 나비 책 찾기', desc: '사서에게 요청·청구기호' },
+  { id: 'F02', badge: '실전 2', thumb: 'img/w-f02.jpg', title: '작업대 공간 부탁', desc: '무릎 공간·높이 조절' },
+  { id: 'F03', badge: '실전 3', thumb: 'img/w-f03.jpg', title: '바뀐 견본 재확인', desc: '다시 확인하고 전달' },
+  { id: 'F04', badge: '실전 4', thumb: 'img/w-f04.jpg', title: '키오스크 주문 도움', desc: '카드 방향·주문 완료' },
+  { id: 'F05', badge: '실전 5', thumb: 'img/w-f05.jpg', title: '43번 버스 정류장 길 묻기', desc: '공사 구간 우회·4번 출구' },
 ];

@@ -1,8 +1,8 @@
 /* 실전 시뮬레이션 목록 (홈 카드) */
 window.L11_SIMS = [
-  { id: 'F01', badge: '실전 1', thumb: 'img/w-f01.jpg', title: '복지관 안내 전화 받고 바뀐 일정 기록하기', desc: '울리는 전화 받기 · 통화 중 메모장으로 바뀐 일정 적기 · 바뀐 내용 다시 확인하기' },
-  { id: 'F02', badge: '실전 2', thumb: 'img/w-f02.jpg', title: '현장실습 늦을 때 전화로 보고하기', desc: '🎒 가방에서 담당자 번호 확인 · 키패드로 발신 · 소속·이름·사유·도착 시각 말하기' },
-  { id: 'F03', badge: '실전 3', thumb: 'img/w-f03.jpg', title: '카페에 두고 온 가방 문의하기', desc: '영수증에서 매장 번호 확인 · 전화 걸기 · 방문 시각·자리·특징 말하기' },
-  { id: 'F04', badge: '실전 4', thumb: 'img/w-f04.jpg', title: '사칭·보이스피싱 전화 거절하고 끊기', desc: '기관 사칭 전화 대처 · 개인정보·계좌 요구 거절 · 통화 종료·번호 차단·선생님께 알리기' },
-  { id: 'F05', badge: '실전 5', thumb: 'img/w-f05.jpg', title: '다친 친구 보고 119에 위치 알리기', desc: '안전한 곳으로 이동 · 119 발신 · 현재 위치와 상태 전달 · 끊지 말고 기다리기' }
+  { id: 'F01', badge: '실전 1', thumb: 'img/w-f01.jpg', title: '복지관 안내 수신·기록', desc: '울리는 전화·메모·확인' },
+  { id: 'F02', badge: '실전 2', thumb: 'img/w-f02.jpg', title: '실습 지각 보고', desc: '번호 확인·발신·도착 시각' },
+  { id: 'F03', badge: '실전 3', thumb: 'img/w-f03.jpg', title: '카페 분실물 문의', desc: '매장 번호·특징·시간' },
+  { id: 'F04', badge: '실전 4', thumb: 'img/w-f04.jpg', title: '사칭 전화 거절', desc: '계좌 거절·차단·보고' },
+  { id: 'F05', badge: '실전 5', thumb: 'img/w-f05.jpg', title: '119 위치 신고', desc: '안전 이동·위치·대기' }
 ];

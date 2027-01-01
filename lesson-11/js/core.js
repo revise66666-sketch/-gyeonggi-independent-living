@@ -1,5 +1,5 @@
 /* ============================================================
-   11차시 · 상황에 맞게 전화로 대화해요 — core (state, sound, home, stage, RC)
+   11차시 · 상황에 맞게 상황별 전화 대화 — core (state, sound, home, stage, RC)
    ============================================================ */
 'use strict';
 const D = window.L11_DATA;
@@ -160,8 +160,8 @@ function renderHome() {
       <button class="icon-btn mute-btn" data-mute onclick="Snd.toggle()" aria-label="소리 켜기/끄기">${Snd.on ? '🔊' : '🔇'}</button>
       <div class="hero-in">
         <div class="hero-kicker">경기온라인학교 · 내일을 여는 독립생활 준비, 실천편</div>
-        <h1>11차시 · 전화로 대화해요</h1>
-        <p>실제 휴대전화처럼 전화를 받고, 키패드로 걸고, 통화하며 메모하고, 안전하게 끊는 연습을 해요.</p>
+        <h1>11차시 · 상황별 전화 대화</h1>
+        <p>수신 · 발신 · 메모 · 차단</p>
         <div class="hero-stats">
           <div class="stat"><b>${dtotal}</b>/${total} 상황 연습</div>
           <div class="stat"><b>${simDone.length}</b>/${simIds.length} 실전 시뮬레이션</div>
@@ -339,7 +339,7 @@ const RC = {
     this.root().innerHTML = `<div class="rc-veil" id="rcVeil" onclick="if(event.target===this)RC.close()">
       <div class="rc-card" role="dialog" aria-modal="true" aria-label="내 결과 카드">
         <div class="rc-top">
-          <div><span class="chip blue">📊 내 결과 카드</span><h2>11차시 · 전화로 대화해요</h2></div>
+          <div><span class="chip blue">📊 내 결과 카드</span><h2>11차시 · 상황별 전화 대화</h2></div>
           <button class="icon-btn rc-x" onclick="RC.close()" aria-label="닫기">✕</button>
         </div>
         <div class="rc-main">
@@ -495,8 +495,8 @@ function drawResultCard(cv, a) {
 
   /* title */
   c.fillStyle = '#191F28'; c.font = `800 74px ${RC_TITLE_FONT}`;
-  _rcFit(c, '11차시 · 전화로 대화해요', 800, 74, RC_TITLE_FONT, 760, 40);
-  c.fillText('11차시 · 전화로 대화해요', 62, 200);
+  _rcFit(c, '11차시 · 상황별 전화 대화', 800, 74, RC_TITLE_FONT, 760, 40);
+  c.fillText('11차시 · 상황별 전화 대화', 62, 200);
 
   /* emblem — 전화 수화기 */
   {
@@ -674,7 +674,7 @@ function drawResultCard(cv, a) {
   c.textAlign = 'center';
   c.font = `800 22px ${RC_FONT}`; c.fillText('11차시', 0, -30);
   c.font = `800 34px ${RC_FONT}`; c.fillText(allDone ? '도전 완료' : ((a.done + a.simDone) > 0 ? '도전 중' : '도전 시작'), 0, 10);
-  c.font = `800 16px ${RC_FONT}`; c.fillText('전화로 대화해요', 0, 42);
+  c.font = `800 16px ${RC_FONT}`; c.fillText('상황별 전화 대화', 0, 42);
   c.restore();
   c.restore();
 }

@@ -1,5 +1,5 @@
 /* ============================================================
-   12차시 · 문자와 메신저 — core (state, sound, home, chapter)
+   12차시 · 문자·메신저 소통과 안전 — core (state, sound, home, chapter)
    ============================================================ */
 'use strict';
 const D = window.L12_DATA;
@@ -145,8 +145,8 @@ function renderHome() {
       <button class="icon-btn mute-btn" data-mute onclick="Snd.toggle()" aria-label="소리 켜기/끄기">${Snd.on ? '🔊' : '🔇'}</button>
       <div class="hero-in">
         <div class="hero-kicker">경기온라인학교 · 내일을 여는 독립생활 준비, 실천편</div>
-        <h1>12차시 · 문자와 메신저</h1>
-        <p>실제 휴대전화처럼 문자를 받고, 답장하고, 안전하게 지켜 보는 연습을 해요.</p>
+        <h1>12차시 · 문자·메신저 소통과 안전</h1>
+        <p>답장 · 제출 · 예절 · 차단</p>
         <div class="hero-stats">
           <div class="stat"><b>${dtotal}</b>/${total} 상황 연습</div>
           <div class="stat"><b>${simDone.length}</b>/${simIds.length} 실전 시뮬레이션</div>
@@ -323,7 +323,7 @@ const RC = {
     this.root().innerHTML = `<div class="rc-veil" id="rcVeil" onclick="if(event.target===this)RC.close()">
       <div class="rc-card" role="dialog" aria-modal="true" aria-label="내 결과 카드">
         <div class="rc-top">
-          <div><span class="chip blue">📊 내 결과 카드</span><h2>12차시 · 문자와 메신저</h2></div>
+          <div><span class="chip blue">📊 내 결과 카드</span><h2>12차시 · 문자·메신저 소통과 안전</h2></div>
           <button class="icon-btn rc-x" onclick="RC.close()" aria-label="닫기">✕</button>
         </div>
         <div class="rc-main">
@@ -498,8 +498,8 @@ function drawResultCard(cv, a) {
 
   /* title */
   c.fillStyle = '#191F28'; c.font = `800 74px ${RC_TITLE_FONT}`;
-  _rcFit(c, '12차시 · 문자와 메신저', 800, 74, RC_TITLE_FONT, 760, 40);
-  c.fillText('12차시 · 문자와 메신저', 62, 200);
+  _rcFit(c, '12차시 · 문자·메신저 소통과 안전', 800, 74, RC_TITLE_FONT, 760, 40);
+  c.fillText('12차시 · 문자·메신저 소통과 안전', 62, 200);
 
   /* emblem */
   {
@@ -665,7 +665,7 @@ function drawResultCard(cv, a) {
   c.textAlign = 'center';
   c.font = `800 22px ${RC_FONT}`; c.fillText('12차시', 0, -30);
   c.font = `800 34px ${RC_FONT}`; c.fillText(allDone ? '도전 완료' : ((a.done + a.simDone) > 0 ? '도전 중' : '도전 시작'), 0, 10);
-  c.font = `800 16px ${RC_FONT}`; c.fillText('문자와 메신저', 0, 42);
+  c.font = `800 16px ${RC_FONT}`; c.fillText('문자·메신저 소통과 안전', 0, 42);
   c.restore();
   c.restore();
 }

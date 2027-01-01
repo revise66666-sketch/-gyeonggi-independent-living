@@ -1,5 +1,5 @@
 /* ============================================================
-   9차시 · 갈등이 생기는 이유를 찾아요 — core (state, sound, home, stage, result card)
+   9차시 · 갈등 원인 탐색 — core (state, sound, home, stage, result card)
    ============================================================ */
 'use strict';
 const D = window.L09_DATA;
@@ -155,8 +155,8 @@ function renderHome() {
       <button class="icon-btn mute-btn" data-mute onclick="Snd.toggle()" aria-label="소리 켜기/끄기">${Snd.on ? '🔊' : '🔇'}</button>
       <div class="hero-in">
         <div class="hero-kicker">경기온라인학교 · 내일을 여는 독립생활 준비, 실천편</div>
-        <h1>9차시 · 갈등이 생기는 이유를 찾아요</h1>
-        <p>단서를 찾고, 양쪽의 속마음을 뒤집어 보고, 진짜 원인을 짚어 내는 <b>갈등 탐정 보드</b> 활동이에요.</p>
+        <h1>9차시 · 갈등 원인 탐색</h1>
+        <p>단서 · 속마음 · 진짜 원인</p>
         <div class="hero-stats">
           <div class="stat"><b>${dtotal}</b>/${total} 상황 연습</div>
           <div class="stat"><b>${simDone.length}</b>/${simIds.length} 실전 시뮬레이션</div>
@@ -332,7 +332,7 @@ const RC = {
     this.root().innerHTML = `<div class="rc-veil" id="rcVeil" onclick="if(event.target===this)RC.close()">
       <div class="rc-card" role="dialog" aria-modal="true" aria-label="내 결과 카드">
         <div class="rc-top">
-          <div><span class="chip blue">📊 내 결과 카드</span><h2>9차시 · 갈등이 생기는 이유를 찾아요</h2></div>
+          <div><span class="chip blue">📊 내 결과 카드</span><h2>9차시 · 갈등 원인 탐색</h2></div>
           <button class="icon-btn rc-x" onclick="RC.close()" aria-label="닫기">✕</button>
         </div>
         <div class="rc-main">
@@ -503,7 +503,7 @@ function drawResultCard(cv, a) {
 
   /* title */
   c.fillStyle = '#191F28';
-  const ttl = '9차시 · 갈등이 생기는 이유를 찾아요';
+  const ttl = '9차시 · 갈등 원인 탐색';
   const tsz = _rcFit(c, ttl, 800, 68, RC_TITLE_FONT, 760, 34);
   c.font = `800 ${tsz}px ${RC_TITLE_FONT}`;
   c.fillText(ttl, 62, 200);

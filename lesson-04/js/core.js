@@ -1,5 +1,5 @@
 /* ============================================================
-   4차시 · 예산 안에서 장보기 미션! — core (state, sound, home, stage, result card)
+   4차시 · 예산 안에서 장보기 — core (state, sound, home, stage, result card)
    ============================================================ */
 'use strict';
 const D = window.L04_DATA;
@@ -146,8 +146,8 @@ function renderHome() {
       <button class="icon-btn mute-btn" data-mute onclick="Snd.toggle()" aria-label="소리 켜기/끄기">${Snd.on ? '🔊' : '🔇'}</button>
       <div class="hero-in">
         <div class="hero-kicker">경기온라인학교 · 내일을 여는 독립생활 준비, 실천편</div>
-        <h1>4차시 · 예산 안에서 장보기 미션!</h1>
-        <p>장보기 메모를 보고, 가격표를 비교하고, 예산 안에서 계산하고 결제하는 연습을 해요.</p>
+        <h1>4차시 · 예산 안에서 장보기</h1>
+        <p>메모 · 가격 비교 · 계산 · 결제</p>
         <div class="hero-stats">
           <div class="stat"><b>${dtotal}</b>/${total} 상황 연습</div>
           <div class="stat"><b>${simDone.length}</b>/${simIds.length} 실전 시뮬레이션</div>
@@ -324,7 +324,7 @@ const RC = {
     this.root().innerHTML = `<div class="rc-veil" id="rcVeil" onclick="if(event.target===this)RC.close()">
       <div class="rc-card" role="dialog" aria-modal="true" aria-label="내 결과 카드">
         <div class="rc-top">
-          <div><span class="chip blue">📊 내 결과 카드</span><h2>4차시 · 예산 안에서 장보기 미션!</h2></div>
+          <div><span class="chip blue">📊 내 결과 카드</span><h2>4차시 · 예산 안에서 장보기</h2></div>
           <button class="icon-btn rc-x" onclick="RC.close()" aria-label="닫기">✕</button>
         </div>
         <div class="rc-main">
@@ -478,8 +478,8 @@ function drawResultCard(cv, a) {
 
   /* title */
   c.fillStyle = '#191F28'; c.font = `800 68px ${RC_TITLE_FONT}`;
-  _rcFit(c, '4차시 · 예산 안에서 장보기 미션!', 800, 68, RC_TITLE_FONT, 760, 36);
-  c.fillText('4차시 · 예산 안에서 장보기 미션!', 62, 194);
+  _rcFit(c, '4차시 · 예산 안에서 장보기', 800, 68, RC_TITLE_FONT, 760, 36);
+  c.fillText('4차시 · 예산 안에서 장보기', 62, 194);
 
   /* emblem — shopping basket */
   {

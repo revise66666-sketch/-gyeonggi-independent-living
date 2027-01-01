@@ -1,5 +1,5 @@
 /* ============================================================
-   7차시 · 도움을 청하고 감사 인사를 해요 — core (state, sound, home, stage, result card)
+   7차시 · 도움 요청과 감사 인사 — core (state, sound, home, stage, result card)
    ============================================================ */
 'use strict';
 const D = window.L07_DATA;
@@ -144,8 +144,8 @@ function renderHome() {
       <button class="icon-btn mute-btn" data-mute onclick="Snd.toggle()" aria-label="소리 켜기/끄기">${Snd.on ? '🔊' : '🔇'}</button>
       <div class="hero-in">
         <div class="hero-kicker">경기온라인학교 · 내일을 여는 독립생활 준비, 실천편</div>
-        <h1>7차시 · 도움을 청하고 감사 인사를 해요</h1>
-        <p>상대가 바쁜지 살피고, 때를 기다려 부르고, 필요한 도움을 구체적으로 말하고, 감사 인사까지! <b>도움 요청 &amp; 감사 보드</b>로 직접 해 보는 활동이에요.</p>
+        <h1>7차시 · 도움 요청과 감사 인사</h1>
+        <p>타이밍 · 구체적 요청 · 감사</p>
         <div class="hero-stats">
           <div class="stat"><b>${dtotal}</b>/${total} 상황 연습</div>
           <div class="stat"><b>${simDone.length}</b>/${simIds.length} 실전 시뮬레이션</div>
@@ -321,7 +321,7 @@ const RC = {
     this.root().innerHTML = `<div class="rc-veil" id="rcVeil" onclick="if(event.target===this)RC.close()">
       <div class="rc-card" role="dialog" aria-modal="true" aria-label="내 결과 카드">
         <div class="rc-top">
-          <div><span class="chip blue">📊 내 결과 카드</span><h2>7차시 · 도움을 청하고 감사 인사를 해요</h2></div>
+          <div><span class="chip blue">📊 내 결과 카드</span><h2>7차시 · 도움 요청과 감사 인사</h2></div>
           <button class="icon-btn rc-x" onclick="RC.close()" aria-label="닫기">✕</button>
         </div>
         <div class="rc-main">
@@ -492,7 +492,7 @@ function drawResultCard(cv, a) {
 
   /* title */
   c.fillStyle = '#191F28';
-  const ttl = '7차시 · 도움을 청하고 감사 인사를 해요';
+  const ttl = '7차시 · 도움 요청과 감사 인사';
   const tsz = _rcFit(c, ttl, 800, 64, RC_TITLE_FONT, 760, 32);
   c.font = `800 ${tsz}px ${RC_TITLE_FONT}`;
   c.fillText(ttl, 62, 200);
