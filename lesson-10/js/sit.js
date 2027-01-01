@@ -12,6 +12,35 @@
    ============================================================ */
 'use strict';
 
+/* 문제 ID → 질문 카드 오른쪽 3D 상황 장면 (없으면 장면 상자 숨김) */
+const SIT_SCENE = {
+  "S01": { src: "img/sit-S01.jpg", alt: "체육관에서 피구를 하고 싶은 다수와 공이 무서운 두 친구" },
+  "S02": { src: "img/sit-S02.jpg", alt: "칠판의 투표 눈금 앞에서 손 든 도윤과 선생님" },
+  "S03": { src: "img/sit-S03.jpg", alt: "가위바위보를 하자는 친구들과 망설이는 지우" },
+  "S04": { src: "img/sit-S04.jpg", alt: "복도에서 급히 지나가며 툭 말한 지훈과 표정이 굳은 친구" },
+  "S04B": { src: "img/sit-S04B.jpg", alt: "모둠에서 의견이 무시당해 화가 난 지훈" },
+  "S05": { src: "img/sit-S05.jpg", alt: "저녁 방에서 단톡방 메시지를 보는 지훈" },
+  "S06": { src: "img/sit-S06.jpg", alt: "말없이 색연필을 가져가는 친구와 따지는 지훈" },
+  "S07": { src: "img/sit-S07.jpg", alt: "도서관 에어컨 앞에서 추워하는 친구와 더워하는 친구" },
+  "S07B": { src: "img/sit-S07B.jpg", alt: "보드게임에서 져 화가 확 난 지훈과 놀란 친구들" },
+  "S08": { src: "img/sit-S08.jpg", alt: "급식실에서 많이·조금 받는 친구들 사이의 지훈" },
+  "S09": { src: "img/sit-S09.jpg", alt: "동아리실 스피커를 크게 튼 민서와 귀를 막은 지아" },
+  "S10": { src: "img/sit-S10.jpg", alt: "노래방에서 마이크를 잡은 서연과 차례를 기다리는 지훈" },
+  "S11": { src: "img/sit-S11.jpg", alt: "농구공 하나를 여섯 명이 둘러싼 체육 시간" },
+  "S12": { src: "img/sit-S12.jpg", alt: "컴퓨터실에서 태블릿 두 대를 네 명이 나눠 쓰는 모습" },
+  "S13": { src: "img/sit-S13.jpg", alt: "물청소 중인 복도와 휠체어 친구, 돌아갈 길을 찾는 모습" },
+  "S14": { src: "img/sit-S14.jpg", alt: "수학여행 버스에서 멀미하는 친구와 창가를 원하는 친구" },
+  "S15": { src: "img/sit-S15.jpg", alt: "공사 중인 정문 앞에서 다른 길을 찾는 지훈과 친구들" },
+  "S16": { src: "img/sit-S16.jpg", alt: "발표 자료를 정리하고 체크리스트로 확인하는 지훈" },
+  "S17": { src: "img/sit-S17.jpg", alt: "일정이 바뀐 약속을 알리려 폰과 달력을 보는 지훈" },
+  "S18": { src: "img/sit-S18.jpg", alt: "완성한 발표 자료 앞에서 마지막 확인하는 지훈과 모둠" },
+};
+function sitSceneHtml(s) {
+  const sc = SIT_SCENE[s.id];
+  if (!sc) return '';
+  return `<img class="q-scene-img" src="${sc.src}" alt="${esc(sc.alt)}" decoding="async">`;
+}
+
 const SIT = {
   sit: null, idx: 0, step: 1, finished: false, wrongCount: 0,
   stage: null, E: null, A: null, timers: [], _drag: null, _bound: false,
@@ -60,12 +89,17 @@ const SIT = {
       <main class="sv-main">
         <section class="sv-left">
           <div class="q-card">
-            <div class="q-top">
-              <div class="q-face"><img class="q-face-img" src="${faceSrc(s.pic)}" alt="${esc(s.name || '친구')} 3D 얼굴"><span class="q-face-em">${s.pic === 'fteacher' || s.pic === 'mteacher' ? '🙂' : (/지아|도윤/.test(s.name || '') ? '😟' : '🙂')}</span></div>
-              <div class="q-bubble"><b class="q-who">${esc(s.name || '친구')}</b><span class="q-say">${esc(s.say || '')}</span></div>
+            <div class="q-main">
+              <div class="q-info">
+                <div class="q-top">
+                  <div class="q-face"><img class="q-face-img" src="${faceSrc(s.pic)}" alt="${esc(s.name || '친구')} 3D 얼굴"><span class="q-face-em">${s.pic === 'fteacher' || s.pic === 'mteacher' ? '🙂' : (/지아|도윤/.test(s.name || '') ? '😟' : '🙂')}</span></div>
+                  <div class="q-bubble"><b class="q-who">${esc(s.name || '친구')}</b><span class="q-say">${esc(s.say || '')}</span></div>
+                </div>
+                <div class="q-chips"><span class="chip em">Q · ${esc(s.id)}</span><span class="chip gray">${esc(s.med)}</span><span class="chip amber">${esc(s.goal)}</span>${s.relay ? '<span class="chip green">🔗 이어서</span>' : ''}</div>
+                <div class="q-text">${esc(s.q)}</div>
+              </div>
+              <figure class="q-scene">${sitSceneHtml(s)}</figure>
             </div>
-            <div class="q-chips"><span class="chip em">Q · ${esc(s.id)}</span><span class="chip gray">${esc(s.med)}</span><span class="chip amber">${esc(s.goal)}</span>${s.relay ? '<span class="chip green">🔗 이어서</span>' : ''}</div>
-            <div class="q-text">${esc(s.q)}</div>
           </div>
           <div class="step-bar" id="stepBar"></div>
           <div class="sv-opts" id="svOpts"></div>

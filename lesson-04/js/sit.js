@@ -4,6 +4,33 @@
    ============================================================ */
 'use strict';
 
+/* 문제 ID → 질문 카드 오른쪽 3D 상황 장면 (없으면 장면 상자 숨김) */
+const SIT_SCENE = {
+  "B01": { src: "img/st1.jpg", alt: "장보기 메모를 들고 과자 매대 앞에서 고민하는 민준" },
+  "B02": { src: "img/sit-B02.jpg", alt: "계산대 앞 1+1 젤리를 보고도 참는 민준" },
+  "B03": { src: "img/sit-B03.jpg", alt: "카레 재료 앞에서 장바구니에 꼭 필요한 것만 담는 민준" },
+  "B04": { src: "img/st2.jpg", alt: "우유 냉장고 앞에서 돋보기로 소비기한을 확인하는 서하" },
+  "B05": { src: "img/sit-B05.jpg", alt: "과자 두 봉지를 들고 돋보기로 100g당 가격을 비교하는 민준" },
+  "B06": { src: "img/sit-B06.jpg", alt: "생수 세 종류 앞에서 돋보기로 가격을 비교하는 민준" },
+  "B07": { src: "img/sit-B07.jpg", alt: "우유 1+1 행사 앞에서 계산기로 1개당 가격을 따지는 민준" },
+  "B08": { src: "img/sit-B08.jpg", alt: "과자 2+1 행사 앞에서 계산기로 1개당 가격을 비교하는 민준" },
+  "B09": { src: "img/sit-B09.jpg", alt: "세제 단품과 1+1 묶음 앞에서 계산기로 비교하는 민준" },
+  "B10": { src: "img/sit-B10.jpg", alt: "예산을 넘은 바구니와 빨간 게이지 화면을 보며 고민하는 민준" },
+  "B11": { src: "img/sit-B11.jpg", alt: "비싼 세제를 더 싼 세제로 바꿀지 고민하는 민준" },
+  "B12": { src: "img/sit-B12.jpg", alt: "꼭 필요한 물건은 남기고 과자부터 바구니에서 빼는 민준" },
+  "B13": { src: "img/st5.jpg", alt: "셀프 계산대에서 바코드를 스캔하는 민준" },
+  "B14": { src: "img/sit-B14.jpg", alt: "셀프 계산대 카드 리더기에 카드를 태그하고 승인 확인 중인 민준" },
+  "B15": { src: "img/sit-B15.jpg", alt: "직원에게 지폐를 내고 거스름돈 동전을 세는 민준" },
+  "B16": { src: "img/sit-B16.jpg", alt: "영수증을 산 물건과 하나씩 대조하는 민준" },
+  "B17": { src: "img/sit-B17.jpg", alt: "영수증 거스름돈이 이상해 직원에게 말하는 민준" },
+  "B18": { src: "img/sit-B18.jpg", alt: "콘칩이 빈 매대를 보며 직원에게 묻는 민준" },
+};
+function sitSceneHtml(s) {
+  const sc = SIT_SCENE[s.id];
+  if (!sc) return '';
+  return `<img class="q-scene-img" src="${sc.src}" alt="${esc(sc.alt)}" decoding="async">`;
+}
+
 function shopHead(icon, title, extra) { return `<div class="shop-head"><span class="ic">${icon}</span><b>${esc(title)}</b>${extra || ''}</div>`; }
 
 const SIT = {
@@ -56,8 +83,13 @@ const SIT = {
       <main class="sv-main">
         <section class="sv-left">
           <div class="q-card">
-            <div class="q-chips"><span class="chip blue">Q · ${esc(s.id)}</span><span class="chip gray">${esc(s.med)}</span><span class="chip amber">${esc(s.goal)}</span>${s.relay ? '<span class="chip green">🔗 이어서</span>' : ''}</div>
-            <div class="q-text">${esc(s.q)}</div>
+            <div class="q-main">
+              <div class="q-info">
+                <div class="q-chips"><span class="chip blue">Q · ${esc(s.id)}</span><span class="chip gray">${esc(s.med)}</span><span class="chip amber">${esc(s.goal)}</span>${s.relay ? '<span class="chip green">🔗 이어서</span>' : ''}</div>
+                <div class="q-text">${esc(s.q)}</div>
+              </div>
+              <figure class="q-scene">${sitSceneHtml(s)}</figure>
+            </div>
           </div>
           <div class="step-bar" id="stepBar"></div>
           <div class="sv-opts" id="svOpts"></div>

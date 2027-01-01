@@ -1057,3 +1057,40 @@ input, textarea { font-family: inherit; letter-spacing: inherit; }
 .cf-row button { flex: 1; min-height: 34px; border-radius: 10px; background: #eef1f5; color: #4e5968; font-weight: 800; font-size: clamp(9px, 1.2vh, 11.5px); }
 .cf-row button.pri { background: #1b64da; color: #fff; }
 .cf-row button.pri.danger { background: #e0433c; }
+
+/* ============================================================ BATCH23 · 50:50 분할 + 질문 카드 3D 상황 장면 */
+:root { --q-frame: #3182F6; }
+@media (min-width: 900px) {
+  .sv-main { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; }
+  .sv-dock { width: 100%; max-width: none; }
+}
+.q-card { height: auto; max-height: none; min-height: 0; background: var(--q-bg); border: 2px solid var(--q-frame); }
+.q-main { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 44%); gap: 12px; align-items: center; }
+.q-info { min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+.q-info .q-top { margin-bottom: 0; }
+.q-info .q-chips { margin-bottom: 0; flex-wrap: wrap; }
+.q-text { display: block; font-size: clamp(18px, 1.5vw, 22px); line-height: 1.36; -webkit-line-clamp: unset; overflow: visible; }
+.q-scene { margin: 0; padding: 5px; background: #fff; border: 2px solid var(--q-frame); border-radius: 16px; box-shadow: 0 4px 14px rgba(49,130,246,.16); overflow: hidden; }
+.q-scene-img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 10px; background: #E8F2FF; }
+@media (max-width: 899px) {
+  .q-main { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .q-text { font-size: 15px; }
+  .q-scene { padding: 4px; border-radius: 14px; }
+  .q-scene-img { aspect-ratio: 16 / 9; border-radius: 9px; }
+}
+@media (max-width: 899px) and (min-width: 861px) {
+  .sv { display: block; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+  .sv-top { position: sticky; top: 0; z-index: 20; background: var(--bg); }
+  .sv-main { display: flex; flex-direction: column; gap: 10px; padding: 0 12px 14px; overflow: visible; }
+  .sv-left { min-height: auto; }
+  .sv-dock { overflow: visible; width: 100%; }
+  .sv-board { flex: none; min-height: 0; }
+  .sv-board .bd { flex: none; }
+}
+
+@media (min-width: 900px) and (max-width: 1080px) {
+  .q-main { grid-template-columns: minmax(0, 1fr) minmax(0, 36%); gap: 10px; }
+  .q-text { font-size: 17px; }
+  .q-scene { padding: 4px; border-radius: 14px; }
+  .q-scene-img { border-radius: 9px; }
+}

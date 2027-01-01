@@ -9,6 +9,33 @@
    ============================================================ */
 'use strict';
 
+/* 문제 ID → 질문 카드 오른쪽 3D 상황 장면 (없으면 장면 상자 숨김) */
+const SIT_SCENE = {
+  "T01": { src: "img/sit-T01.jpg", alt: "거실에서 울리는 전화를 받으려는 지훈" },
+  "T02": { src: "img/sit-T02.jpg", alt: "통화하며 메모지에 받아 적는 지훈" },
+  "T03": { src: "img/sit-T03.jpg", alt: "메모한 내용을 되짚어 확인하는 지훈" },
+  "T04": { src: "img/sit-T04.jpg", alt: "전화를 받고 놀라는 지훈 (일정이 바뀌었다는 소식)" },
+  "T05": { src: "img/sit-T05.jpg", alt: "통화하며 기존 메모를 고쳐 적는 지훈" },
+  "T06": { src: "img/sit-T06.jpg", alt: "바뀐 일정을 손가락으로 짚어 확인하는 지훈" },
+  "T07": { src: "img/w-f02n.jpg", alt: "버스 안에서 휴대전화를 보는 지훈" },
+  "T08": { src: "img/sit-T08.jpg", alt: "버스 안에서 급히 전화로 늦는 사정을 말하는 지훈" },
+  "T09": { src: "img/sit-T09.jpg", alt: "버스 안에서 전화를 마치며 고개 숙여 인사하는 지훈" },
+  "T10": { src: "img/sit-T10.jpg", alt: "카페 앞에서 영수증과 폰을 들고 망설이는 지훈" },
+  "T11": { src: "img/w-f03bag.jpg", alt: "카페 테이블 위 검은 가방과 노란 키링" },
+  "T12": { src: "img/sit-T12.jpg", alt: "저녁 거리에서 통화하며 시계를 보는 지훈" },
+  "T13": { src: "img/sit-T13.jpg", alt: "낯선 번호의 전화를 의심스럽게 보는 지훈" },
+  "T14": { src: "img/sit-T14.jpg", alt: "전화로 단호히 거절하며 손바닥을 내미는 지훈" },
+  "T15": { src: "img/sit-T15.jpg", alt: "통화를 끊고 휴대전화를 누르는 지훈" },
+  "T16": { src: "img/w-f05.jpg", alt: "길가에 넘어진 친구 옆에서 휴대전화를 든 지훈" },
+  "T17": { src: "img/w-f05w.jpg", alt: "다친 친구 곁에 앉아 119와 통화하는 지훈" },
+  "T18": { src: "img/sit-T18.jpg", alt: "다친 친구 어깨에 손을 얹고 통화하며 기다리는 지훈" },
+};
+function sitSceneHtml(s) {
+  const sc = SIT_SCENE[s.id];
+  if (!sc) return '';
+  return `<img class="q-scene-img" src="${sc.src}" alt="${esc(sc.alt)}" decoding="async">`;
+}
+
 const SIT_ICONS = {
   phoneIn: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6.2 3.4c.9-.8 2.3-.7 3.1.3l1.4 1.8c.8.9.6 2.2-.3 3l-.9.8a12.4 12.4 0 0 0 4.7 4.7l.8-.9c.8-.9 2.1-1 3-.3l1.8 1.4c1 .8 1.1 2.2.3 3.1l-1 1.1c-1.3 1.4-3.4 1.8-5.3.9-3.5-1.6-7-5.1-8.6-8.6-.9-1.9-.5-4 .9-5.3l1.1-1z"/><path d="M16.5 3.2a5.2 5.2 0 0 1 4.3 4.3M16.8 6.2a2.2 2.2 0 0 1 1.6 1.6"/></svg>',
   phoneOut: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6.2 3.4c.9-.8 2.3-.7 3.1.3l1.4 1.8c.8.9.6 2.2-.3 3l-.9.8a12.4 12.4 0 0 0 4.7 4.7l.8-.9c.8-.9 2.1-1 3-.3l1.8 1.4c1 .8 1.1 2.2.3 3.1l-1 1.1c-1.3 1.4-3.4 1.8-5.3.9-3.5-1.6-7-5.1-8.6-8.6-.9-1.9-.5-4 .9-5.3l1.1-1z"/></svg>',
@@ -110,8 +137,13 @@ const SIT = {
       <main class="sv-main">
         <section class="sv-left">
           <div class="q-card">
-            <div class="q-chips"><span class="chip blue">Q · ${esc(s.id)}</span><span class="chip gray">${esc(s.med)}</span><span class="chip amber">${esc(s.goal)}</span></div>
-            <div class="q-text">${esc(s.q)}</div>
+            <div class="q-main">
+              <div class="q-info">
+                <div class="q-chips"><span class="chip blue">Q · ${esc(s.id)}</span><span class="chip gray">${esc(s.med)}</span><span class="chip amber">${esc(s.goal)}</span></div>
+                <div class="q-text">${esc(s.q)}</div>
+              </div>
+              <figure class="q-scene">${sitSceneHtml(s)}</figure>
+            </div>
           </div>
           <div class="relay-tag">📞 이어지는 통화 · <b>${esc(g.story)}</b><span class="relay-steps">${g.ids.map((id, i) => `<i class="${i < gp ? 'done' : (i === gp ? 'on' : '')}"></i>`).join('')}</span><span style="margin-left:auto">${gp + 1}/${g.ids.length}</span></div>
           ${this.clueItems().length ? `<div class="sv-bag" id="svBag"><span class="sv-bag-t">🎒 소지품<small>눌러서 크게 보기</small></span>${this.clueItems().map((it, i) => `<button class="sv-bag-it" onclick="SIT.clue(${i})">${it.icon} ${esc(it.name)}</button>`).join('')}${(s.act && s.ebp) ? '<button class="sv-bag-it pv-open" id="pvOpenBtn" onclick="PV11.open(SIT.sit)">🎬 화면 미리보기 · 대본</button>' : ''}</div>` : ((s.act && s.ebp) ? `<div class="sv-bag" id="svBag"><button class="sv-bag-it pv-open" id="pvOpenBtn" onclick="PV11.open(SIT.sit)">🎬 화면 미리보기 · 대본</button></div>` : '')}

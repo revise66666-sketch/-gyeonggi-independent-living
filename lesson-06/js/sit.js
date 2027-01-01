@@ -4,6 +4,33 @@
    ============================================================ */
 'use strict';
 
+/* 문제 ID → 질문 카드 오른쪽 3D 상황 장면 (없으면 장면 상자 숨김) */
+const SIT_SCENE = {
+  "S01": { src: "img/sit-S01.jpg", alt: "아침 식탁에서 알약을 물과 함께 삼키는 민준" },
+  "S02": { src: "img/sit-S02.jpg", alt: "저녁 식탁에서 물약을 눈금컵에 따르는 서하" },
+  "S03": { src: "img/sit-S03.jpg", alt: "약국에서 안약·연고·파스 세 가지 약을 설명 듣는 민준" },
+  "S04": { src: "img/sit-S04.jpg", alt: "약봉투 두 개를 들고 이름을 확인하는 민준" },
+  "S05": { src: "img/sit-S05.jpg", alt: "내 이름이 아닌 약봉투를 약사님께 알리는 민준" },
+  "S06": { src: "img/sit-S06.jpg", alt: "받은 약봉투의 이름·횟수·시기를 꼼꼼히 확인하는 민준" },
+  "S07": { src: "img/sit-S07.jpg", alt: "아침 식탁에서 식후 30분 복용 시간을 계획하는 민준" },
+  "S08": { src: "img/sit-S08.jpg", alt: "잠자기 전 침대에서 약 1정을 준비하는 서하" },
+  "S09": { src: "img/sit-S09.jpg", alt: "저녁 식탁에서 약사님께 전화로 물어보는 민준" },
+  "S10": { src: "img/sit-S10.jpg", alt: "저녁 식탁에서 물약 5mL를 눈금컵에 재는 민준" },
+  "S11": { src: "img/sit-S11.jpg", alt: "아침 식탁에서 물약 3mL를 눈금컵에 재는 서하" },
+  "S12": { src: "img/sit-S12.jpg", alt: "밤 늦게 물약 7.5mL 눈금을 자세히 들여다보는 민준" },
+  "S13": { src: "img/sit-S13.jpg", alt: "약국 폐의약품 수거함 앞에서 남은 약을 챙긴 서하" },
+  "S14": { src: "img/sit-S14.jpg", alt: "습기와 햇빛을 피한 서랍에 약을 보관하는 서하" },
+  "S15": { src: "img/sit-S15.jpg", alt: "밤 11시, 스마트폰 지도에서 심야약국을 찾는 민준" },
+  "S16": { src: "img/sit-S16.jpg", alt: "약사님께 다시 한 번 설명해 달라고 손을 드는 민준" },
+  "S17": { src: "img/sit-S17.jpg", alt: "약봉투를 보며 식후 30분 뜻을 다시 묻는 민준" },
+  "S18": { src: "img/sit-S18.jpg", alt: "그림 카드 태블릿을 보여 주며 약사님께 묻는 휠체어 학생 지우" },
+};
+function sitSceneHtml(s) {
+  const sc = SIT_SCENE[s.id];
+  if (!sc) return '';
+  return `<img class="q-scene-img" src="${sc.src}" alt="${esc(sc.alt)}" decoding="async">`;
+}
+
 const SIT = {
   sit: null, idx: 0, step: 1, finished: false, wrongCount: 0,
   A: null, timers: [], stage: null,
@@ -37,12 +64,17 @@ const SIT = {
       <main class="sv-main">
         <section class="sv-left">
           <div class="q-card">
-            <div class="q-top">
-              <div class="q-face"><img class="q-face-img" src="${faceSrc(s.pic)}" alt="${esc(s.name || '친구')} 3D 얼굴"><span class="q-face-em">${s.em || '🙂'}</span></div>
-              <div class="q-bubble"><b class="q-who">${esc(s.name || '친구')}</b><span class="q-say">${esc(s.say || '')}</span></div>
+            <div class="q-main">
+              <div class="q-info">
+                <div class="q-top">
+                  <div class="q-face"><img class="q-face-img" src="${faceSrc(s.pic)}" alt="${esc(s.name || '친구')} 3D 얼굴"><span class="q-face-em">${s.em || '🙂'}</span></div>
+                  <div class="q-bubble"><b class="q-who">${esc(s.name || '친구')}</b><span class="q-say">${esc(s.say || '')}</span></div>
+                </div>
+                <div class="q-chips"><span class="chip em">Q · ${esc(s.id)}</span><span class="chip gray">${esc(s.med)}</span><span class="chip amber">${esc(s.goal)}</span>${s.relay ? '<span class="chip green">🔗 이어서</span>' : ''}</div>
+                <div class="q-text">${esc(s.q)}</div>
+              </div>
+              <figure class="q-scene">${sitSceneHtml(s)}</figure>
             </div>
-            <div class="q-chips"><span class="chip em">Q · ${esc(s.id)}</span><span class="chip gray">${esc(s.med)}</span><span class="chip amber">${esc(s.goal)}</span>${s.relay ? '<span class="chip green">🔗 이어서</span>' : ''}</div>
-            <div class="q-text">${esc(s.q)}</div>
           </div>
           <div class="step-bar" id="stepBar"></div>
           <div class="sv-opts" id="svOpts"></div>

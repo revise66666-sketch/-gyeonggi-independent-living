@@ -4,6 +4,41 @@
    ============================================================ */
 'use strict';
 
+/* 문제 ID → 질문 카드 오른쪽 3D 상황 장면 (없으면 장면 상자 숨김) */
+const SIT_SCENE = {
+  "A01": { src: "img/sit-A01.jpg", alt: "공방 작업대에서 폰을 보며 고민하는 지훈" },
+  "A01B": { src: "img/sit-A01B.jpg", alt: "공방에서 문자에 인용 답장하는 지훈" },
+  "S09": { src: "img/sit-S09.jpg", alt: "공방 문 앞에서 도착 알림 문자를 보내려는 지훈" },
+  "A02": { src: "img/sit-A02.jpg", alt: "학교 복도에서 영상제 게시물 앞에 선 지훈" },
+  "S07": { src: "img/sit-S07.jpg", alt: "촬영 장비실에서 대여 안내판과 폰을 보는 지훈" },
+  "S07B": { src: "img/sit-S07B.jpg", alt: "저녁 책상에서 바뀐 약속 문자를 보는 지훈" },
+  "B03": { src: "img/sit-B03.jpg", alt: "날짜 없는 안내문 앞에서 머리를 긁적이는 지훈" },
+  "S02": { src: "img/sit-S02.jpg", alt: "도서관에서 책을 두고 날짜 투표 화면을 보는 지훈" },
+  "B02": { src: "img/sit-B02.jpg", alt: "책상 위 자료들 사이에서 보낼 파일을 고르는 지훈" },
+  "B02B": { src: "img/sit-B02B.jpg", alt: "파일이 안 열린다며 경고 화면을 보는 지훈" },
+  "S03": { src: "img/sc-f03-laptop.jpg", alt: "노트북의 녹음 파일을 확인하는 지훈 (방송실)" },
+  "B04": { src: "img/sit-B04.jpg", alt: "책 세 권 중 두 권을 들고 정정 답장을 쓰는 지훈" },
+  "B07": { src: "img/sit-B07.jpg", alt: "폰 키보드의 마이크 버튼을 누르며 말하는 지훈" },
+  "B01": { src: "img/sit-B01.jpg", alt: "공방에서 재료를 세며 답장하는 지훈" },
+  "E01": { src: "img/sit-E01.jpg", alt: "폰 속 웃는 이모티콘을 보며 환하게 웃는 지훈" },
+  "C08": { src: "img/sit-C08.jpg", alt: "밤 11시 방에서 폰을 들고 망설이는 지훈" },
+  "C08B": { src: "img/sit-C08B.jpg", alt: "아침 교실에서 공손히 인사 답장을 보내는 지훈" },
+  "C05": { src: "img/sit-C05.jpg", alt: "같은 광고 문자가 반복된 폰을 지친 표정으로 보는 지훈" },
+  "S05": { src: "img/sit-S05.jpg", alt: "모르는 사람의 초대 메시지를 의심스레 보는 지훈" },
+  "S08": { src: "img/sit-S08.jpg", alt: "처음 받은 번호의 문자를 조심스레 보는 지훈" },
+  "C02": { src: "img/sit-C02.jpg", alt: "게임 패드 옆에서 인증번호 요구를 보는 지훈" },
+  "C02B": { src: "img/sit-C02B.jpg", alt: "링크와 숫자 요구에 단호한 표정으로 폰을 보는 지훈" },
+  "C07": { src: "img/sit-C07.jpg", alt: "현관 앞 택배 상자 옆에서 배송 문자를 의심하는 지훈" },
+  "C01": { src: "img/sit-C01.jpg", alt: "노트북 화면 속 체육관 친구 사진을 걱정스레 보는 지훈" },
+  "S06": { src: "img/sit-S06.jpg", alt: "단체방의 놀리는 글에 상처받은 지훈" },
+  "S06B": { src: "img/sit-S06B.jpg", alt: "선생님 곁에서 안심하고 폰을 든 지훈" },
+};
+function sitSceneHtml(s) {
+  const sc = SIT_SCENE[s.id];
+  if (!sc) return '';
+  return `<img class="q-scene-img" src="${sc.src}" alt="${esc(sc.alt)}" decoding="async">`;
+}
+
 const SIT_ICONS = {
   mic: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2.8" width="6" height="11" rx="3"/><path d="M5.5 11.2a6.5 6.5 0 0 0 13 0"/><path d="M12 17.7V21M8.5 21h7"/></svg>',
   kbmic: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2.2" y="5.6" width="14.6" height="11" rx="2.6"/><circle cx="5.9" cy="9" r=".95" fill="currentColor" stroke="none"/><circle cx="9.2" cy="9" r=".95" fill="currentColor" stroke="none"/><circle cx="12.5" cy="9" r=".95" fill="currentColor" stroke="none"/><path d="M5.8 12.6h6.2"/><rect x="17.6" y="4.4" width="4" height="6.6" rx="2"/><path d="M16.7 11.2a3.4 3.4 0 0 0 6.8 0M20.1 14.6v2.4M18.3 17h3.6"/></svg>',
@@ -70,8 +105,13 @@ const SIT = {
       <main class="sv-main">
         <section class="sv-left">
           <div class="q-card">
-            <div class="q-chips"><span class="chip blue">Q · ${esc(s.id)}</span><span class="chip gray">${esc(s.med)}</span><span class="chip amber">${esc(s.goal)}</span>${s.relay ? '<span class="chip green">🔗 이어서</span>' : ''}</div>
-            <div class="q-text">${esc(s.q)}</div>
+            <div class="q-main">
+              <div class="q-info">
+                <div class="q-chips"><span class="chip blue">Q · ${esc(s.id)}</span><span class="chip gray">${esc(s.med)}</span><span class="chip amber">${esc(s.goal)}</span>${s.relay ? '<span class="chip green">🔗 이어서</span>' : ''}</div>
+                <div class="q-text">${esc(s.q)}</div>
+              </div>
+              <figure class="q-scene">${sitSceneHtml(s)}</figure>
+            </div>
           </div>
           <div class="step-bar" id="stepBar"></div>
           <div class="sv-opts" id="svOpts"></div>

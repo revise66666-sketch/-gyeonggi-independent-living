@@ -12,6 +12,35 @@
    ============================================================ */
 'use strict';
 
+/* 문제 ID → 질문 카드 오른쪽 3D 상황 장면 (없으면 장면 상자 숨김) */
+const SIT_SCENE = {
+  "S101": { src: "img/sit-S101.jpg", alt: "체육대회 계주 후 트랙에서 숨을 고르는 휠체어 학생" },
+  "S102": { src: "img/sit-S102.jpg", alt: "교실에서 지쳐 앉아 있는데 친구가 축구를 권하는 장면" },
+  "S103": { src: "img/sit-S103.jpg", alt: "급식실에서 친구가 반찬을 권하자 손사래 치는 장면" },
+  "S104": { src: "img/sit-S104.jpg", alt: "거절한 뒤 교실에서 혼자 마음 쓰는 장면" },
+  "S201": { src: "img/sit-S201.jpg", alt: "급식실에서 짜장면 대신 김치볶음밥을 권하는 장면" },
+  "S202": { src: "img/sit-S202.jpg", alt: "동아리에서 만화 영화를 두고 액션 영화를 권하는 친구와 이야기하는 장면" },
+  "S203": { src: "img/sit-S203.jpg", alt: "미술실에서 풍경화 대신 기차를 그리고 싶다고 말하는 장면" },
+  "S301": { src: "img/sit-S301.jpg", alt: "방과 후 청소를 대신 해 달라는 친구 부탁에 지친 표정" },
+  "S302": { src: "img/sit-S302.jpg", alt: "실습실에서 혼자 다 해 달라는 부탁에 난처한 표정" },
+  "S303": { src: "img/sit-S303.jpg", alt: "동아리에서 스크립트를 대신 써 달라는 부탁에 망설이는 장면" },
+  "S401": { src: "img/sit-S401.jpg", alt: "쉬는 시간마다 놀리는 친구 앞에서 불편한 표정" },
+  "S402": { src: "img/sit-S402.jpg", alt: "복도에서 가방을 빼앗겨 쫓아가는 장면" },
+  "S403": { src: "img/sit-S403.jpg", alt: "계속 놀리는 친구에게 단호히 말하고 선생님이 지켜보는 장면" },
+  "S404": { src: "img/sit-S404.jpg", alt: "두 번 말해도 놀려서 손에 힘을 주고 참는 장면" },
+  "S501": { src: "img/sit-S501.jpg", alt: "얼굴을 너무 가까이 들이대는 친구에게 손을 들고 물러나는 장면" },
+  "S502": { src: "img/sit-S502.jpg", alt: "현장체험 단체 사진에서 손을 들어 사진을 거절하는 장면" },
+  "S503": { src: "img/sit-S503.jpg", alt: "머리를 만지는 장난에 양손을 들고 싫다고 표현하는 장면" },
+  "S601": { src: "img/sit-S601.jpg", alt: "물병을 빌리려는 친구에게 싫어요 카드를 보여 주는 장면" },
+  "S602": { src: "img/sit-S602.jpg", alt: "버스에서 어깨에 기대어 졸고 있는 옆자리 어른에게 손바닥 신호를 보내는 장면" },
+  "S603": { src: "img/sit-S603.jpg", alt: "복도에서 휠체어를 밀려는 친구에게 손바닥과 도와주세요 카드로 멈춰 달라는 장면" },
+};
+function sitSceneHtml(s) {
+  const sc = SIT_SCENE[s.id];
+  if (!sc) return '';
+  return `<img class="q-scene-img" src="${sc.src}" alt="${esc(sc.alt)}" decoding="async">`;
+}
+
 /* thinkcard 마음 온도계 (0~4) — 숫자와 이름을 함께 보여 줌 */
 const TK_MOOD = [
   { e: '😌', t: '아주 편안해요' },
@@ -90,9 +119,14 @@ const SIT = {
       <main class="sv-main">
         <section class="sv-left">
           <div class="q-card">
-            <div class="q-chips"><span class="chip blue">Q · ${esc(s.id)}</span><span class="chip gray">${esc(s.med)}</span><span class="chip green">${esc(s.goal)}</span>${s.relay ? '<span class="chip amber">🔗 이어서</span>' : ''}
-              <span class="q-who"><span class="q-av" style="background-image:url(${esc(s.avatar)})"></span>${esc(s.who || '친구')}</span></div>
-            <div class="q-text">${esc(s.q)}</div>
+            <div class="q-main">
+              <div class="q-info">
+                <div class="q-chips"><span class="chip blue">Q · ${esc(s.id)}</span><span class="chip gray">${esc(s.med)}</span><span class="chip green">${esc(s.goal)}</span>${s.relay ? '<span class="chip amber">🔗 이어서</span>' : ''}
+                  <span class="q-who"><span class="q-av" style="background-image:url(${esc(s.avatar)})"></span>${esc(s.who || '친구')}</span></div>
+                <div class="q-text">${esc(s.q)}</div>
+              </div>
+              <figure class="q-scene">${sitSceneHtml(s)}</figure>
+            </div>
           </div>
           <div class="step-bar" id="stepBar"></div>
           <div class="sv-opts" id="svOpts"></div>

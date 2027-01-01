@@ -7,6 +7,35 @@
    ============================================================ */
 'use strict';
 
+/* 문제 ID → 질문 카드 오른쪽 3D 상황 장면 (없으면 장면 상자 숨김) */
+const SIT_SCENE = {
+  "S101": { src: "img/sit-S101.jpg", alt: "급식실 줄에 끼어든 지훈, 화난 하린과 손짓하는 윤서" },
+  "S102": { src: "img/sit-S102.jpg", alt: "카페 자리를 맡아 지키는 지훈과 가방을 내려놓는 민재" },
+  "S103": { src: "img/sit-S103.jpg", alt: "픽업대의 똑같은 아이스티 두 잔, 한 잔을 집는 지훈과 화난 하준" },
+  "S201": { src: "img/sit-S201.jpg", alt: "실습실에서 짝꿍 민수에게 화를 내는 지훈" },
+  "S202": { src: "img/sit-S202.jpg", alt: "미술실 서랍에서 공용 가위를 발견한 지훈과 찾아온 지아" },
+  "S203": { src: "img/sit-S203.jpg", alt: "공용 책상에 판재를 펼친 휠체어 도윤과 팔짱 낀 지훈" },
+  "S301": { src: "img/sit-S301.jpg", alt: "창문을 연 하늘, 추워하는 지훈, 둘을 보는 선생님" },
+  "S302": { src: "img/sit-S302.jpg", alt: "스피커를 크게 튼 서윤과 귀를 막은 지훈" },
+  "S303": { src: "img/sit-S303.jpg", alt: "향수를 뿌린 유진과 냄새에 힘들어하는 지훈" },
+  "S401": { src: "img/sit-S401.jpg", alt: "급하게 물건을 찾는 민준과 어리둥절한 지훈" },
+  "S402": { src: "img/sit-S402.jpg", alt: "물통 들고 뛰며 지나가는 재현과 놀란 지훈" },
+  "S403": { src: "img/sit-S403.jpg", alt: "카페에서 어색하게 손사래 치는 소민과 묻는 지훈" },
+  "S404": { src: "img/sit-S404.jpg", alt: "무표정하게 먼저 가 버린 민재와 속상한 지훈" },
+  "S501": { src: "img/sit-S501.jpg", alt: "복도 앞서 걷는 지훈과 뒤처진 휠체어 도현" },
+  "S502": { src: "img/sit-S502.jpg", alt: "버스에 먼저 오르는 지훈과 정류장에 남은 도현" },
+  "S503": { src: "img/sit-S503.jpg", alt: "닫힘 버튼을 누른 지훈과 문이 닫히려 놀란 도현" },
+  "S601": { src: "img/sit-S601.jpg", alt: "친구에게 다가가 묻는 지훈과 표정이 굳은 하린" },
+  "S602": { src: "img/sit-S602.jpg", alt: "설명하는 선배와 한눈파는 지훈 (동아리실)" },
+  "S603": { src: "img/sit-S603.jpg", alt: "색칠만 하겠다는 민준과 화난 서연, 난처한 지훈" },
+  "S405": { src: "img/sit-S405.jpg", alt: "필통이 떨어진 책상 옆, 주먹 쥔 지훈과 지나가던 하준" },
+};
+function sitSceneHtml(s) {
+  const sc = SIT_SCENE[s.id];
+  if (!sc) return '';
+  return `<img class="q-scene-img" src="${sc.src}" alt="${esc(sc.alt)}" decoding="async">`;
+}
+
 const SIT = {
   sit: null, idx: 0, step: 1, finished: false, wrongCount: 0,
   stage: null, repair: false, repairBad: 0, fb: null, _timers: [], _holdInt: null,
@@ -52,8 +81,13 @@ const SIT = {
       <main class="sv-main">
         <section class="sv-left">
           <div class="q-card">
-            <div class="q-chips"><span class="chip blue">Q · ${esc(s.id)}</span><span class="chip gray">${esc(s.med)}</span><span class="chip green">${esc(s.goal)}</span>${s.relay ? '<span class="chip amber">🔗 이어서</span>' : ''}</div>
-            <div class="q-text">${esc(s.q)}</div>
+            <div class="q-main">
+              <div class="q-info">
+                <div class="q-chips"><span class="chip blue">Q · ${esc(s.id)}</span><span class="chip gray">${esc(s.med)}</span><span class="chip green">${esc(s.goal)}</span>${s.relay ? '<span class="chip amber">🔗 이어서</span>' : ''}</div>
+                <div class="q-text">${esc(s.q)}</div>
+              </div>
+              <figure class="q-scene">${sitSceneHtml(s)}</figure>
+            </div>
           </div>
           <div class="step-bar" id="stepBar"></div>
           <div class="sv-opts" id="svOpts"></div>

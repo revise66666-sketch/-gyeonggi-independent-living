@@ -8,6 +8,35 @@
    ============================================================ */
 'use strict';
 
+/* 문제 ID → 질문 카드 오른쪽 3D 상황 장면 (없으면 장면 상자 숨김) */
+const SIT_SCENE = {
+  "S101": { src: "img/sit-S101.jpg", alt: "급식실에서 식판을 못 찾아 조리사 선생님을 찾는 민준" },
+  "S102": { src: "img/sit-S102.jpg", alt: "빈 필통을 들고 옆자리 서하에게 연필을 빌리려는 민준" },
+  "S103": { src: "img/sit-S103.jpg", alt: "새 교실에서 담임 선생님께 물 마시는 곳을 묻는 민준" },
+  "S201": { src: "img/sc-f01-busy.jpg", alt: "도서관에서 책을 정리하느라 바쁜 사서 선생님을 기다리는 민준" },
+  "S202": { src: "img/sit-S202.jpg", alt: "카페에서 앞사람 차례를 기다리며 줄 서 있는 민준" },
+  "S203": { src: "img/sit-S203.jpg", alt: "행정실에서 통화 중인 선생님이 끊을 때까지 기다리는 민준" },
+  "S301": { src: "img/sc-f04-check.jpg", alt: "식당 키오스크 결제 화면 앞에서 막힌 민준" },
+  "S302": { src: "img/sit-S302.jpg", alt: "체육관에서 라켓 잡는 법을 체육 선생님께 보여 달라는 민준" },
+  "S303": { src: "img/sit-S303.jpg", alt: "현관에서 외투 지퍼에 낀 셔츠 천을 엄마께 가리키는 민준" },
+  "S304": { src: "img/sit-S304.jpg", alt: "어려운 학습지 앞에서 화가 치밀어 오른 민준과 다가오는 선생님" },
+  "S401": { src: "img/sc-f03-check.jpg", alt: "바뀐 견본(연보라 원형 스티커)과 지난 견본을 비교하는 학생과 실습 선생님" },
+  "S402": { src: "img/sit-S402.jpg", alt: "실습실에서 상자들을 가리키며 선생님께 다시 확인하려는 학생" },
+  "S403": { src: "img/sit-S403.jpg", alt: "가정통신문의 어려운 말을 읽고 고민하는 민준" },
+  "S501": { src: "img/sc-f01-succ.jpg", alt: "사서 선생님께 찾은 책을 보여 주며 감사 인사하는 민준" },
+  "S502": { src: "img/sit-S502.jpg", alt: "공방에서 액자를 완성하고 도구를 정리하며 직원에게 감사하는 도윤" },
+  "S503": { src: "img/sit-S503.jpg", alt: "현관에서 엄마께 인사하며 외출 준비를 마친 민준" },
+  "S601": { src: "img/sit-S601.jpg", alt: "교실에서 화장실 그림 카드를 선생님께 들어 보이는 민준" },
+  "S602": { src: "img/sit-S602.jpg", alt: "AAC 기기의 도와주세요 화면을 선생님께 보여 드리는 민준" },
+  "S603": { src: "img/sit-S603.jpg", alt: "체육관에서 신발 끈을 가리키며 손을 크게 흔드는 민준" },
+  "S604": { src: "img/sit-S604.jpg", alt: "잠깐 쉬어요 카드를 들고 선생님께 말하는 민준" },
+};
+function sitSceneHtml(s) {
+  const sc = SIT_SCENE[s.id];
+  if (!sc) return '';
+  return `<img class="q-scene-img" src="${sc.src}" alt="${esc(sc.alt)}" decoding="async">`;
+}
+
 const SIT = {
   sit: null, idx: 0, step: 1, finished: false, wrongCount: 0,
   stage: null, repair: false, repairBad: 0, fb: null, _timers: [],
@@ -49,8 +78,13 @@ const SIT = {
       <main class="sv-main">
         <section class="sv-left">
           <div class="q-card">
-            <div class="q-chips"><span class="chip blue">Q · ${esc(s.id)}</span><span class="chip gray">${esc(s.med)}</span><span class="chip green">${esc(s.goal)}</span>${s.relay ? '<span class="chip amber">🔗 이어서</span>' : ''}</div>
-            <div class="q-text">${esc(s.q)}</div>
+            <div class="q-main">
+              <div class="q-info">
+                <div class="q-chips"><span class="chip blue">Q · ${esc(s.id)}</span><span class="chip gray">${esc(s.med)}</span><span class="chip green">${esc(s.goal)}</span>${s.relay ? '<span class="chip amber">🔗 이어서</span>' : ''}</div>
+                <div class="q-text">${esc(s.q)}</div>
+              </div>
+              <figure class="q-scene">${sitSceneHtml(s)}</figure>
+            </div>
           </div>
           <div class="step-bar" id="stepBar"></div>
           <div class="sv-opts" id="svOpts"></div>
