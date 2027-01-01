@@ -386,7 +386,7 @@
     if (ctx.state === 'ok' || ctx.state === 'posted') return p.student + ' · ' + p.lesson + ' · ' + hhmm(nowISO());
     if (ctx.state === 'sending' || ctx.state === 'unconfirmed' || ctx.state === 'offline') return p.student + ' · ' + p.lesson;
     if (ctx.state === 'local') return p.student + ' · ' + p.lesson;
-    if (ctx.state === 'need') return '번호를 고르면 바로 선생님 시트로 보내요';
+    if (ctx.state === 'need') return endpoint() ? '번호를 고르면 바로 선생님 시트로 보내요' : '번호를 고르면 이 기기에 저장해요';
     return '';
   }
 
@@ -439,7 +439,8 @@
         '<div class="as-pk-top"><span class="as-pk-chip">👋 잠깐!</span>' +
           '<button type="button" class="as-pk-x" aria-label="닫기">✕</button></div>' +
         '<h2 class="as-pk-h">내 번호를 골라 주세요</h2>' +
-        '<p class="as-pk-p">한 번만 고르면 오늘은 계속 기억해요.<br>누르면 선생님 시트에 바로 저장돼요.</p>' +
+        '<p class="as-pk-p">한 번만 고르면 오늘은 계속 기억해요.<br>' +
+          (endpoint() ? '누르면 선생님 시트에 바로 저장돼요.' : '누르면 이 기기에 저장돼요 (선생님 시트 연결 전).') + '</p>' +
         '<div class="as-pk-grid">' + list.map(function (s) {
           return '<button type="button" class="as-pk-b" data-s="' + escHtml(s) + '"' + (s === cur ? ' data-on="1"' : '') + '>' + escHtml(s) + '</button>';
         }).join('') + '</div>' +

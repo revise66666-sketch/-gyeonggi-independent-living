@@ -152,6 +152,7 @@ function renderHome() {
         </div>
         <div class="hero-actions">
           <button class="rc-home-btn" onclick="RC.open()">📊 내 결과 카드</button>
+          <a class="hub-home-btn" href="../index.html" aria-label="전체 차시 목록으로">← 전체 차시</a>
         </div>
       </div>
     </div>

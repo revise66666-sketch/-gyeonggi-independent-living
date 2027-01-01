@@ -154,7 +154,15 @@ const SIM = {
     let hs = this.ctrl.hots(this.s) || [];
     if (sc.hotIds) hs = hs.filter(h => sc.hotIds.indexOf(h.id) >= 0);
     hs = hs.map(h => { const p = sc.hotPos && sc.hotPos[h.id]; return p ? Object.assign({}, h, { x: p[0], y: p[1] }) : h; });
-    el.innerHTML = hs.map(h => `<button class="hot ${h.x > 64 ? 'rev' : ''} ${h.done ? 'done' : ''} ${h.urgent ? 'urgent' : ''} ${h.isNew ? 'new' : ''}" data-hot="${h.id}" style="left:${h.x}%;top:${h.y}%" onclick="SIM.ctrl.onHot('${h.id}')"><span class="ring">${h.done ? '✓' : ''}</span><span class="lab">${esc(h.label)}</span></button>`).join('');
+    el.innerHTML = hs.map(h => `<button class="hot ${h.x > 64 ? 'rev' : ''} ${h.done ? 'done' : ''} ${h.urgent ? 'urgent' : ''} ${h.isNew ? 'new' : ''}" data-hot="${h.id}" style="left:${h.x}%;top:${h.y}%" onclick="SIM.tapHot('${h.id}')"><span class="ring">${h.done ? '✓' : ''}</span><span class="lab">${esc(h.label)}</span></button>`).join('');
+  },
+  /* 완료 대기(0.7초) 또는 결과 모달이 뜬 뒤에는 핫스팟 재클릭을 무시한다 (결과 모달 위 대화창 겹침 방지) */
+  tapHot(id) {
+    const c = this.ctrl;
+    if (!c) return;
+    if (c._fin) return;
+    if (document.querySelector('#simModal .modal')) return;
+    c.onHot(id);
   },
 
   /* ---------- dialog ---------- */
@@ -275,6 +283,9 @@ const SIM = {
 
   result(o) {
     Snd.fanfare();
+    /* 결과 모달을 열기 전에 혹시 열린 대화창을 닫아 겹침을 막는다 */
+    const talkHost = document.getElementById('simTalk'); if (talkHost) talkHost.innerHTML = '';
+    if (typeof TALK !== 'undefined') { TALK.def = null; TALK.done = false; }
     let sc = null;
     try { sc = this.ctrl && this.ctrl.hud ? this.ctrl.hud(this.s) : null; } catch (e) { sc = null; }
     const rec = {
@@ -306,6 +317,7 @@ const TALK = {
   def: null, step: 0, hist: [], done: false,
 
   start(def) {
+    if (document.querySelector('#simModal .modal')) return;
     this.def = def; this.step = 0; this.hist = []; this.done = false;
     this.render(); Snd.pop();
   },

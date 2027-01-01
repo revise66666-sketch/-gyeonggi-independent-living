@@ -204,7 +204,7 @@ window.L02_DATA = {
         stage: 3, cardTitle: '🪪 안전 카드',
         steps: [
           { id: 'name', kind: 'field', icon: '👤', label: '이름 칸 확인', value: '서준', doneMsg: '이름 확인 ✓' },
-          { id: 'call', kind: 'field', icon: '📞', label: '보호자 연락처 칸 확인', value: '010-2208-••••', doneMsg: '보호자 연락처 확인 ✓' },
+          { id: 'call', kind: 'field', icon: '📞', label: '보호자 연락처 칸 확인', value: '010-0000-••••', doneMsg: '보호자 연락처 확인 ✓' },
           { id: 'med', kind: 'field', icon: '💊', label: '복용 약 칸 확인', value: '천식 흡입기', doneMsg: '복용 약 정보 확인 ✓' },
         ],
       },

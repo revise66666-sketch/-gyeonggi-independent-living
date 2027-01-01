@@ -209,7 +209,7 @@
     <div class="hero-in">
       <span class="pill">🏫 경기온라인학교</span>
       <h1 id="courseTitle">내일을 여는 독립생활 준비, <em>실천편</em></h1>
-      <p class="sub">1~12차시 생활 시뮬레이션 · 내 번호를 한 번만 고르면 결과가 선생님 시트에 <b>자동으로 저장</b>돼요</p>
+      <p class="sub" id="heroSub">1~12차시 생활 시뮬레이션 · 내 번호를 한 번만 고르면 결과가 이 기기에 <b>저장</b>돼요 (선생님 시트 연결 전)</p>
 
       <div class="who" id="who">
         <div class="who-head">
@@ -223,9 +223,9 @@
 
   <section class="grid" id="grid" aria-label="12차시 목록"></section>
 
-  <p class="foot">
-    차시를 열고 <b>📊 내 결과 카드</b>를 누르면 선생님 시트에 <b>자동으로 저장</b>돼요.<br>
-    저장된 차시는 위 카드에 <b>✅ 제출 완료</b> 로 표시돼요.
+  <p class="foot" id="saveFoot">
+    차시를 열고 <b>📊 내 결과 카드</b>를 누르면 이 기기에 <b>저장</b>돼요 (선생님 시트 연결 전).<br>
+    저장된 차시는 위 카드에 <b>💾 기기에만 저장</b> 으로 표시돼요.
   </p>
 </main>
 
@@ -237,6 +237,25 @@
      ▼▼ 1. 명단 — 현황판 시트 A5:A19(1번~15번)를 이름으로 바꿨다면 여기도 똑같이 바꾸세요 ▼▼
      ========================================================================== */
   var ROSTER = ['1번','2번','3번','4번','5번','6번','7번','8번','9번','10번','11번','12번','13번','14번','15번'];
+
+  /* 시트 자동 저장(Apps Script /exec) 연결 상태 — 주소가 비어 있으면 '이 기기에 저장' 문구로 안내한다.
+     pack_site.py --endpoint 로 배포할 때 window.AUTOSAVE_ENDPOINT 가 주입되면 시트 자동 저장 문구로 바뀐다. */
+  var SHEET_ENDPOINT = '';
+  function sheetConnected() {
+    var v = (typeof window.AUTOSAVE_ENDPOINT !== 'undefined' && window.AUTOSAVE_ENDPOINT != null)
+      ? window.AUTOSAVE_ENDPOINT : SHEET_ENDPOINT;
+    return String(v || '').trim() !== '';
+  }
+  function paintSaveCopy() {
+    var on = sheetConnected();
+    var subEl = $('heroSub'), footEl = $('saveFoot');
+    if (subEl) subEl.innerHTML = on
+      ? '1~12차시 생활 시뮬레이션 · 내 번호를 한 번만 고르면 결과가 선생님 시트에 <b>자동으로 저장</b>돼요'
+      : '1~12차시 생활 시뮬레이션 · 내 번호를 한 번만 고르면 결과가 이 기기에 <b>저장</b>돼요 (선생님 시트 연결 전)';
+    if (footEl) footEl.innerHTML = on
+      ? '차시를 열고 <b>📊 내 결과 카드</b>를 누르면 선생님 시트에 <b>자동으로 저장</b>돼요.<br>저장된 차시는 위 카드에 <b>✅ 제출 완료</b> 로 표시돼요.'
+      : '차시를 열고 <b>📊 내 결과 카드</b>를 누르면 이 기기에 <b>저장</b>돼요 (선생님 시트 연결 전).<br>저장된 차시는 위 카드에 <b>💾 기기에만 저장</b> 으로 표시돼요.';
+  }
 
   /* ==========================================================================
      2. 12차시 목록 — 링크는 이 파일과 같은 위치의 lesson-01 ~ lesson-12 폴더
@@ -436,6 +455,7 @@
   /* -------------------------------------------------------------------- 시작 */
   buildCards();
   buildPicker();
+  paintSaveCopy();
   lsSet(K_ROSTER, JSON.stringify(ROSTER));   // 차시 안의 번호 고르기 창도 같은 명단을 쓴다
   sync();
 
