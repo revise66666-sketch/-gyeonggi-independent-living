@@ -29,9 +29,9 @@ const F03 = {
     ],
   },
   items: {
-    'f03-memo': { icon: '📝', name: '전화 예약 메모' },
-    'f03-cost': { icon: '📋', name: '급여·비급여 안내문' },
-    'f03-receipt': { icon: '🧾', name: '진료비 영수증' },
+    'f03-memo': { icon: '📝', name: '전화 예약 메모', cap: '예약 메모' },
+    'f03-cost': { icon: '📋', name: '급여·비급여 안내문', cap: '진료 안내' },
+    'f03-receipt': { icon: '🧾', name: '진료비 영수증', cap: '영수증' },
   },
   actors: [
     { id: 'desk', name: '접수 직원', pic: 'desk' },

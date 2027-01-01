@@ -232,6 +232,30 @@
     outline: 3px solid var(--orange); outline-offset: 2px;
   }
   .teacher-badge { color: var(--orange-d); background: var(--orange-s); border-color: #FDE1C4; }
+  /* ---------- 칠판 시범 모드 (선생님 모드) ---------- */
+  .chalk-panel {
+    margin-top: 16px; padding: 16px 18px 18px; border-radius: 20px; scroll-margin-top: 78px;
+    background: linear-gradient(180deg, #1F2937 0%, #111827 100%); color: #fff;
+    border: 1px solid rgba(255,255,255,.14); box-shadow: 0 14px 34px rgba(15,23,42,.24);
+  }
+  .chalk-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .chalk-title { margin: 0; font-size: 17px; font-weight: 800; letter-spacing: -.03em; }
+  .chalk-badge { display: inline-flex; align-items: center; padding: 3px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 800; color: #86EFAC; background: rgba(134,239,172,.14); border: 1px solid rgba(134,239,172,.36); }
+  .chalk-sub { margin: 7px 0 0; font-size: 12.5px; line-height: 1.55; font-weight: 600; color: #CBD5E1; }
+  .chalk-grid { margin-top: 12px; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; }
+  .chalk-item {
+    display: flex; flex-direction: column; gap: 2px; min-width: 0; min-height: 66px; padding: 10px 11px;
+    border-radius: 14px; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.16);
+    color: #fff; text-decoration: none; transition: background .15s ease, border-color .15s ease, transform .12s ease;
+  }
+  .chalk-item:hover { background: rgba(255,255,255,.17); border-color: rgba(255,255,255,.36); transform: translateY(-1px); }
+  .chalk-item:active { transform: scale(.98); }
+  .chalk-item:focus-visible { outline: 3px solid #FDBA74; outline-offset: 2px; }
+  .chalk-item .cno { font-size: 11px; font-weight: 800; color: #FDBA74; letter-spacing: 0; }
+  .chalk-item b { font-size: 13px; font-weight: 800; line-height: 1.3; letter-spacing: -.03em; }
+  .chalk-item span { margin-top: 2px; font-size: 11px; font-weight: 700; color: #93C5FD; }
+  @media (max-width: 900px) { .chalk-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  @media (max-width: 560px) { .chalk-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
   .teacher-hero .hero-main { padding: 26px 10px 24px 30px; }
   .teacher-lead { margin: 10px 0 0; font-size: 14px; line-height: 1.55; font-weight: 600; color: var(--sub); }
   .tcard .lst { color: var(--orange-d); }
@@ -561,11 +585,21 @@
         <div class="hero-cta">
           <button type="button" class="cta-main" id="btnSheetJump">📊 구글 시트 현황판 바로 보기</button>
           <button type="button" class="cta-sub" id="btnAllLessons">🔓 전체 12차시 자유 열기</button>
+          <button type="button" class="cta-sub" id="btnChalkDemo">🖥️ 칠판 시범 모드</button>
         </div>
       </div>
       <div class="hero-art" aria-hidden="true">
         <img src="./lesson-01/img/cover.jpg" alt="">
       </div>
+    </section>
+
+    <section class="chalk-panel" id="chalkDemo" aria-labelledby="chalkH">
+      <div class="chalk-head">
+        <h2 class="chalk-title" id="chalkH">🖥️ 칠판 시범 모드</h2>
+        <span class="chalk-badge">기록 안 남음</span>
+      </div>
+      <p class="chalk-sub">학생 번호·구글 시트 기록을 전혀 건드리지 않고, 아무 차시나 새 탭에 크게 띄워 시연해요. 차시를 누르면 칠판 시범 모드(<b>?demo=1</b>)로 열려요.</p>
+      <div class="chalk-grid" id="chalkGrid"></div>
     </section>
 
     <div class="ttabs" role="tablist" aria-label="선생님 진단 대시보드 탭">
@@ -1054,6 +1088,18 @@
 
   /* ---------------------------- 선생님 모드 화면 (3탭 진단 대시보드) ---------------------------- */
   function teacherLessonHref(n) { return lessonHref(n, TEACHER_NAME); }
+  function lessonDemoHref(n) { return './lesson-' + pad2(n) + '/index.html?demo=1'; }
+  function renderChalkGrid() {
+    var grid = $('chalkGrid');
+    if (!grid || grid.getAttribute('data-built') === '1') return;
+    grid.innerHTML = LESSONS.map(function (L) {
+      return '<a class="chalk-item" href="' + esc(lessonDemoHref(L.n)) + '" target="_blank" rel="noopener" data-demo-lesson="' + L.n + '" aria-label="' + esc(L.n + '차시 ' + L.title + ' 칠판 시범 모드로 열기') + '">' +
+        '<span class="cno">' + pad2(L.n) + '차시</span>' +
+        '<b>' + esc(L.title) + '</b>' +
+        '<span>▶ 시범 열기</span></a>';
+    }).join('');
+    grid.setAttribute('data-built', '1');
+  }
 
   /* 진단 데이터 — 구글 시트 action=summary(v2.0) → 없으면 이 기기 기록으로 같은 모양을 만들어 보여 준다 */
   var diag = { data: null, source: 'none', loading: false, loaded: false, student: '', cell: null, seq: 0 };
@@ -1496,6 +1542,7 @@
   }
 
   function renderTeacher() {
+    renderChalkGrid();
     var grid = $('teacherLessonGrid');
     if (grid && grid.getAttribute('data-built') !== '1') {
       grid.innerHTML = LESSONS.map(function (L) {
@@ -1552,6 +1599,12 @@
     setTeacherTab(3);
     var el = $('teacherAll');
     if (el && el.scrollIntoView) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+  var btnChalk = $('btnChalkDemo');
+  if (btnChalk) btnChalk.addEventListener('click', function () {
+    var el = $('chalkDemo');
+    if (el && el.scrollIntoView) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (el) { try { el.focus({ preventScroll: true }); } catch (e) {} }
   });
   (function () {
     for (var ti2 = 1; ti2 <= 3; ti2++) {

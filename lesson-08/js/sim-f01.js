@@ -28,10 +28,10 @@ const F01 = {
   init(s) { s.avatar = 'img/av-girl.jpg'; s.whoName = '지원이의 지금 표정'; s.face = '🙂'; s.faceLabel = '서류 선반을 보는 중'; s.faceLine = '“오늘 완료 서류를 정리해야 해. 어디에 두지?”'; s.tone = 'calm'; },
 
   clues: [
-    { id: 'chart', icon: '📋', name: '서류 선반 배치표', hot: { x: 50, y: 22, label: '서류 선반 배치표' },
+    { id: 'chart', icon: '📋', name: '서류 선반 배치표', hot: { x: 61, y: 22, label: '서류 선반 배치표' },
       view: { kind: 'real', src: 'img/f01-c1.jpg', title: '서류 선반 배치표', cap: '1번 칸은 작업 중(노란 라벨), 2번 칸은 완료(초록 라벨), 3번 칸은 라벨 없는 빈 칸이에요.',
         rows: [['1번 칸', '작업 중 서류 · 노란 라벨'], ['2번 칸', '완료 서류 · 초록 라벨'], ['3번 칸', '라벨 없는 빈 칸']] } },
-    { id: 'notice', icon: '🪧', name: '다른 반 사용 중 안내문', hot: { x: 37, y: 20, label: '다른 반 사용 안내문' },
+    { id: 'notice', icon: '🪧', name: '다른 반 사용 중 안내문', hot: { x: 34, y: 20, label: '다른 반 사용 안내문' },
       view: { kind: 'real', src: 'img/f01-c2.jpg', title: '다른 반 사용 중 안내문', cap: '“2번 칸은 오늘 오후 2시까지 3반 수업에서 사용합니다. 2번 칸에는 서류를 넣지 마세요.”',
         rows: [['기간', '오늘 오후 2시까지'], ['2번 칸', '3반 수업에서 사용 중'], ['부탁', '2번 칸에는 서류를 넣지 마세요']] } },
     { id: 'label', icon: '🏷️', name: '라벨 스티커', hot: { x: 31, y: 60, label: '라벨 스티커' },

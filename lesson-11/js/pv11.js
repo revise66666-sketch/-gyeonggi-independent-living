@@ -204,7 +204,7 @@ window.PV11 = {
 
   slidePhone(S, i) {
     const sit = S.sit, ph = sit.phone || {};
-    const c = ph.caller || { name: '실습 담당 선생님', num: '031-123-4567', av: '선', sub: '연락처에 저장된 번호' };
+    const c = ph.caller || { name: '실습 담당 선생님', num: '031-712-5620', av: '선', sub: '연락처에 저장된 번호' };
     const time = ph.time || '8:51', batt = ph.batt == null ? 70 : ph.batt;
     const keys = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '*', '0', '#'];
     if (i === 0) {
@@ -217,7 +217,7 @@ window.PV11 = {
       </div>`;
     }
     if (i === 1) {
-      const num = String(sit.act.dial || '0311234567');
+      const num = String(sit.act.dial || '0317125620');
       const hit = {}; num.split('').forEach(d => { hit[d] = true; });
       return `${phStatus(time, batt)}<div class="callscr dialer pv-dialer">
         <div class="cs-top" style="padding-top:3%"><b class="cs-name">전화 걸기</b><span class="cs-num">${esc(c.name || '')}</span></div>

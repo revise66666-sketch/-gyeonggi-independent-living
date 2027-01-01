@@ -30,10 +30,10 @@ const F01 = {
     ],
   },
   items: {
-    'f01-sms': { icon: '📱', name: '예약 확인 문자' },
-    'f01-floor': { icon: '🗺️', name: '층별 안내도' },
-    'f01-ticket': { icon: '🎫', name: '번호표' },
-    'f01-rx': { icon: '📄', name: '처방전' },
+    'f01-sms': { icon: '📱', name: '예약 확인 문자', cap: '예약 문자' },
+    'f01-floor': { icon: '🗺️', name: '층별 안내도', cap: '안내도' },
+    'f01-ticket': { icon: '🎫', name: '번호표', cap: '번호표' },
+    'f01-rx': { icon: '📄', name: '처방전', cap: '처방전' },
   },
   actors: [
     { id: 'desk', name: '접수 직원', pic: 'desk' },

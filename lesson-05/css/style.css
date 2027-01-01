@@ -883,9 +883,15 @@ body.bd-dragging { cursor: grabbing; }
 }
 .bzoom { margin-left: auto; font-size: 11.5px; font-weight: 800; color: var(--em-d); background: #E3F1FD; border: 1.5px solid #BFDDF4; border-radius: 99px; padding: 5px 10px; min-height: 34px; }
 .bzoom:active { transform: scale(.97); }
+.bag-cap { display: none; }
 @media (max-width: 860px) {
   .hud-bag .bag-t span { display: none; }
-  .hud-bag { overflow: hidden; }
+  .hud-bag { overflow: hidden; flex: 0 0 176px; width: 176px; }
+  /* 모바일: 슬롯을 가로형 2×2로 바꿔 아이콘 옆에 단서 이름(예: 번호표)을 또렷하게 보여 준다 */
+  .bag-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; }
+  .bag-slot { aspect-ratio: auto; min-height: 27px; display: flex; align-items: center; justify-content: center; gap: 4px; padding: 2px 5px; font-size: 14px; }
+  .bag-slot.has { font-size: 14px; justify-content: flex-start; }
+  .bag-cap { display: inline-block; font-style: normal; font-size: 9.5px; font-weight: 800; line-height: 1.1; color: #FFE7A8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
 }
 
 /* ============================================================ BATCH1 · 50:50 분할 + 질문 카드 3D 상황 장면 */

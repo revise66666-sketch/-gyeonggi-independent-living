@@ -397,7 +397,7 @@
   });
 
   /* ================= 스테이지 2 · S05 전화 예약 ================= */
-  const PHONE_NO = '0200000000';
+  const PHONE_NO = '027124820';
   const fmtNo = d => { if (d.length <= 2) return d; if (d.length <= 5) return d.slice(0, 2) + '-' + d.slice(2); return d.slice(0, 2) + '-' + d.slice(2, 5) + '-' + d.slice(5); };
   const CALL_QS = [
     { q: '네, 하늘빛이비인후과입니다. 성함이 어떻게 되세요?', opts: ['김민준입니다', '아무 이름이나요'], wrong: '내 이름을 말해요.' },
@@ -420,7 +420,7 @@
     check(st) {
       const m = MEMO_ORDER.filter(k => st.memo[k]).length;
       return [
-        { t: '☎ 02-000-0000 누르고 통화하기', done: st.phase !== 'dial' },
+        { t: '☎ 02-712-4820 누르고 통화하기', done: st.phase !== 'dial' },
         { t: `접수 직원 질문에 알맞게 말하기 (${Math.min(st.q, 4)}/4)`, done: st.q >= 4 },
         { t: `전화 예약 메모 4칸 적기 (${m}/4)`, done: m === 4 },
       ];
@@ -429,7 +429,7 @@
       if (st.phase === 'dial') {
         const shown = st.dial ? fmtNo(st.dial) : '<span class="ph">번호를 눌러요</span>';
         return `<div class="xp-phone call-ph">
-          <div class="cl-note">☎ 하늘빛이비인후과 <b>02-000-0000</b></div>
+          <div class="cl-note">☎ 하늘빛이비인후과 <b>02-712-4820</b></div>
           <div class="cl-num">${shown}</div>
           ${XPU.padHtml('pad')}
           <div class="cl-actions">
@@ -440,7 +440,7 @@
       }
       if (st.phase === 'connecting') {
         return `<div class="xp-phone call-ph dark">
-          <div class="cl-conn"><div class="cl-ring">📞</div><b>연결 중…</b><small>하늘빛이비인후과 · 02-000-0000</small></div>
+          <div class="cl-conn"><div class="cl-ring">📞</div><b>연결 중…</b><small>하늘빛이비인후과 · 02-712-4820</small></div>
         </div>`;
       }
       if (st.phase === 'talk') {
@@ -475,7 +475,7 @@
       const orderIdx = MEMO_ORDER.indexOf(st.blank);
       return `<div class="memo-paper">
         <div class="memo-h">전화 예약 메모</div>
-        <div class="memo-sub">☎ 02-000-0000 · 하늘빛이비인후과의원</div>
+        <div class="memo-sub">☎ 02-712-4820 · 하늘빛이비인후과의원</div>
         <div class="memo-row"><span>병원</span><b>하늘빛이비인후과의원</b></div>
         <div class="memo-row"><span>날짜</span><b>12월 30일 (수)</b></div>
         <div class="memo-row"><span>과·의사</span><b>이비인후과 김하늘 원장</b></div>
@@ -496,7 +496,7 @@
       }
       if (ev === 'back') { if (st.dial) { st.dial = st.dial.slice(0, -1); if (window.Snd) Snd.key(); } return; }
       if (ev === 'call') {
-        if (st.dial !== PHONE_NO) { XP.err('번호가 달라요. 하늘빛이비인후과는 02-000-0000이에요.'); return; }
+        if (st.dial !== PHONE_NO) { XP.err('번호가 달라요. 하늘빛이비인후과는 02-712-4820이에요.'); return; }
         st.phase = 'connecting';
         if (window.Snd) Snd.ring();
         XP.ok('통화를 거는 중…');
@@ -586,7 +586,7 @@
           <p>예약번호 ${b('no')}</p>
           <p>· 내원 시 ${b('id')}을 꼭 지참해 주세요.</p>
           <p>· ${b('ten')}해 주세요.</p>
-          <p class="sms-dim">· 변경·취소: 02-000-0000</p>
+          <p class="sms-dim">· 변경·취소: 02-712-4820</p>
         </div>
         <div class="sms-foot"><button data-hit="xfoot" onclick="XP.hit('xfoot')">학습용 예시 문자 · 실제 예약 문자가 아닙니다</button></div>
       </div>`;

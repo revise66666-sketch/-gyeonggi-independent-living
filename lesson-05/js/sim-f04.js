@@ -29,10 +29,10 @@ const F04 = {
     ],
   },
   items: {
-    'f04-sms': { icon: '📱', name: '예약 확인 문자' },
-    'f04-form': { icon: '📝', name: '진료 문진표' },
-    'f04-rx': { icon: '📄', name: '처방전' },
-    'f04-detail': { icon: '🧾', name: '진료비 세부내역서' },
+    'f04-sms': { icon: '📱', name: '예약 확인 문자', cap: '예약 문자' },
+    'f04-form': { icon: '📝', name: '진료 문진표', cap: '문진표' },
+    'f04-rx': { icon: '📄', name: '처방전', cap: '처방전' },
+    'f04-detail': { icon: '🧾', name: '진료비 세부내역서', cap: '세부내역' },
   },
   actors: [
     { id: 'desk', name: '접수 직원', pic: 'desk' },

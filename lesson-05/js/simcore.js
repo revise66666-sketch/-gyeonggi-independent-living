@@ -217,7 +217,7 @@ const SIM = {
       let slots = '';
       for (let i = 0; i < 4; i++) {
         const it = bag[i];
-        slots += it ? `<button class="bag-slot has ${it.pop ? 'pop' : ''}" onclick="SIM.bag(${i})" aria-label="${esc(it.name)}">${it.icon}</button>` : `<span class="bag-slot">·</span>`;
+        slots += it ? `<button class="bag-slot has ${it.pop ? 'pop' : ''}" onclick="SIM.bag(${i})" aria-label="${esc(it.name)}" title="${esc(it.name)}">${it.icon}<i class="bag-cap">${esc(it.cap || it.name)}</i></button>` : `<span class="bag-slot">·</span>`;
       }
       b.innerHTML = `<div class="bag-t">🎒 단서 가방 <span>${bag.length}/4 · 눌러서 크게 보기</span></div><div class="bag-grid">${slots}</div>`;
       bag.forEach(it => { delete it.pop; });
@@ -266,7 +266,7 @@ const SIM = {
   giveItem(id) {
     const c = this.ctrl, s = this.s;
     const def = c.items && c.items[id]; if (!def) return;
-    if (!s.bag.some(b => b.id === id)) { s.bag.push({ id: id, icon: def.icon, name: def.name, pop: true }); Snd.pop(); }
+    if (!s.bag.some(b => b.id === id)) { s.bag.push({ id: id, icon: def.icon, name: def.name, cap: def.cap || def.name, pop: true }); Snd.pop(); }
     this.refresh();
     document.getElementById('simModal').innerHTML = ITEMVIEW.modal({ id: id, icon: def.icon, name: def.name }, 'SIM.closeModal()');
     if (c.onClue) c.onClue(id);

@@ -133,7 +133,7 @@ const F01 = {
     } else if (id === 'phone') {
       const first = !s.hots.phone; s.hots.phone = true;
       if (first) this.upd();
-      SIM.dlg({ face: '📞', who: '울리는 스마트폰', text: '화면에 <b>복지관 담당자</b>, 저장된 번호 <b>031-222-3456</b>이 보여요. 오른쪽 전화에서 초록색 <b>받기</b>를 눌러요.', buttons: [{ t: '알겠어요', pri: true, fn: () => this.upd() }] });
+      SIM.dlg({ face: '📞', who: '울리는 스마트폰', text: '화면에 <b>복지관 담당자</b>, 저장된 번호 <b>031-712-3480</b>이 보여요. 오른쪽 전화에서 초록색 <b>받기</b>를 눌러요.', buttons: [{ t: '알겠어요', pri: true, fn: () => this.upd() }] });
     } else if (id === 'staff') {
       const first = !s.hots.staff; s.hots.staff = true;
       SIM.dlg({ face: 'img/p-f01-staff.jpg', who: '복지관 담당자', text: first ? '어서 오세요! 요리교실 일정이 바뀌어서 전화드렸어요. 휴대전화로 받아서 메모해 보세요.' : '통화 중에는 오른쪽 전화 아래에 나오는 말할 문장을 누르고, 🔊 스피커와 📝 메모도 눌러요.', buttons: [{ t: '알겠어요', pri: true, fn: () => this.upd() }] });
@@ -144,7 +144,7 @@ const F01 = {
   },
 
   /* ---------- phone ---------- */
-  caller() { return { name: '복지관 담당자', num: '031-222-3456', sub: '저장된 연락처', av: '복', hue: 205, photo: 'img/p-f01-staff.jpg' }; },
+  caller() { return { name: '복지관 담당자', num: '031-712-3480', sub: '저장된 연락처', av: '복', hue: 205, photo: 'img/p-f01-staff.jpg' }; },
   phoneHtml() {
     const s = SIM.s, c = this.caller();
     const st = { time: s.clock, batt: s.batt };

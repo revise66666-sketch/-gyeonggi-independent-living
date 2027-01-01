@@ -258,14 +258,14 @@
   /* ================= 스테이지 6 · S16 E-Gen 검색 + 편의점 ================= */
   const EGEN = {
     er: [
-      { id: 'mapo', name: '마포24시응급의료센터', tag: '진료 중', open: true, line: '응급실 운영 · 24시간', addr: '서울 마포구 마포대로 00', tel: '02-000-2222', kind: 'er' },
+      { id: 'mapo', name: '마포24시응급의료센터', tag: '진료 중', open: true, line: '응급실 운영 · 24시간', addr: '서울 마포구 마포대로 00', tel: '02-712-4822', kind: 'er' },
     ],
     night: [
-      { id: 'haneul', name: '하늘빛내과의원', tag: '진료 중', open: true, line: '야간진료 · 오늘 24:00까지', addr: '서울 마포구 월드컵로 00', tel: '02-000-1111', kind: 'night', ok: true },
-      { id: 'hapjeong', name: '합정소아과의원', tag: '진료 종료', open: false, line: '진료 종료 · 내일 09:00 시작', addr: '서울 마포구 양화로 00', tel: '02-000-4444', kind: 'night' },
+      { id: 'haneul', name: '하늘빛내과의원', tag: '진료 중', open: true, line: '야간진료 · 오늘 24:00까지', addr: '서울 마포구 월드컵로 00', tel: '02-712-4821', kind: 'night', ok: true },
+      { id: 'hapjeong', name: '합정소아과의원', tag: '진료 종료', open: false, line: '진료 종료 · 내일 09:00 시작', addr: '서울 마포구 양화로 00', tel: '02-712-4823', kind: 'night' },
     ],
     pharm: [
-      { id: 'yeonnam', name: '연남약국', tag: '진료 중', open: true, line: '공공심야약국 · 오늘 24:00까지', addr: '서울 마포구 동교로 00', tel: '02-000-3333', kind: 'pharm' },
+      { id: 'yeonnam', name: '연남약국', tag: '진료 중', open: true, line: '공공심야약국 · 오늘 24:00까지', addr: '서울 마포구 동교로 00', tel: '02-712-4824', kind: 'pharm' },
     ],
   };
   const CVS = [
@@ -399,7 +399,7 @@
   const EG_INFO = [
     { id: 'time',  icon: '⏰', label: '진료 시간',   val: '오늘 24:00까지 (진료 중)', ok: true },
     { id: 'place', icon: '📍', label: '위치',        val: '서울 마포구 월드컵로 00', ok: true },
-    { id: 'tel',   icon: '☎️', label: '전화번호',    val: '02-000-1111', ok: true },
+    { id: 'tel',   icon: '☎️', label: '전화번호',    val: '02-712-4821', ok: true },
     { id: 'er',    icon: '🚑', label: '응급실 운영', val: '안 함', ok: true },
     { id: 'park',  icon: '🅿️', label: '주차 요금',   val: '30분 무료' },
     { id: 'menu',  icon: '🍽️', label: '병원 식당',   val: '오늘 메뉴 김치찌개' },
@@ -425,7 +425,7 @@
       }).join('');
       const foot = st.called
         ? `<div class="eh-say">📞 "네, 지금 진료 중이에요. 밤 12시까지 접수받아요."</div>`
-        : (st.calling ? '<div class="eh-callscr">📞 연결 중… ☎ 02-000-1111</div>'
+        : (st.calling ? '<div class="eh-callscr">📞 연결 중… ☎ 02-712-4821</div>'
           : `<button class="xbig eh-call ${n === 4 ? 'ready' : ''}" data-hit="call" onclick="XP.hit('call')">📞 전화로 한 번 더 확인하기</button>`);
       return `<div class="egen ei-card">
           <div class="egen-top"><small>응급의료포털 · E-Gen · 야간진료 병원</small><b>하늘빛내과의원</b></div>

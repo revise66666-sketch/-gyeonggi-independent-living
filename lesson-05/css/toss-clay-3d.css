@@ -35,7 +35,8 @@
   --ui-paper: #FFFFFF;
   --ui-paper-soft: #FBFCFE;
   --ui-cream: #F7F4EE;
-  --ui-line: #E5E8EB;
+  --ui-line: #E5E7EB;
+  --ui-paper-warm: #FFFBF5;
   --ui-line-2: #EEF1F4;
   --ui-ink: #191F28;
   --ui-ink-2: #4E5968;
@@ -67,9 +68,9 @@
   --ui-shadow-cta: inset 0 1px 0 rgba(255, 255, 255, .30), 0 2px 0 rgba(15, 23, 42, .10), 0 10px 20px -8px rgba(15, 23, 42, .32);
 
   /* 모서리 */
-  --ui-r-xl: 26px;
-  --ui-r-lg: 22px;
-  --ui-r-md: 16px;
+  --ui-r-xl: 24px;
+  --ui-r-lg: 20px;
+  --ui-r-md: 14px;
   --ui-r-sm: 12px;
 
   /* 핀 (몸 그림·핫스팟) — 8~10px 점 + 소프트 halo */
@@ -509,11 +510,11 @@
   .sv-dock .bd-ico { width: 46px; height: 46px; border-radius: 15px; font-size: 24px; }
   .sv-dock .bd-ht b { font-size: 18.5px; }
   .sv-dock .bd-ht small { font-size: 13px; }
-  .sv-dock .bdo { min-height: 52px; padding: 11px 13px; font-size: 15px; border-radius: 15px; }
+  .sv-dock .bdo { min-height: 52px; padding: 11px 13px; font-size: 15px; border-radius: 14px; }
   .sv-dock .bdo .bdo-n { font-size: 17px; }
   .sv-dock .bd-care { padding: 10px 11px; font-size: 14.5px; border-radius: 14px; }
   .sv-dock .bd-care .bx { width: 24px; height: 24px; }
-  .sv-dock .bd-go { min-height: 54px; font-size: 16.5px; border-radius: 16px; }
+  .sv-dock .bd-go { min-height: 54px; font-size: 16.5px; border-radius: 14px; }
   .sv-dock .bd-msg { font-size: 13.5px; padding: 10px 12px; border-radius: 13px; }
   .sv-dock .bd-lock-ico { width: 76px; height: 76px; border-radius: 24px; font-size: 38px; }
   .sv-dock .bd-lock b { font-size: 20px; }
@@ -604,7 +605,7 @@
   .sv-opts:has(> .s2-card) { justify-content: flex-start; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
   .sv-opts > .s2-card {
     flex: 1 0 auto; min-height: 0;
-    padding: 18px 20px 16px; gap: 12px; border-radius: 22px;
+    padding: 18px 20px 16px; gap: 12px; border-radius: 20px;
     border: 1.5px solid var(--ui-line);
     background: var(--ui-paper);
     box-shadow: var(--ui-sheen), var(--ui-shadow-1);
@@ -742,7 +743,7 @@
 @media (max-width: 860px) {
   :root { --ui-pin: 9px; }
   .st-card, .sim-card, .li, .st-intro, .s2-card, .bd, .bd-lock, .q-card,
-  .xp[data-xp], .xp.xp-lock {
+  .xp[data-xp], .xp.xp-lock { border-radius: 20px;
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, .9), 0 1px 2px rgba(25, 31, 40, .05), 0 8px 18px -10px rgba(25, 31, 40, .14);
   }
   .sv-note { font-size: 11px; padding: 6px 12px; }
@@ -751,12 +752,13 @@
   .sv-dock .bd-go { min-height: 50px; }
   .hot .lab { font-size: 11px; padding: 3px 8px; }
   .bm-pill { padding: 5px 4px 6px; }
+  /* 좁은 화면에서 몸 그림 핀(목·입)이 서로 가리지 않게 클릭 영역만 18px로 */
+  .sv-board .xp:is([data-xp="S01"], [data-xp="S02"], [data-xp="S03"]) .bm-anchor { width: 18px; height: 18px; }
 }
 @media (max-width: 420px) {
-  .opt { border-radius: 18px; }
-  .s2-card, .q-card { border-radius: 18px; }
+  .opt, .s2-card, .q-card { border-radius: 20px; }
   .btn { border-radius: 14px; }
-  .sv-top .back, .icon-btn { border-radius: 12px; }
+  .sv-top .back, .icon-btn { border-radius: 14px; }
 }
 
 /* ==========================================================================
@@ -785,3 +787,85 @@
    미니 아이콘은 mini-icons.json 의 라벨→이모지 표를 렌더 단계에서 접두로 붙인다.
    3~5단계 연결형 확장 설계는 multistep-plan.md 참고.
    ========================================================================== */
+
+/* ==========================================================================
+   09. UX 폴리시 — 3층 깊이감 · 화이트 글래스 · 숫자 규격 (2027-01-01 승인 기준서)
+   --------------------------------------------------------------------------
+   · 깊이  : 장식 배경(홈 히어로 · 스테이지 배너 · 시뮬 헤더 커버)만 살짝 아웃포커스(2.5~3px).
+             학생이 직접 보고 누르는 장면 사진·물건·그림(.world, .sbd-scene, .shop,
+             .bm-fig, .hot, .q-scene, .st-thumb 등)은 절대 흐리지 않는다.
+   · 글래스: 배경·장면 위에 떠 있는 UI는 반투명 화이트(rgba(255,255,255,.88)) + blur(14px).
+   · 규격  : 카드 20px · 버튼 14px · 간격 12/16px · 3단 그림자 + 상단 1px 하이라이트.
+   ========================================================================== */
+
+/* 09-1. 장식 배경만 아웃포커스 */
+.hero-img { filter: blur(2.5px) saturate(1.06); transform: scale(1.035); }
+.st-hero, .si-hero { position: relative; overflow: hidden; }
+.st-hero::before, .si-hero::before {
+  content: ''; position: absolute; inset: -8px; z-index: 0;
+  background-image: inherit; background-size: cover; background-position: center;
+  filter: blur(3px) saturate(1.05); pointer-events: none;
+}
+.st-hero::after { z-index: 1; }
+.si-hero-sh { z-index: 1; }
+.st-hero-in, .si-hero-tx { z-index: 2; }
+
+/* 09-2. 화이트 글래스 — 장면·배경 위에 떠 있는 UI */
+.sv-note, .sv-top .back, .icon-btn {
+  background-color: rgba(255,255,255,.88);
+  -webkit-backdrop-filter: blur(14px) saturate(1.1);
+  backdrop-filter: blur(14px) saturate(1.1);
+  border-color: #E5E7EB;
+}
+.sbtn, .hud-mission, .hud-vit, .hud-bag, .dlg, .push, .cut-tag, .face-chip,
+.hot .lab, .hz-lab, .sbd-spotwrap .lab, .spt-lab, .dock-note, .hs-dock {
+  -webkit-backdrop-filter: blur(14px) saturate(1.12);
+  backdrop-filter: blur(14px) saturate(1.12);
+}
+
+/* 09-3. 태블릿 가로(861~1180px) — 시뮬 HUD 미션 카드가 좁은 왼쪽 칸에서 찌그러지지 않게 */
+@media (min-width: 861px) and (max-width: 1180px) {
+  .hud-row { flex-wrap: wrap; row-gap: 6px; }
+  .hud-mission { flex: 1 1 100%; }
+  .hud-goals { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hud-vit { flex: 1 1 auto; width: auto; min-width: 0; }
+  .hud-bag { flex: 0 0 176px; width: 176px; }
+  .hud-bag .bag-t span { display: none; }
+  /* 태블릿 가로에서는 무대가 좁아져 핫스팟 이름표가 서로 겹치기 쉬움 → 이름표·점을 살짝 작게 */
+  .hot { gap: 4px; }
+  .hot .ring { width: 24px; height: 24px; }
+  .hot .lab { font-size: 11px; padding: 3px 8px; }
+  /* 05차시 몸 그림 핀: 좁아진 인형에서 목·입 핀이 겹쳐 가리지 않게 클릭 영역만 18px로 */
+  .sv-board .xp:is([data-xp="S01"], [data-xp="S02"], [data-xp="S03"]) .bm-anchor { width: 18px; height: 18px; }
+}
+
+/* 09-3. 태블릿 가로(861~1180px) — 시뮬 HUD 미션 카드가 좁은 왼쪽 칸에서 찌그러지지 않게 */
+@media (min-width: 861px) and (max-width: 1180px) {
+  .hud-row { flex-wrap: wrap; row-gap: 6px; }
+  .hud-mission { flex: 1 1 100%; }
+  .hud-goals { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hud-vit { flex: 1 1 auto; width: auto; min-width: 0; }
+  .hud-bag { flex: 0 0 176px; width: 176px; }
+  .hud-bag .bag-t span { display: none; }
+  /* 태블릿 가로에서는 무대가 좁아져 핫스팟 이름표가 서로 겹치기 쉬움 → 이름표·점을 살짝 작게 */
+  .hot { gap: 4px; }
+  .hot .ring { width: 24px; height: 24px; }
+  .hot .lab { font-size: 11px; padding: 3px 8px; }
+  /* 05차시 몸 그림 핀: 좁아진 인형에서 목·입 핀이 겹쳐 가리지 않게 클릭 영역만 18px로 */
+  .sv-board .xp:is([data-xp="S01"], [data-xp="S02"], [data-xp="S03"]) .bm-anchor { width: 18px; height: 18px; }
+}
+/* 09-4. 단서 가방 머리말이 좁은 칸을 넘어 옆 보드 제목을 가리지 않게(전 폭 공통) */
+.hud-bag { overflow: hidden; }
+.hud-bag .bag-t { min-width: 0; gap: 4px; }
+.hud-bag .bag-t span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+
+/* 09-5. 홈 히어로 음소거 버튼이 히어로 글래스 층(.hero-in)에 가려 안 눌리던 문제 수정 */
+.hero .mute-btn {
+  z-index: 6;
+  background: rgba(15,23,42,.42);
+  border-color: rgba(255,255,255,.36);
+  color: #fff;
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+.hero .mute-btn:hover { background: rgba(15,23,42,.58); }

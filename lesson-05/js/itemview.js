@@ -24,7 +24,7 @@ window.ITEMVIEW = {
     'p-kiosk':   { src: 'img/prop-kiosk.png',         name: '무인 접수기 화면', cap: '예약 확인 → 생년월일 → 접수 완료·번호표' }
   },
   ALIAS: {
-    'f01-sms': 'p-sms', 'f01-floor': 'p-floor', 'f01-rx': 'p-rx',
+    'f01-sms': 'p-sms', 'f01-floor': 'p-floor', 'f01-ticket': 'p-ticket', 'f01-rx': 'p-rx',
     'f02-kiosk': 'p-kiosk', 'f02-guide': 'p-floor', 'f02-rx': 'p-rx',
     'f03-memo': 'p-memo', 'f03-cost': 'p-cost', 'f03-receipt': 'p-receipt',
     'f04-sms': 'p-sms', 'f04-form': 'p-form', 'f04-rx': 'p-rx', 'f04-detail': 'p-detail',

@@ -30,9 +30,9 @@ const F02 = {
     ],
   },
   items: {
-    'f02-kiosk': { icon: '🖥️', name: '무인 접수기 화면' },
-    'f02-guide': { icon: '🗺️', name: '층별 안내도' },
-    'f02-rx': { icon: '📄', name: '처방전' },
+    'f02-kiosk': { icon: '🖥️', name: '무인 접수기 화면', cap: '접수기' },
+    'f02-guide': { icon: '🗺️', name: '층별 안내도', cap: '안내도' },
+    'f02-rx': { icon: '📄', name: '처방전', cap: '처방전' },
   },
   actors: [
     { id: 'desk', name: '접수 직원', pic: 'desk' },

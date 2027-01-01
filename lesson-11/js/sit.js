@@ -461,8 +461,9 @@ const SIT = {
     return v === 'incoming' || v === 'incall' || v === 'connecting' || v === 'ended' || v === 'dial';
   },
   caller() {
-    const ph = this.sit.phone;
-    return ph.caller || { name: '상대', num: '', sub: '', av: '?', hue: 205 };
+    const ph = this.sit.phone, a = this.sit.act || {};
+    /* 발신 전화(연락처·영수증·메모 화면에서 시작)는 상대 정보가 act.caller 에 있다 → 통화 중 '상대'로 보이지 않게 이어받는다 */
+    return ph.caller || a.caller || { name: '상대', num: '', sub: '', av: '?', hue: 205 };
   },
   step1PhoneHtml() {
     const ph = this.sit.phone, c = this.caller();

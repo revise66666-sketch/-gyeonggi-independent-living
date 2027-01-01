@@ -51,8 +51,18 @@
     installed: false, lessonNo: 0, rc: null,
     state: 'idle', detail: '', payload: null,
     sending: false, pending: false, flushing: false,
-    internal: false, nameTimer: null, picker: null, ticker: null
+    internal: false, nameTimer: null, picker: null, ticker: null, demo: false
   };
+
+  /* ----------------------------------------------------- 칠판 시범 모드 (?demo=1)
+     선생님이 교실 TV·칠판에 아무 차시나 크게 띄워 시범을 보여 줄 때 쓴다.
+     · 시트 POST·확인(JSONP) 0건 · 대기열 저장 0건 · 학생 기록 localStorage 쓰기/읽기 0건
+     · 화면 위에 작은 배지 「🖥️ 칠판 시범 모드 (기록 안 남음)」만 띄운다. */
+  function isDemo() {
+    try { return /(?:^|[?&])demo=1(?:&|$)/.test(String(global.location.search || '')); }
+    catch (e) { return false; }
+  }
+  var DEMO = isDemo();
 
   /* ------------------------------------------------------------- 작은 도구 */
   function enc(s) { return encodeURIComponent(String(s == null ? '' : s)); }
@@ -61,8 +71,8 @@
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
     });
   }
-  function storeGet(k) { try { return global.localStorage.getItem(k); } catch (e) { return null; } }
-  function storeSet(k, v) { try { global.localStorage.setItem(k, v); return true; } catch (e) { return false; } }
+  function storeGet(k) { if (DEMO) return null; try { return global.localStorage.getItem(k); } catch (e) { return null; } }
+  function storeSet(k, v) { if (DEMO) return false; try { global.localStorage.setItem(k, v); return true; } catch (e) { return false; } }
   function readJSON(k, def) {
     var raw = storeGet(k);
     if (raw == null || raw === '') return def;
@@ -211,6 +221,7 @@
   /* ----------------------------------------------------------- 전송 + 확인 */
   // 1) POST  : mode:'no-cors' + text/plain → CORS 사전요청 없이 그대로 찌른다. 응답 내용은 읽지 못한다.
   function postRaw(p) {
+    if (DEMO) return Promise.resolve(false);
     if (typeof fetch !== 'function') return Promise.resolve(false);
     var ep = endpoint();
     if (!ep) return Promise.resolve(false);
@@ -235,6 +246,7 @@
   // 2) 확인 : doGet?action=check 를 JSONP <script> 로 불러 "그 줄이 시트에 있는지"를 읽는다.
   function jsonpCheck(p) {
     return new Promise(function (resolve) {
+      if (DEMO) return resolve('error');
       var ep = endpoint();
       if (!ep) return resolve('error');
       var cb = '__autosave_cb_' + Date.now() + '_' + Math.floor(Math.random() * 1e6);
@@ -294,6 +306,7 @@
     return Array.isArray(q) ? q : [];
   }
   function enqueue(p) {
+    if (DEMO) return;
     var q = queueList();
     var sig = sigOf(p), found = false;
     for (var i = 0; i < q.length; i++) {
@@ -303,6 +316,7 @@
     writeJSON(K.queue, q.slice(-30));
   }
   function flush() {
+    if (DEMO) return Promise.resolve(0);
     if (ctx.flushing) return Promise.resolve(0);
     var q = queueList();
     if (!q.length || !endpoint()) return Promise.resolve(0);
@@ -844,6 +858,44 @@
     DIAG.mo = mo;
   }
 
+  /* ------------------------------------------------------ 칠판 시범 모드: 배지와 차단 */
+  function ensureDemoStyle() {
+    if (document.getElementById('asDemoStyle')) return;
+    var css =
+      '#asDemoChip{position:fixed;left:50%;top:calc(8px + env(safe-area-inset-top,0px));transform:translateX(-50%);z-index:9999;' +
+        'display:inline-flex;align-items:center;gap:5px;padding:6px 14px;border-radius:999px;pointer-events:none;' +
+        'background:rgba(15,23,42,.86);color:#fff;border:1px solid rgba(255,255,255,.24);box-shadow:0 6px 18px rgba(15,23,42,.28);' +
+        'font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;' +
+        'font-size:12.5px;font-weight:800;line-height:1.2;letter-spacing:-.02em;white-space:nowrap;' +
+        '-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);}' +
+      '@media (max-width:480px){#asDemoChip{font-size:11px;padding:5px 11px;top:calc(6px + env(safe-area-inset-top,0px));}}';
+    var st = document.createElement('style');
+    st.id = 'asDemoStyle';
+    st.textContent = css;
+    (document.head || document.documentElement).appendChild(st);
+  }
+
+  function mountDemoChip() {
+    if (document.getElementById('asDemoChip')) return;
+    var d = document.createElement('div');
+    d.id = 'asDemoChip';
+    d.setAttribute('role', 'status');
+    d.setAttribute('aria-label', '칠판 시범 모드, 기록이 저장되지 않습니다');
+    d.innerHTML = '<span aria-hidden="true">🖥️</span><span>칠판 시범 모드 (기록 안 남음)</span>';
+    (document.body || document.documentElement).appendChild(d);
+  }
+
+  function demoBoot() {
+    ctx.demo = true;
+    ctx.installed = true;
+    /* 학생 진행률·기록을 읽지도 쓰지도 않게 이 차시의 lsGet/lsSet 을 잠근다(음소거 UX 값은 별도 키로 계속 저장). */
+    try { global.lsGet = function () { return null; }; } catch (e) { /* ignore */ }
+    try { global.lsSet = function () { }; } catch (e) { /* ignore */ }
+    ensureDemoStyle();
+    if (document.body) mountDemoChip();
+    else document.addEventListener('DOMContentLoaded', mountDemoChip);
+  }
+
   /* ------------------------------------------------------------------- 설치 */
   function detectLessonNo() {
     var m = String(global.location.pathname || '').match(/lesson[-_ ]?0?(\d{1,2})/i);
@@ -865,6 +917,7 @@
     ctx.rc = rc;
     ctx.lessonNo = toLessonNo(lessonNo) || detectLessonNo();
     if (!ctx.lessonNo) return false;
+    if (DEMO) { demoBoot(); return true; }
     ctx.installed = true;
     try { diagInit(ctx.lessonNo); diagHook(); } catch (e) { /* 진단은 붙지 않아도 저장은 그대로 */ }
 

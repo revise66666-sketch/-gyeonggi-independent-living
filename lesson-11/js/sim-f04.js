@@ -64,7 +64,7 @@ const F04 = {
     ];
     if (s.ended) {
       goals = [
-        { t: '통화 기록에서 번호 070-4567-8901 차단하기', done: s.blocked },
+        { t: '통화 기록에서 번호 070-7124-8890 차단하기', done: s.blocked },
         { t: '보호자·선생님께 방금 온 전화 내용 알리기', done: s.notified },
         { t: '문자 스팸함을 열어 의심 문자 확인·차단 완료하기', done: !!p.spamBlocked }
       ];
@@ -127,7 +127,7 @@ const F04 = {
     } else if (id === 'phone') {
       const first = !s.hots.phone; s.hots.phone = true;
       if (first) this.upd();
-      SIM.dlg({ face: '📱', who: '스마트폰', text: s.view === 'incoming' ? '저장되지 않은 번호 <b>070-4567-8901</b>이에요. 받아도 개인정보는 절대 말하지 않아요. 아예 거절해도 돼요.' : '오른쪽 전화 화면에서 대처해요.', buttons: [{ t: '알겠어요', pri: true, fn: () => this.upd() }] });
+      SIM.dlg({ face: '📱', who: '스마트폰', text: s.view === 'incoming' ? '저장되지 않은 번호 <b>070-7124-8890</b>이에요. 받아도 개인정보는 절대 말하지 않아요. 아예 거절해도 돼요.' : '오른쪽 전화 화면에서 대처해요.', buttons: [{ t: '알겠어요', pri: true, fn: () => this.upd() }] });
     } else if (id === 'me') {
       const first = !s.hots.me; s.hots.me = true;
       if (first) this.upd();
@@ -135,10 +135,10 @@ const F04 = {
     }
   },
   onStart() {
-    SIM.showPush({ icon: '📞', color: '#EF4444', title: '전화 · 모르는 번호 070-4567-8901', text: '금융감독원 보호팀이라고 해요.', stay: 6500 });
+    SIM.showPush({ icon: '📞', color: '#EF4444', title: '전화 · 모르는 번호 070-7124-8890', text: '금융감독원 보호팀이라고 해요.', stay: 6500 });
   },
 
-  caller() { return { name: '모르는 번호', num: '070-4567-8901', sub: '저장되지 않은 번호', av: '?', hue: 0, bad: true }; },
+  caller() { return { name: '모르는 번호', num: '070-7124-8890', sub: '저장되지 않은 번호', av: '?', hue: 0, bad: true }; },
   phoneHtml() {
     const s = SIM.s, c = this.caller();
     const st = { time: s.clock, batt: s.batt };
@@ -157,7 +157,7 @@ const F04 = {
       return callIncomingHtml(c, Object.assign({ onAccept: 'F04.accept()', onDecline: 'F04.decline()' }, st));
     }
     const extra = s.waiting
-      ? `<div class="cs-wait"><b>📞 수신 대기 · 다른 번호 010-2222-3333</b>지금 통화를 이어가려면 수신 대기를 거절해요<div class="cs-wait-b"><button onclick="F04.waitAccept()">받기</button><button class="danger" onclick="F04.waitDecline()">거절</button></div></div>`
+      ? `<div class="cs-wait"><b>📞 수신 대기 · 다른 번호 010-7124-3390</b>지금 통화를 이어가려면 수신 대기를 거절해요<div class="cs-wait-b"><button onclick="F04.waitAccept()">받기</button><button class="danger" onclick="F04.waitDecline()">거절</button></div></div>`
       : '';
     const next = s.sayDone[1] ? 'end' : 'say';
     const opts = this.SAYS[Math.min(s.sayStep, 1)].map(x => ({ t: x.t }));
@@ -286,7 +286,7 @@ const F04 = {
   sayAsk(who) {
     const face = who === 'mom' ? 'img/p-f04-mom.jpg' : 'img/p-f04-teacher.jpg', name = who === 'mom' ? '엄마' : '선생님';
     SIM.dlg({ face: 'img/p-boy.jpg', who: '나', text: name + '께 어떻게 말할까요?', buttons: [
-      { t: '방금 070-4567-8901에서 금융감독원을 사칭해 전화가 왔어요. 카드 번호와 인증번호를 요구해서 알려 주지 않고 바로 끊었어요.', pri: true, fn: () => this.talkOk(who) },
+      { t: '방금 070-7124-8890에서 금융감독원을 사칭해 전화가 왔어요. 카드 번호와 인증번호를 요구해서 알려 주지 않고 바로 끊었어요.', pri: true, fn: () => this.talkOk(who) },
       { t: '그냥 이상한 전화였어요.', fn: () => this.talkBad(who, '어떤 번호에서, 누구라고 하면서, 무엇을 물어봤는지 말해요.') },
       { t: '비밀번호를 알려 줄 뻔했어요.', fn: () => this.talkBad(who, '무엇을 물어봐서 알려 주지 않았다는 사실까지 정확히 말해요.') }
     ] });
@@ -354,7 +354,7 @@ const F04 = {
         <span class="who"><b>보호자·선생님께 알리기</b><span>방금 온 전화 내용을 그대로 알려요</span></span>
       </div>
       <div class="pa-body">
-        <div class="card hi"><b>보낼 내용</b>방금 070-4567-8901에서 금융감독원을 사칭해 전화가 왔어요. 카드 번호·인증번호·계좌번호를 물어서 알려 주지 않고 바로 끊었고, 번호를 차단했어요.</div>
+        <div class="card hi"><b>보낼 내용</b>방금 070-7124-8890에서 금융감독원을 사칭해 전화가 왔어요. 카드 번호·인증번호·계좌번호를 물어서 알려 주지 않고 바로 끊었고, 번호를 차단했어요.</div>
         <div class="card"><b>받는 사람</b>
           <div style="display:flex;flex-direction:column;gap:5px;margin-top:4px">
             <button class="pa-pbtn ${p.toldMom ? 'ok' : ''}" onclick="F04.talkTo('mom')">${p.toldMom ? '✓ 엄마에게 말했어요' : '👩 엄마에게 말하기'}</button>
@@ -370,21 +370,21 @@ const F04 = {
     let body = '';
     if (tab === 'chat') {
       body = `<div class="card hi"><b>💬 대화</b>엄마·선생님께 방금 온 전화 내용을 메시지로 보냈어요.</div>
-        <div class="file-row"><span class="fi">👩</span><span class="ft"><b>엄마</b><small>방금 070-4567-8901에서 금융감독원을 사칭해…</small></span></div>
-        <div class="file-row"><span class="fi">👩‍🏫</span><span class="ft"><b>선생님</b><small>방금 070-4567-8901에서 금융감독원을 사칭해…</small></span></div>
+        <div class="file-row"><span class="fi">👩</span><span class="ft"><b>엄마</b><small>방금 070-7124-8890에서 금융감독원을 사칭해…</small></span></div>
+        <div class="file-row"><span class="fi">👩‍🏫</span><span class="ft"><b>선생님</b><small>방금 070-7124-8890에서 금융감독원을 사칭해…</small></span></div>
         <div class="pa-t">스팸함에도 의심 문자가 없는지 확인해요.</div>
         <button class="pa-pbtn" onclick="F04.setTab('spam')">🚫 문자 스팸함 열기 →</button>`;
     } else if (p.spamBlocked) {
       body = `<div class="pa-ok">✓ 스팸함에 있던 의심 문자를 차단·신고했어요. 이제 의심 문자가 없어요!</div>
-        <div class="card"><b>차단·신고한 문자</b>070-4567-8901 · [금융감독원] 사칭 문자</div>`;
+        <div class="card"><b>차단·신고한 문자</b>070-7124-8890 · [금융감독원] 사칭 문자</div>`;
     } else if (p.spamOpen) {
       body = `<button class="mini-btn" style="align-self:flex-start" onclick="F04.spamBack()">← 스팸함</button>
-        <div class="card warn"><b>070-4567-8901 · 오늘 오후 6:21</b>[금융감독원] 고객님 명의로 대출이 잘못되어 확인이 필요합니다. 지금 확인하지 않으면 불이익이 있을 수 있어요.<br>http://help-check.example</div>
+        <div class="card warn"><b>070-7124-8890 · 오늘 오후 6:21</b>[금융감독원] 고객님 명의로 대출이 잘못되어 확인이 필요합니다. 지금 확인하지 않으면 불이익이 있을 수 있어요.<br>http://help-check.example</div>
         <div class="pa-s">스팸함에 있던 의심 문자예요. 답장하거나 링크를 누르지 말고 차단·신고해요.</div>
         <button class="pa-pbtn" onclick="F04.blockSpam()">🚫 이 문자 차단하고 신고하기</button>`;
     } else {
       body = `<div class="card hi"><b>🚫 스팸함</b>스팸으로 걸러진 문자가 1통 있어요.</div>
-        <button class="pa-spam-row" onclick="F04.openSpam()"><span>⚠️</span><span><b>070-4567-8901 · 오늘 오후 6:21</b><small>[금융감독원] 고객님 명의로 대출이 잘못되어 확인이 필요합니다…</small></span></button>
+        <button class="pa-spam-row" onclick="F04.openSpam()"><span>⚠️</span><span><b>070-7124-8890 · 오늘 오후 6:21</b><small>[금융감독원] 고객님 명의로 대출이 잘못되어 확인이 필요합니다…</small></span></button>
         <div class="pa-s">문자를 눌러 내용을 확인하고 차단·신고해요.</div>`;
     }
     return phStatus(s.clock, s.batt) + `<div class="ph-head">
@@ -412,7 +412,7 @@ const F04 = {
       s.sayDone[1] ? '카드 번호·인증번호 요구와 계좌번호 재요구를 두 번 모두 단호히 거절했어요'
         : (s.recovered ? '위험할 뻔했지만 바로 끊고 수습했어요' : '받지 않고 거절했어요'),
       s.sayDone[1] ? '돌발! 통화 중 걸려온 다른 전화(수신 대기)를 거절하고 원래 통화를 이어갔어요' : '통화를 정리했어요',
-      s.blocked ? '통화 후: 번호 070-4567-8901을 차단했어요' : '번호 차단은 하지 않았어요',
+      s.blocked ? '통화 후: 번호 070-7124-8890을 차단했어요' : '번호 차단은 하지 않았어요',
       s.notified ? '보호자·선생님께 방금 온 전화 내용을 이야기하고 메시지로 알렸어요' : '보호자·선생님께 알리지 않았어요',
       (s.post && s.post.spamBlocked) ? '문자 스팸함을 열어 금융감독원을 사칭한 의심 문자를 차단·신고했어요' : '문자 스팸함은 확인하지 않았어요',
       n === 0 ? '실수 없이 안전하게 대처했어요!' : `수습 기록: ${s.mistakes.join(' / ')}`

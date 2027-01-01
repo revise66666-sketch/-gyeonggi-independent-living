@@ -17,7 +17,7 @@ const F02 = {
       '안내받은 바뀐 장소를 확인하고 감사 인사 후 끊기'
     ]
   },
-  NUM: '0311234567',
+  NUM: '0317125620',
   SAYS: [
     {
       label: '소속·이름 말하기',
@@ -73,7 +73,7 @@ const F02 = {
     let goals = [
       { t: '🎒 가방에서 담당 선생님 번호 확인하기', done: s.bagChecked },
       { t: '실습 시간표·지연된 버스 확인하기', done: s.hots.board && s.hots.bus },
-      { t: '키패드로 031-123-4567 눌러 전화 걸기', done: s.connected },
+      { t: '키패드로 031-712-5620 눌러 전화 걸기', done: s.connected },
       { t: '소속·이름 말하고 이유와 도착 시각 알리기', done: s.sayDone[0] && s.sayDone[1] },
       { t: '바뀐 장소(3층 작업실) 확인하고 감사 인사 후 종료', done: s.sayDone[2] && s.sayDone[3] && s.ended }
     ];
@@ -138,19 +138,19 @@ const F02 = {
       const first = !s.hots.bag; s.hots.bag = true;
       if (first) {
         s.bagChecked = true;
-        s.bag.push({ icon: '📒', kind: 'contact', name: '실습 담당 선생님 연락처', title: '연락처', img: 'img/c-f02-contact.jpg', rows: [{ ic: '선', name: '실습 담당 선생님', sub: '031-123-4567' }, { ic: '학', name: '학교 행정실', sub: '031-555-0000' }, { ic: '119', name: '긴급 구급', sub: '119' }, { ic: '112', name: '긴급 경찰', sub: '112' }], sub: '실습 담당 선생님 · 031-123-4567', pop: true });
+        s.bag.push({ icon: '📒', kind: 'contact', name: '실습 담당 선생님 연락처', title: '연락처', img: 'img/c-f02-contact.jpg', rows: [{ ic: '선', name: '실습 담당 선생님', sub: '031-712-5620' }, { ic: '학', name: '학교 행정실', sub: '031-712-9010' }, { ic: '119', name: '긴급 구급', sub: '119' }, { ic: '112', name: '긴급 경찰', sub: '112' }], sub: '실습 담당 선생님 · 031-712-5620', pop: true });
         SIM.updHud();
       }
       /* 무대의 가방(연락처 수첩)도 가방 슬롯과 똑같이 실물 확대 모달을 띄운다 */
       SIM.clueOf('contact', () => {
         this.upd();
-        if (first) SIM.flash('가방에서 담당 선생님 번호를 확인했어요: 031-123-4567', 'good');
+        if (first) SIM.flash('가방에서 담당 선생님 번호를 확인했어요: 031-712-5620', 'good');
       });
       if (first) Snd.ok();
     } else if (id === 'phone') {
       const first = !s.hots.phone; s.hots.phone = true;
       if (first) this.upd();
-      SIM.dlg({ face: '📱', who: '내 휴대전화', text: s.bagChecked ? '키패드에 <b>031-123-4567</b>을 누르고 초록색 발신 버튼을 눌러요.' : '먼저 🎒 가방에서 담당 선생님 번호를 확인해요.', buttons: [{ t: '알겠어요', pri: true, fn: () => this.upd() }] });
+      SIM.dlg({ face: '📱', who: '내 휴대전화', text: s.bagChecked ? '키패드에 <b>031-712-5620</b>을 누르고 초록색 발신 버튼을 눌러요.' : '먼저 🎒 가방에서 담당 선생님 번호를 확인해요.', buttons: [{ t: '알겠어요', pri: true, fn: () => this.upd() }] });
     } else if (id === 'bus') {
       const first = !s.hots.bus; s.hots.bus = true;
       if (first) {
@@ -169,7 +169,7 @@ const F02 = {
     SIM.showPush({ icon: '🚌', color: '#F59E0B', title: '버스 지연 안내', text: '버스가 막혀서 15분 늦게 도착해요.', stay: 6500 });
   },
 
-  caller() { return { name: '실습 담당 선생님', num: '031-123-4567', sub: '연락처에 저장된 번호', av: '선', hue: 150, photo: 'img/p-f02-teacher.jpg' }; },
+  caller() { return { name: '실습 담당 선생님', num: '031-712-5620', sub: '연락처에 저장된 번호', av: '선', hue: 150, photo: 'img/p-f02-teacher.jpg' }; },
   phoneHtml() {
     const s = SIM.s, c = this.caller();
     const st = { time: s.connected ? '8:52' : s.clock, batt: s.batt };
@@ -177,7 +177,7 @@ const F02 = {
     if (s.view === 'connecting') return callConnectingHtml(c, Object.assign({ onCancel: 'F02.cancelDial()' }, st));
     if (s.view === 'dial') return callDialerHtml(Object.assign({
       digits: s.digits, onKey: 'F02.key', onDel: 'F02.del()', onCall: 'F02.dialCall()',
-      contact: s.bagChecked ? '실습 담당 선생님 · 031-123-4567' : '', hint: '가방에서 확인한 번호를 눌러 걸어요'
+      contact: s.bagChecked ? '실습 담당 선생님 · 031-712-5620' : '', hint: '가방에서 확인한 번호를 눌러 걸어요'
     }, st));
     const next = s.sayDone[3] ? 'end' : 'say';
     const sy = this.SAYS[Math.min(s.sayStep, 3)];
@@ -209,7 +209,7 @@ const F02 = {
         SIM.flash('앗! 119·112는 긴급 전화예요. 지각 안내는 담당 선생님 번호로 걸어요.', 'bad');
         if (!s.mistakes.some(m => m.indexOf('긴급 번호') >= 0)) { s.mistakes.push('지각 안내에 긴급 번호를 누를 뻔함'); s.safety = Math.max(0, s.safety - 8); }
       } else {
-        SIM.flash('번호가 달라요. 연락처의 031-123-4567을 다시 확인해요.', 'bad');
+        SIM.flash('번호가 달라요. 연락처의 031-712-5620을 다시 확인해요.', 'bad');
       }
       s.digits = ''; this.upd(); return;
     }
@@ -379,8 +379,8 @@ const F02 = {
     const stars = n === 0 ? 3 : n === 1 ? 2 : 1;
     const title = n === 0 ? '한 번에 끝낸 지각 보고 달인' : n === 1 ? '고쳐서 해낸 수습 달인' : '끝까지 해낸 도전자';
     const sum = [
-      '🎒 가방에서 실습 담당 선생님 번호 031-123-4567 확인',
-      '키패드로 031-123-4567을 눌러 전화를 걸었어요',
+      '🎒 가방에서 실습 담당 선생님 번호 031-712-5620 확인',
+      '키패드로 031-712-5620을 눌러 전화를 걸었어요',
       '소속·이름을 말하고, 버스 지연 이유와 도착 시각(9시 15분)을 알렸어요',
       '돌발! 주변이 시끄럽다고 해서 이유와 도착 시각을 한 번 더 또박또박 말했어요',
       '오늘 바뀐 장소(3층 작업실)를 확인하고, 감사 인사 후 종료 버튼으로 통화를 마쳤어요',

@@ -17,7 +17,7 @@ const F03 = {
       '보관·수령 시간 확인하고 감사 인사 후 끊기'
     ]
   },
-  NUM: '0319876543',
+  NUM: '0317127300',
   SAYS: [
     {
       label: '문의 인사·방문 시각 말하기',
@@ -72,7 +72,7 @@ const F03 = {
     let goals = [
       { t: '영수증에서 매장 번호·방문 시각 확인하기', done: s.receiptChecked },
       { t: '내가 앉았던 창가 자리 확인하기', done: s.hots.seat },
-      { t: '키패드로 031-987-6543 눌러 전화 걸기', done: s.connected },
+      { t: '키패드로 031-712-7300 눌러 전화 걸기', done: s.connected },
       { t: '방문 시각·자리·가방 특징 말하기', done: s.sayDone[0] && s.sayDone[1] },
       { t: '보관·수령 시간 확인하고 인사 후 종료하기', done: s.sayDone[2] && s.sayDone[3] && s.ended }
     ];
@@ -124,13 +124,13 @@ const F03 = {
       const first = !s.hots.receipt; s.hots.receipt = true;
       if (first) {
         s.receiptChecked = true;
-        s.bag.push({ icon: '🧾', kind: 'receipt', name: '영수증', img: 'img/c-f03-receipt.jpg', shop: '해와 카페', lines: ['12월 10일(목) 오후 2시 10분', '창가 자리 · 아메리카노 1잔'], label: '매장 번호', num: '031-987-6543', sub: '해와 카페 · 031-987-6543 · 12월 10일(목) 오후 2시 10분 · 창가 자리', pop: true });
+        s.bag.push({ icon: '🧾', kind: 'receipt', name: '영수증', img: 'img/c-f03-receipt.jpg', shop: '해와 카페', lines: ['12월 10일(목) 오후 2시 10분', '창가 자리 · 아메리카노 1잔'], label: '매장 번호', num: '031-712-7300', sub: '해와 카페 · 031-712-7300 · 12월 10일(목) 오후 2시 10분 · 창가 자리', pop: true });
         SIM.updHud();
       }
       /* 무대의 영수증을 누르면 가방과 똑같이 실물 확대 모달을 바로 띄운다 */
       SIM.clueOf('receipt', () => {
         this.upd();
-        if (first) SIM.flash('영수증에서 매장 번호를 확인했어요: 031-987-6543', 'good');
+        if (first) SIM.flash('영수증에서 매장 번호를 확인했어요: 031-712-7300', 'good');
       });
       if (first) Snd.ok();
     } else if (id === 'seat') {
@@ -148,18 +148,18 @@ const F03 = {
     } else if (id === 'barista') {
       const first = !s.hots.barista; s.hots.barista = true;
       if (first) this.upd();
-      SIM.dlg({ face: 'img/p-f03-staff.jpg', who: '카운터 직원', text: '분실물 문의는 <b>매장 번호 031-987-6543</b>으로 전화 주세요. 제가 찾아 드릴게요.', buttons: [{ t: '알겠어요', pri: true, fn: () => this.upd() }] });
+      SIM.dlg({ face: 'img/p-f03-staff.jpg', who: '카운터 직원', text: '분실물 문의는 <b>매장 번호 031-712-7300</b>으로 전화 주세요. 제가 찾아 드릴게요.', buttons: [{ t: '알겠어요', pri: true, fn: () => this.upd() }] });
     } else if (id === 'phone') {
       const first = !s.hots.phone; s.hots.phone = true;
       if (first) this.upd();
-      SIM.dlg({ face: '📱', who: '내 휴대전화', text: s.receiptChecked ? '키패드에 <b>031-987-6543</b>을 누르고 초록색 발신 버튼을 눌러요.' : '먼저 🧾 영수증에서 매장 번호를 확인해요.', buttons: [{ t: '알겠어요', pri: true, fn: () => this.upd() }] });
+      SIM.dlg({ face: '📱', who: '내 휴대전화', text: s.receiptChecked ? '키패드에 <b>031-712-7300</b>을 누르고 초록색 발신 버튼을 눌러요.' : '먼저 🧾 영수증에서 매장 번호를 확인해요.', buttons: [{ t: '알겠어요', pri: true, fn: () => this.upd() }] });
     }
   },
   onStart() {
     SIM.showPush({ icon: '🧾', color: '#F59E0B', title: '메모 · 내가 앉았던 자리', text: '해와 카페 · 창가 자리 · 오후 2시 10분', stay: 6000 });
   },
 
-  caller() { return { name: '해와 카페', num: '031-987-6543', sub: '영수증에 적힌 매장', av: '카', hue: 30, photo: 'img/p-f03-staff.jpg' }; },
+  caller() { return { name: '해와 카페', num: '031-712-7300', sub: '영수증에 적힌 매장', av: '카', hue: 30, photo: 'img/p-f03-staff.jpg' }; },
   phoneHtml() {
     const s = SIM.s, c = this.caller();
     const st = { time: s.connected ? '5:41' : s.clock, batt: s.batt };
@@ -167,7 +167,7 @@ const F03 = {
     if (s.view === 'connecting') return callConnectingHtml(c, Object.assign({ onCancel: 'F03.cancelDial()' }, st));
     if (s.view === 'dial') return callDialerHtml(Object.assign({
       digits: s.digits, onKey: 'F03.key', onDel: 'F03.del()', onCall: 'F03.dialCall()',
-      contact: s.receiptChecked ? '해와 카페 · 031-987-6543' : '', hint: '영수증에 적힌 매장 번호로 걸어요'
+      contact: s.receiptChecked ? '해와 카페 · 031-712-7300' : '', hint: '영수증에 적힌 매장 번호로 걸어요'
     }, st));
     const next = s.sayDone[3] ? 'end' : 'say';
     const sy = this.SAYS[Math.min(s.sayStep, 3)];
@@ -197,7 +197,7 @@ const F03 = {
         SIM.flash('앗! 119·112는 긴급 전화예요. 분실물 문의는 카페 매장 번호로 걸어요.', 'bad');
         if (!s.mistakes.some(m => m.indexOf('긴급 번호') >= 0)) { s.mistakes.push('분실물 문의에 긴급 번호를 누를 뻔함'); s.safety = Math.max(0, s.safety - 8); }
       } else {
-        SIM.flash('번호가 달라요. 영수증의 031-987-6543을 다시 확인해요.', 'bad');
+        SIM.flash('번호가 달라요. 영수증의 031-712-7300을 다시 확인해요.', 'bad');
       }
       s.digits = ''; this.upd(); return;
     }
@@ -346,7 +346,7 @@ const F03 = {
         <span class="who"><b>내 메모 · 해와 카페</b><span>12월 10일(목) 오후 2시 10분 · 창가 자리</span></span>
       </div>
       <div class="pa-body">
-        <div class="card hi"><b>전화로 확인한 것</b>매장 031-987-6543 · 밤 9시까지 보관 · 오늘 저녁 7시에 찾아가기로 약속했어요.</div>
+        <div class="card hi"><b>전화로 확인한 것</b>매장 031-712-7300 · 밤 9시까지 보관 · 오늘 저녁 7시에 찾아가기로 약속했어요.</div>
         <div class="card"><b>가방 특징</b>검은색 가방 · 노란 키링 · 창가 자리에 두고 왔어요</div>
         <div class="pa-ok">${note}</div>
       </div>`;
@@ -383,8 +383,8 @@ const F03 = {
     const stars = n === 0 ? 3 : n === 1 ? 2 : 1;
     const title = n === 0 ? '분실물 척척 찾은 달인' : n === 1 ? '고쳐서 해낸 수습 달인' : '끝까지 해낸 도전자';
     const sum = [
-      '영수증 확인: 해와 카페 · 031-987-6543 · 오후 2시 10분 · 창가 자리',
-      '키패드로 031-987-6543을 눌러 카페에 전화를 걸었어요',
+      '영수증 확인: 해와 카페 · 031-712-7300 · 오후 2시 10분 · 창가 자리',
+      '키패드로 031-712-7300을 눌러 카페에 전화를 걸었어요',
       '오늘 오후 2시쯤 창가 자리에 검은색 가방(노란 키링)을 두고 왔다고 말했어요',
       '밤 9시까지 보관한다는 안내를 받고, 7시에 찾아가기로 약속했어요',
       '통화 후: 7시 전에 울리는 오후 6시 30분 수령 알림을 설정했어요',

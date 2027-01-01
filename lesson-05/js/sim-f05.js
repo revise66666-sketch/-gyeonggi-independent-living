@@ -30,9 +30,9 @@ const F05 = {
     ],
   },
   items: {
-    'f05-check': { icon: '📋', name: '건강검진·예방접종 안내문' },
-    'f05-sms': { icon: '📱', name: '예약 확인 문자' },
-    'f05-form': { icon: '📝', name: '검진 문진표' },
+    'f05-check': { icon: '📋', name: '건강검진·예방접종 안내문', cap: '검진 안내' },
+    'f05-sms': { icon: '📱', name: '예약 확인 문자', cap: '예약 문자' },
+    'f05-form': { icon: '📝', name: '검진 문진표', cap: '문진표' },
   },
   actors: [
     { id: 'desk', name: '접수 직원', pic: 'desk' },
