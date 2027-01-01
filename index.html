@@ -218,6 +218,69 @@
   .modal .pick-grid { max-width: none; margin-top: 16px; }
   .modal .pick-btn { min-height: 56px; font-size: 18px; }
 
+  /* ---------- 선생님 모드 (PIN 입장·관리 화면) ---------- */
+  .teacher-entry { display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 16px; }
+  .teacher-entry::before, .teacher-entry::after { content: ""; flex: 0 1 96px; height: 1px; background: var(--line); }
+  .btn-teacher {
+    display: inline-flex; align-items: center; gap: 5px; padding: 6px 14px; border-radius: 999px;
+    border: 1px solid var(--line); background: var(--cream); color: var(--muted);
+    font-size: 12.5px; font-weight: 800; cursor: pointer; white-space: nowrap;
+    transition: background .15s ease, border-color .15s ease, color .15s ease;
+  }
+  .btn-teacher:hover { background: var(--orange-s); border-color: var(--orange-line); color: var(--orange-d); }
+  .btn-teacher:focus-visible, .tsum-item.has:focus-visible, .pin-input:focus-visible, .pin-go:focus-visible, .pin-back:focus-visible {
+    outline: 3px solid var(--orange); outline-offset: 2px;
+  }
+  .teacher-badge { color: var(--orange-d); background: var(--orange-s); border-color: #FDE1C4; }
+  .teacher-hero .hero-main { padding: 26px 10px 24px 30px; }
+  .teacher-lead { margin: 10px 0 0; font-size: 14px; line-height: 1.55; font-weight: 600; color: var(--sub); }
+  .tcard .lst { color: var(--orange-d); }
+  .tcard:hover { border-color: var(--orange-line); background: #FFF9F1; }
+  #teacherAll { scroll-margin-top: 78px; }
+  /* 구글 시트 현황판 — 선생님 모드 안에 바로 띄우는 iframe */
+  .sheet-panel { margin-top: 18px; scroll-margin-top: 78px; }
+  .sheet-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+  .sheet-head .panel-h { margin: 0; flex-wrap: wrap; }
+  .sheet-sub { font-size: 12px; font-weight: 800; color: var(--orange-d); background: var(--orange-s); border: 1px solid #FDE1C4; border-radius: 999px; padding: 3px 9px; }
+  .sheet-tools { display: flex; align-items: center; gap: 7px; flex: none; }
+  .btn-sheet-tool {
+    display: inline-flex; align-items: center; gap: 4px; padding: 6px 12px; border-radius: 10px;
+    border: 1px solid var(--line); background: var(--cream); color: var(--sub);
+    font-size: 12.5px; font-weight: 800; cursor: pointer; white-space: nowrap; font-family: inherit; letter-spacing: inherit;
+    transition: background .15s ease, border-color .15s ease, color .15s ease;
+  }
+  .btn-sheet-tool:hover { background: var(--orange-s); border-color: var(--orange-line); color: var(--orange-d); }
+  .btn-sheet-tool:focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
+  .sheet-note { margin: 8px 0 10px; }
+  .sheet-frame-wrap { border: 1px solid var(--line); border-radius: 16px; overflow: hidden; background: var(--cream); }
+  .sheet-frame { display: block; width: 100%; height: 640px; min-height: 620px; border: 0; border-radius: 16px; background: #FFFFFF; }
+  .tsum-count { margin: -4px 0 12px; font-size: 12.5px; font-weight: 800; color: var(--muted); }
+  .tsum { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 9px; }
+  .tsum-item {
+    display: flex; flex-direction: column; gap: 3px; min-width: 0; padding: 10px 12px; border-radius: 14px;
+    border: 1px solid var(--line-s); background: #FFFDFA; text-align: left; font-family: inherit; letter-spacing: inherit;
+    font-size: inherit; color: inherit;
+  }
+  .tsum-n { font-size: 14px; font-weight: 800; color: var(--ink); }
+  .tsum-m { font-size: 11.5px; font-weight: 700; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .tsum-go { font-size: 11px; font-weight: 800; color: var(--orange-d); }
+  .tsum-item.has { background: var(--orange-s); border-color: #FDE1C4; cursor: pointer; }
+  .tsum-item.has .tsum-m { color: var(--sub); }
+  .tsum-item.has:hover { border-color: var(--orange-line); background: #FFE9D2; }
+  .teacher-note { margin: 12px 0 0; font-size: 12.5px; line-height: 1.55; font-weight: 600; color: var(--muted); }
+  .teacher-note b { color: var(--sub); }
+  .pin-card { width: min(400px, 100%); }
+  .pin-input {
+    width: 100%; margin-top: 14px; height: 56px; padding: 0 12px; border-radius: 14px; border: 2px solid var(--line);
+    background: var(--cream); color: var(--ink); text-align: center; font-size: 25px; font-weight: 800;
+    letter-spacing: .4em; text-indent: .4em; outline: none; font-family: inherit;
+  }
+  .pin-input:focus { border-color: var(--orange); background: #FFFFFF; }
+  .pin-input.is-err { border-color: #DC2626; background: #FEF2F2; }
+  .pin-err { margin-top: 9px; font-size: 13px; font-weight: 800; color: #B91C1C; text-align: center; }
+  .pin-actions { margin-top: 14px; display: flex; gap: 10px; }
+  .pin-actions .cta-main, .pin-actions .cta-sub { flex: 1 1 0; width: auto; min-height: 48px; }
+
   /* ---------- 반응형 ---------- */
   @media (max-width: 1080px) {
     .lesson-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
@@ -262,6 +325,19 @@
     .pick-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
     .pick-btn { min-height: 56px; font-size: 18px; }
     .picker-card { padding: 24px 14px 22px; border-radius: 22px; }
+    .teacher-entry { margin-top: 14px; gap: 8px; }
+    .teacher-entry::before, .teacher-entry::after { flex-basis: 56px; }
+    .teacher-hero .hero-main { padding: 4px 16px 18px; }
+    .teacher-lead { font-size: 13px; }
+    .sheet-head { gap: 8px; }
+    .sheet-head .panel-h { font-size: 15px; }
+    .btn-sheet-tool { padding: 5px 9px; font-size: 11.5px; }
+    .sheet-frame { height: 620px; min-height: 620px; }
+    .tsum { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
+    .tsum-item { padding: 9px 9px; border-radius: 12px; }
+    .tsum-n { font-size: 13px; }
+    .tsum-m { font-size: 10.5px; }
+    .tsum-go { font-size: 10.5px; }
   }
   @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
@@ -281,6 +357,13 @@
       </span>
       <button type="button" class="btn-change" id="btnChange">번호 변경</button>
     </div>
+    <div class="top-act" id="topActTeacher" hidden>
+      <span class="lock-badge teacher-badge">
+        <span aria-hidden="true">🔓</span>
+        <span>선생님 모드<span class="lb-long"> · 전체 관리</span><span class="lb-short"> · 전체</span></span>
+      </span>
+      <button type="button" class="btn-change" id="btnTeacherExit">나가기</button>
+    </div>
   </div>
 </header>
 
@@ -291,6 +374,9 @@
     <h1 id="pickTitle">내 번호를 골라 주세요</h1>
     <p>번호를 한 번만 고르면 이 기기에서 <b>내 기록만</b> 따로 보여요.<br>아래에서 내 번호를 누르세요.</p>
     <div class="pick-grid" id="pickGrid" role="group" aria-label="학생 번호 고르기"></div>
+    <div class="teacher-entry">
+      <button type="button" class="btn-teacher" data-teacher-open aria-label="선생님 모드 열기">🔑 선생님</button>
+    </div>
   </section>
 
   <!-- 번호를 고른 뒤 대시보드 -->
@@ -344,6 +430,52 @@
       <div class="lesson-grid" id="lessonGrid"></div>
     </section>
   </div>
+
+  <!-- 선생님 모드 -->
+  <div id="teacherView" hidden>
+    <section class="hero teacher-hero" aria-labelledby="teacherTitle">
+      <div class="hero-main">
+        <span class="pick-chip">🔓 선생님 모드 · 전체 관리</span>
+        <h1 class="hero-title" id="teacherTitleWrap" style="margin-top:12px">
+          <span id="teacherTitle">선생님 관리 화면</span>
+        </h1>
+        <p class="teacher-lead">학생 번호 잠금 없이 12차시를 모두 열어 시연·점검할 수 있어요.<br>구글 시트 현황판은 아래에서 바로 보고 수정할 수 있어요.</p>
+        <div class="hero-cta">
+          <button type="button" class="cta-main" id="btnSheetJump">📊 구글 시트 현황판 바로 보기</button>
+          <button type="button" class="cta-sub" id="btnAllLessons">🔓 전체 12차시 자유 열기</button>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <img src="./lesson-01/img/cover.jpg" alt="">
+      </div>
+    </section>
+
+    <section class="panel sheet-panel" id="sheetPanel" aria-labelledby="sheetH">
+      <div class="sheet-head">
+        <h2 class="panel-h" id="sheetH"><span class="pico" aria-hidden="true">▦</span> 구글 시트 현황판 <span class="sheet-sub">여기서 바로 보고 수정</span></h2>
+        <div class="sheet-tools">
+          <button type="button" class="btn-sheet-tool" id="btnSheetReload">🔄 새로고침</button>
+          <a class="btn-sheet-tool" id="sheetLink" href="https://docs.google.com/spreadsheets/d/1W3B3VahF77oot423_NIYR5iTGXv6ZpvQYEBL8FJlSTM/edit" target="_blank" rel="noopener">새 탭으로 열기 ↗</a>
+        </div>
+      </div>
+      <p class="teacher-note sheet-note">로그인이 필요하거나 화면이 안 보이면 오른쪽 '새 탭으로 열기'를 눌러 주세요.</p>
+      <div class="sheet-frame-wrap">
+        <iframe id="sheetFrame" class="sheet-frame" title="구글 시트 현황판" src="about:blank" loading="lazy"></iframe>
+      </div>
+    </section>
+
+    <section class="all" id="teacherAll" aria-labelledby="teacherAllH">
+      <h2 class="sec-h" id="teacherAllH">전체 12차시 자유 열기</h2>
+      <div class="lesson-grid" id="teacherLessonGrid"></div>
+    </section>
+
+    <section class="panel" id="teacherSummaryPanel" aria-labelledby="teacherSumH" style="margin-top:18px">
+      <h2 class="panel-h" id="teacherSumH"><span class="pico" aria-hidden="true">▦</span> 이 기기 기록 요약 (1번~15번)</h2>
+      <div class="tsum-count" id="teacherSummaryCount"></div>
+      <div class="tsum" id="teacherSummary"></div>
+      <p class="teacher-note">이 기기(브라우저)에 저장된 기록만 보여요. 번호를 누르면 그 학생 화면으로 바로 넘어가요.<br>전체 학생의 실시간 집계는 위 <b>구글 시트 현황판</b>에서 확인하세요.</p>
+    </section>
+  </div>
 </main>
 
 <!-- 번호 변경 모달 -->
@@ -355,6 +487,28 @@
     </div>
     <p class="modal-p">번호를 바꾸면 그 번호의 기록만 따로 보여요. 다른 친구 기록과 섞이지 않아요.</p>
     <div class="pick-grid" id="pickGridModal" role="group" aria-label="학생 번호 고르기"></div>
+    <div class="teacher-entry">
+      <button type="button" class="btn-teacher" data-teacher-open aria-label="선생님 모드 열기">🔑 선생님</button>
+    </div>
+  </div>
+</div>
+
+<!-- 선생님 PIN 모달 -->
+<div class="modal" id="pinModal" hidden>
+  <div class="modal-card pin-card" role="dialog" aria-modal="true" aria-labelledby="pinTitle">
+    <div class="modal-head">
+      <strong id="pinTitle">🔑 선생님 모드</strong>
+      <button type="button" class="modal-x" id="btnClosePin" aria-label="닫기">✕</button>
+    </div>
+    <p class="modal-p">선생님 PIN 6자리를 입력해 주세요.</p>
+    <form id="pinForm" novalidate autocomplete="off">
+      <input id="pinInput" class="pin-input" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="● ● ● ● ● ●" aria-label="선생님 PIN 6자리" aria-describedby="pinErr">
+      <div class="pin-err" id="pinErr" role="alert" hidden></div>
+      <div class="pin-actions">
+        <button type="button" class="cta-sub pin-back" id="btnPinCancel">돌아가기</button>
+        <button type="submit" class="cta-main pin-go" id="btnPinSubmit">확인</button>
+      </div>
+    </form>
   </div>
 </div>
 
@@ -374,6 +528,59 @@
     var v = (typeof window.AUTOSAVE_ENDPOINT !== 'undefined' && window.AUTOSAVE_ENDPOINT != null)
       ? window.AUTOSAVE_ENDPOINT : SHEET_ENDPOINT;
     return String(v || '').trim() !== '';
+  }
+
+  /* ==========================================================================
+     선생님 모드 — PIN 원문은 파일에 두지 않고 해시값끼리만 대조한다.
+     · 기본: Web Crypto(SHA-256) 다이제스트와 비교
+     · crypto.subtle 이 없는 미리보기(비HTTPS 등)에서만 FNV-1a 32bit 대체 비교
+     ========================================================================== */
+  var TEACHER_NAME = '선생님';
+  var TEACHER_PIN_SHA256 = '4268e5c7bba41e719705a409f60ffde19f049e71afd99ff283abd87c00127760';
+  var TEACHER_PIN_FALLBACK = 'bf69a80d';
+
+  /* 구글 시트 현황판 — iframe 은 선생님 PIN 통과 후에만 주소를 넣는다. */
+  var SHEET_URL = 'https://docs.google.com/spreadsheets/d/1W3B3VahF77oot423_NIYR5iTGXv6ZpvQYEBL8FJlSTM/edit';
+  var SHEET_EMBED = 'https://docs.google.com/spreadsheets/d/1W3B3VahF77oot423_NIYR5iTGXv6ZpvQYEBL8FJlSTM/edit?rm=minimal';
+  function showSheetFrame() {
+    var f = $('sheetFrame');
+    if (f && f.getAttribute('src') !== SHEET_EMBED) f.setAttribute('src', SHEET_EMBED);
+  }
+  function clearSheetFrame() {
+    var f = $('sheetFrame');
+    if (f && f.getAttribute('src') !== 'about:blank') f.setAttribute('src', 'about:blank');
+  }
+  function reloadSheetFrame() {
+    var f = $('sheetFrame');
+    if (!f) return;
+    f.setAttribute('src', 'about:blank');
+    window.setTimeout(function () { f.setAttribute('src', SHEET_EMBED); }, 60);
+  }
+
+  function fnv1aHex(s) {
+    var h = 0x811c9dc5;
+    for (var i = 0; i < s.length; i++) {
+      h ^= s.charCodeAt(i);
+      h = (h + ((h << 1) + (h << 4) + (h << 7) + (h << 8) + (h << 24))) >>> 0;
+    }
+    return ('0000000' + h.toString(16)).slice(-8);
+  }
+
+  function verifyTeacherPin(pin) {
+    var hasSubtle = !!(window.crypto && window.crypto.subtle && typeof window.TextEncoder === 'function');
+    if (hasSubtle) {
+      try {
+        var data = new window.TextEncoder().encode(String(pin));
+        return window.crypto.subtle.digest('SHA-256', data).then(function (buf) {
+          var a = new Uint8Array(buf), out = '';
+          for (var i = 0; i < a.length; i++) out += ('0' + a[i].toString(16)).slice(-2);
+          return out === TEACHER_PIN_SHA256;
+        }, function () {
+          return fnv1aHex(String(pin)) === TEACHER_PIN_FALLBACK;
+        });
+      } catch (e) { /* 아래 대체 해시로 */ }
+    }
+    return Promise.resolve(fnv1aHex(String(pin)) === TEACHER_PIN_FALLBACK);
   }
 
   /* ==========================================================================
@@ -418,7 +625,7 @@
   var K_OWNER   = function (n) { return 'hub:owner:' + n; };
   var K_LAST    = function (student) { return 'hub:last:' + student; };
 
-  var state = { student: '' };
+  var state = { student: '', teacher: false };
   var $ = function (id) { return document.getElementById(id); };
 
   function lsGet(k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } }
@@ -547,6 +754,8 @@
   function chooseStudent(s) {
     s = norm(s);
     if (!s) return;
+    state.teacher = false;
+    clearSheetFrame();
     state.student = s;
     lsSet(K_STUDENT, s);
     lsSet(K_ROSTER, JSON.stringify(ROSTER));
@@ -563,11 +772,15 @@
 
   function render() {
     var st = state.student;
-    $('pickerCard').hidden = !!st;
+    var tch = state.teacher;
+    $('pickerCard').hidden = !!(st || tch);
     $('dash').hidden = !st;
+    $('teacherView').hidden = !tch;
     $('topAct').hidden = !st;
+    $('topActTeacher').hidden = !tch;
     paintPickGrid($('pickGrid'));
     paintPickGrid($('pickGridModal'));
+    if (tch) { renderTeacher(); return; }
     if (!st) return;
     $('lockWho').textContent = st;
     renderDash(st);
@@ -680,6 +893,89 @@
     }).join('');
   }
 
+  /* ---------------------------- 선생님 모드 화면 ---------------------------- */
+  function teacherLessonHref(n) { return lessonHref(n, TEACHER_NAME); }
+
+  function renderTeacher() {
+    var grid = $('teacherLessonGrid');
+    if (grid.getAttribute('data-built') !== '1') {
+      grid.innerHTML = LESSONS.map(function (L) {
+        return '<a class="lcard tcard" href="' + esc(teacherLessonHref(L.n)) + '" data-teacher-lesson="' + L.n + '">' +
+          '<span class="lno">' + pad2(L.n) + '</span>' +
+          '<span class="lt">' + esc(L.title) + '</span>' +
+          '<span class="tags"><em>#' + esc(L.tags[0]) + '</em><em>#' + esc(L.tags[1]) + '</em></span>' +
+          '<span class="lst">🔓 자유 열기</span></a>';
+      }).join('');
+      grid.setAttribute('data-built', '1');
+    }
+
+    var tiles = [], withRec = 0;
+    for (var i = 0; i < ROSTER.length; i++) {
+      var s = ROSTER[i], recs = readRecords(s), cnt = 0, sum = 0;
+      for (var k in recs) {
+        if (Object.prototype.hasOwnProperty.call(recs, k)) { cnt++; sum += recs[k].score; }
+      }
+      if (cnt > 0) {
+        withRec++;
+        tiles.push('<button type="button" class="tsum-item has" data-s="' + esc(s) + '">' +
+          '<span class="tsum-n">' + esc(s) + '</span>' +
+          '<span class="tsum-m">' + cnt + '/' + LESSONS.length + '차시 · 평균 ' + Math.round(sum / cnt) + '점</span>' +
+          '<span class="tsum-go">기록 보기 →</span></button>');
+      } else {
+        tiles.push('<div class="tsum-item">' +
+          '<span class="tsum-n">' + esc(s) + '</span>' +
+          '<span class="tsum-m">기록 없음</span></div>');
+      }
+    }
+    $('teacherSummary').innerHTML = tiles.join('');
+    $('teacherSummaryCount').textContent = withRec
+      ? '기록이 저장된 번호 ' + withRec + '명 / ' + ROSTER.length + '번'
+      : '이 기기에 저장된 학생 기록이 아직 없어요';
+  }
+
+  function enterTeacherMode() {
+    state.teacher = true;
+    state.student = '';
+    lsDel(K_STUDENT);
+    closePinModal();
+    closeModal();
+    try {
+      if (window.history && window.history.replaceState) {
+        window.history.replaceState(null, '', window.location.pathname + window.location.hash);
+      }
+    } catch (e) {}
+    showSheetFrame();
+    render();
+    try { window.scrollTo(0, 0); } catch (e) {}
+  }
+
+  function exitTeacherMode() {
+    state.teacher = false;
+    state.student = '';
+    lsDel(K_STUDENT);
+    clearSheetFrame();
+    render();
+    try { window.scrollTo(0, 0); } catch (e) {}
+  }
+
+  $('btnTeacherExit').addEventListener('click', exitTeacherMode);
+  $('btnSheetJump').addEventListener('click', function () {
+    var el = $('sheetPanel');
+    if (el && el.scrollIntoView) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+  $('btnSheetReload').addEventListener('click', function () {
+    if (state.teacher) reloadSheetFrame();
+  });
+  $('btnAllLessons').addEventListener('click', function () {
+    var el = $('teacherAll');
+    if (el && el.scrollIntoView) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+  $('teacherSummary').addEventListener('click', function (ev) {
+    var b = ev.target && ev.target.closest ? ev.target.closest('.tsum-item.has') : null;
+    if (!b) return;
+    chooseStudent(norm(b.getAttribute('data-s')));
+  });
+
   /* 차시 링크를 누를 때: 이 번호가 그 차시를 열었다는 표시(기기 공용 진행상태 소유자)와 마지막 차시를 남긴다 */
   document.addEventListener('click', function (ev) {
     var a = ev.target && ev.target.closest ? ev.target.closest('a[data-n]') : null;
@@ -713,7 +1009,57 @@
   $('btnChange').addEventListener('click', openModal);
   $('btnClosePick').addEventListener('click', closeModal);
   $('pickerModal').addEventListener('click', function (ev) { if (ev.target === this) closeModal(); });
-  document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape') closeModal(); });
+  document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape') { closeModal(); closePinModal(); } });
+
+  /* 선생님 PIN 모달 */
+  var pinBusy = false;
+  function openPinModal() {
+    closeModal();
+    pinBusy = false;
+    var inp = $('pinInput');
+    inp.value = '';
+    inp.classList.remove('is-err');
+    $('pinErr').hidden = true;
+    $('pinErr').textContent = '';
+    $('pinModal').hidden = false;
+    try { inp.focus(); } catch (e) {}
+  }
+  function closePinModal() {
+    $('pinModal').hidden = true;
+    pinBusy = false;
+  }
+  function showPinError(msg) {
+    $('pinErr').textContent = msg;
+    $('pinErr').hidden = false;
+    $('pinInput').classList.add('is-err');
+  }
+  var teacherOpeners = document.querySelectorAll('[data-teacher-open]');
+  for (var ti = 0; ti < teacherOpeners.length; ti++) {
+    teacherOpeners[ti].addEventListener('click', openPinModal);
+  }
+  $('btnClosePin').addEventListener('click', closePinModal);
+  $('btnPinCancel').addEventListener('click', closePinModal);
+  $('pinModal').addEventListener('click', function (ev) { if (ev.target === this) closePinModal(); });
+  $('pinInput').addEventListener('input', function () {
+    var v = String(this.value || '').replace(/\D/g, '').slice(0, 6);
+    if (v !== this.value) this.value = v;
+    if (!$('pinErr').hidden) { $('pinErr').hidden = true; this.classList.remove('is-err'); }
+  });
+  $('pinForm').addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    if (pinBusy) return;
+    var v = String($('pinInput').value || '').replace(/\D/g, '');
+    if (v.length !== 6) { showPinError('PIN 6자리를 입력해 주세요.'); return; }
+    pinBusy = true;
+    verifyTeacherPin(v).then(function (ok) {
+      pinBusy = false;
+      if (ok) { enterTeacherMode(); return; }
+      $('pinInput').value = '';
+      $('pinInput').classList.remove('is-err');
+      showPinError('PIN이 맞지 않아요. 다시 확인해 주세요.');
+      try { $('pinInput').focus(); } catch (e) {}
+    });
+  });
 
   /* ------------------------------ 시작 ------------------------------ */
   buildPickGrid($('pickGrid'), chooseStudent);
