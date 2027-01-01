@@ -4,6 +4,33 @@
    ============================================================ */
 'use strict';
 
+/* 문제 ID → 질문 카드 오른쪽 3D 상황 장면 */
+const SIT_SCENE = {
+  "S01": { src: "img/f01_bell.jpg", alt: "교실에서 비상벨을 누르며 “불이야!”를 외치는 장면" },
+  "S02": { src: "img/f01_corridor.jpg", alt: "연기가 깔린 복도에서 손으로 입을 막고 대피하는 장면" },
+  "S03": { src: "img/f01_stairs.jpg", alt: "엘리베이터를 지나 계단으로 내려가는 장면" },
+  "S04": { src: "img/f02_desk.jpg", alt: "수업 중 지진, 책상 아래로 몸을 피하는 장면" },
+  "S05": { src: "img/f02_hold.jpg", alt: "책상 아래에서 다리를 잡고 버티는 장면" },
+  "S06": { src: "img/f02_field.jpg", alt: "흔들림이 멈춘 뒤 운동장으로 대피한 장면" },
+  "S07": { src: "img/sit-S07.jpg", alt: "교실 책상에서 안전 카드 빈칸을 확인하는 아이" },
+  "S08": { src: "img/st3.jpg", alt: "가방과 비상용 키트 물품이 펼쳐진 책상" },
+  "S09": { src: "img/sit-S09.jpg", alt: "정전된 엘리베이터에서 비상 호출 버튼을 누르는 아이" },
+  "S10": { src: "img/f03_bus.jpg", alt: "학교에 들어오는 통학버스를 기다리는 장면" },
+  "S11": { src: "img/sit-S11.jpg", alt: "통학버스 바로 앞(사각지대)에 서 있는 아이" },
+  "S12": { src: "img/f05_alley.jpg", alt: "골목 출입구에서 좌우를 살피는 장면" },
+  "S13": { src: "img/f03_notice.jpg", alt: "하교 안내 종이를 읽는 장면" },
+  "S14": { src: "img/sit-S14.jpg", alt: "메모지를 선생님께 보여 드리며 확인하는 아이" },
+  "S15": { src: "img/sit-S15.jpg", alt: "빈 교실 책상에 앉아 때를 기다리는 아이" },
+  "S16": { src: "img/f03_hall.jpg", alt: "시끄러운 강당에서 귀를 막은 장면" },
+  "S17": { src: "img/f03_quiet.jpg", alt: "약속한 조용한 상담실에서 쉬는 장면" },
+  "S18": { src: "img/sit-S18.jpg", alt: "상담실 소파에서 한결 편안해진 아이와 선생님" },
+};
+function sitSceneHtml(s) {
+  const sc = SIT_SCENE[s.id];
+  if (!sc) return '';
+  return `<img class="q-scene-img" src="${sc.src}" alt="${esc(sc.alt)}" decoding="async">`;
+}
+
 const BOARDS = {
   1: { bg: 'img/st1.jpg', icon: '🔥', name: '화재 대처 보드', note: '🛟 오른쪽 보드를 직접 눌러 대처해 봐요' },
   2: { bg: 'img/st2.jpg', icon: '⚠️', name: '지진 대처 보드', note: '🛟 오른쪽 보드를 직접 눌러 대처해 봐요' },
@@ -63,8 +90,13 @@ const SIT = {
       <main class="sv-main">
         <section class="sv-left">
           <div class="q-card">
-            <div class="q-chips"><span class="chip blue">Q · ${esc(s.id)}</span><span class="chip gray">${esc(s.med)}</span><span class="chip amber">${esc(s.goal)}</span>${s.relay ? '<span class="chip green">🔗 이어서</span>' : ''}</div>
-            <div class="q-text">${esc(s.q)}</div>
+            <div class="q-main">
+              <div class="q-info">
+                <div class="q-chips"><span class="chip blue">Q · ${esc(s.id)}</span><span class="chip gray">${esc(s.med)}</span><span class="chip amber">${esc(s.goal)}</span>${s.relay ? '<span class="chip green">🔗 이어서</span>' : ''}</div>
+                <div class="q-text">${esc(s.q)}</div>
+              </div>
+              <figure class="q-scene">${sitSceneHtml(s)}</figure>
+            </div>
           </div>
           <div class="step-bar" id="stepBar"></div>
           <div class="sv-opts" id="svOpts"></div>

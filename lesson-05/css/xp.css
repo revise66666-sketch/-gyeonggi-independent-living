@@ -39,16 +39,24 @@
 .bm-stage { display: flex; flex-direction: column; gap: 10px; }
 .bm-sec { display: flex; flex-direction: column; gap: 7px; }
 .bm-sec.off { opacity: .55; }
-.bm { position: relative; width: 180px; aspect-ratio: 120 / 180; margin: 2px auto 0; flex: none; }
-.bm-fig { width: 100%; height: 100%; display: block; }
-.bm-hs { position: absolute; transform: translate(-50%, -50%); width: 32px; height: 32px; display: grid; place-items: center; }
-.bm-dot { width: 16px; height: 16px; border-radius: 50%; background: #fff; border: 3px solid var(--em); box-shadow: 0 0 0 3px rgba(14,165,233,.22); display: grid; place-items: center; font-size: 10px; font-weight: 800; color: #fff; animation: bmPulse 1.5s infinite; }
-.bm-hs.on .bm-dot { background: var(--em-d); border-color: #fff; animation: none; box-shadow: 0 0 0 2px var(--em); }
-.bm-lab { position: absolute; top: 50%; transform: translateY(-50%); background: rgba(8,35,56,.9); color: #fff; font-size: 11.5px; font-weight: 800; padding: 3px 8px; border-radius: 99px; white-space: nowrap; pointer-events: none; line-height: 1.3; }
-.bm-hs.l .bm-lab { right: calc(100% - 4px); }
-.bm-hs.r .bm-lab { left: calc(100% - 4px); }
-.bm-hs.on .bm-lab { background: var(--em-d); }
-@keyframes bmPulse { 0% { box-shadow: 0 0 0 0 rgba(14,165,233,.45); } 70% { box-shadow: 0 0 0 8px rgba(14,165,233,0); } 100% { box-shadow: 0 0 0 0 rgba(14,165,233,0); } }
+.bm-pick { position: relative; width: 100%; max-width: 520px; margin: 4px auto 0; }
+.bm-lines { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 2; overflow: visible; }
+.bm-fig { display: block; width: 44%; height: auto; margin: 0 auto; border-radius: 20px; border: 1.5px solid #EDE5D2; background: #F5F1E6; box-shadow: 0 6px 18px rgba(120,100,60,.14); pointer-events: none; -webkit-user-drag: none; }
+.bm-anchor { position: absolute; transform: translate(-50%, -50%); width: 22px; height: 22px; display: grid; place-items: center; z-index: 4; }
+.bm-anchor-dot { width: 5px; height: 5px; border-radius: 50%; background: #0284C7; box-shadow: 0 0 0 1.5px #fff, 0 0 0 3.5px rgba(2,132,199,.25); transition: transform .12s ease, background .15s ease; }
+.bm-anchor:hover .bm-anchor-dot { transform: scale(1.6); }
+.bm-anchor.on .bm-anchor-dot { background: #0369A1; box-shadow: 0 0 0 1.5px #fff, 0 0 0 5px rgba(3,105,161,.3); }
+.bm-anchor:focus-visible { outline: none; }
+.bm-anchor:focus-visible .bm-anchor-dot { outline: 2.5px solid #0284C7; outline-offset: 4px; }
+.bm-pill { position: absolute; transform: translateY(-50%); width: 26%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; padding: 5px 4px 6px; border-radius: 14px; background: #fff; border: 1.5px solid var(--em-line); box-shadow: 0 2px 8px rgba(3,105,161,.12); color: var(--em-d); line-height: 1.15; transition: background .15s ease, border-color .15s ease, color .15s ease, transform .12s ease, box-shadow .15s ease; z-index: 3; }
+.bm-pill.l { left: 0; }
+.bm-pill.r { right: 0; }
+.bm-pill b { font-size: clamp(13px, 1.15vw, 16px); font-weight: 800; white-space: nowrap; }
+.bm-pill small { font-size: clamp(9px, .82vw, 11px); font-weight: 700; color: var(--muted); white-space: nowrap; }
+.bm-pill:hover { border-color: var(--em); transform: translateY(-50%) scale(1.03); }
+.bm-pill:active { transform: translateY(-50%) scale(.97); }
+.bm-pill.on { background: var(--em); border-color: var(--em-d); color: #fff; box-shadow: 0 4px 12px rgba(3,105,161,.28); }
+.bm-pill.on small { color: rgba(255,255,255,.88); }
 .bm-unsure { margin-top: 2px; background: #fff; color: var(--em-d); border: 1.5px dashed var(--em-line); box-shadow: none; }
 .bm-unsure.on { background: var(--em-s); border-style: solid; }
 .fl-sec.lock { position: relative; }
@@ -492,8 +500,9 @@
   .xp-body { overflow: visible; padding: 10px 10px 11px; }
   .xp-head { padding: 9px 11px 8px; }
   .xp-ht b { font-size: 14.5px; }
-  .bm { width: 165px; }
-  .bm-hs { width: 30px; height: 30px; }
+  .bm-pick { max-width: 100%; }
+  .bm-pill { border-radius: 12px; padding: 4px 3px 5px; }
+  .bm-anchor { width: 28px; height: 28px; }
   .xpqr { width: 156px; height: 156px; }
   .ks-main b { font-size: 16.5px; }
   .fl-room b { font-size: 11.2px; }

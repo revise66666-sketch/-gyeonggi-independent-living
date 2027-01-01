@@ -12,6 +12,33 @@
    ============================================================ */
 'use strict';
 
+/* 문제 ID → 질문 카드 오른쪽 3D 상황 장면 */
+const SIT_SCENE = {
+  "S01": { src: "img/x-s01.jpg", alt: "교실 통로 바닥에 놓인 가방과 의자" },
+  "S02": { src: "img/x-s02.jpg", alt: "비 오는 날 젖어 번쩍이는 급식실 입구" },
+  "S03": { src: "img/x-s03.jpg", alt: "축제 준비 복도, 바닥을 가로지른 전선과 공구 상자" },
+  "S04": { src: "img/x-s04.jpg", alt: "하굣길 횡단보도, 초록불과 다가오는 차" },
+  "S05": { src: "img/x-s05.jpg", alt: "골목 주차장, 차 사이와 전동킥보드" },
+  "S06": { src: "img/x-s06.jpg", alt: "학교 옆 공사 구간의 안전선과 우회 표지판" },
+  "S07": { src: "img/st3.jpg", alt: "체육관에서 넘어져 발목을 잡은 친구와 선생님" },
+  "S08": { src: "img/sit-S08.jpg", alt: "복지관 안내 데스크 앞에서 서류를 들고 헤매는 서하" },
+  "S09": { src: "img/sit-S09.jpg", alt: "3층 복도 과학실 문틈으로 새어 나오는 연기와 도윤" },
+  "S10": { src: "img/f05-d.jpg", alt: "하굣길 학교 앞, 손짓하며 다가오는 낯선 사람" },
+  "S11": { src: "img/sit-S11.jpg", alt: "차에서 태워 주겠다며 손짓하는 선배와 물러서는 민준" },
+  "S12": { src: "img/sit-S12.jpg", alt: "전시관에서 휴대전화를 들이미는 낯선 사람과 손을 드는 서하" },
+  "S13": { src: "img/sit-S13.jpg", alt: "가방 때문에 막힌 교실 통로와 휠체어를 탄 도윤" },
+  "S14": { src: "img/sit-S14.jpg", alt: "청소 카트와 박스가 놓인 좁은 복도와 도윤" },
+  "S15": { src: "img/sit-S15.jpg", alt: "비 오는 날 미끄러운 경사로와 승강기 앞의 도윤" },
+  "S16": { src: "img/st6.jpg", alt: "교실 뒤 문어발 콘센트와 부푼 보조배터리" },
+  "S17": { src: "img/sit-S17.jpg", alt: "저녁 무인 매장, 문 쪽을 지켜보는 낯선 사람과 CCTV" },
+  "S18": { src: "img/sit-S18.jpg", alt: "가로등 꺼진 밤 골목, 뒤따라오는 그림자" },
+};
+function sitSceneHtml(s) {
+  const sc = SIT_SCENE[s.id];
+  if (!sc) return '';
+  return `<img class="q-scene-img" src="${sc.src}" alt="${esc(sc.alt)}" decoding="async">`;
+}
+
 const SIT = {
   sit: null, idx: 0, step: 1, finished: false, wrongCount: 0,
   stage: null, E: null, A: null, timers: [], _drag: null, _bound: false,
@@ -60,12 +87,17 @@ const SIT = {
       <main class="sv-main">
         <section class="sv-left">
           <div class="q-card">
-            <div class="q-top">
-              <div class="q-face"><img class="q-face-img" src="${faceSrc(s.pic)}" alt="${esc(s.name || '친구')} 3D 얼굴"><span class="q-face-em">${s.pic === 'fteacher' || s.pic === 'mteacher' ? '🙂' : '🙂'}</span></div>
-              <div class="q-bubble"><b class="q-who">${esc(s.name || '친구')}</b><span class="q-say">${esc(s.say || '')}</span></div>
+            <div class="q-main">
+              <div class="q-info">
+                <div class="q-top">
+                  <div class="q-face"><img class="q-face-img" src="${faceSrc(s.pic)}" alt="${esc(s.name || '친구')} 3D 얼굴"><span class="q-face-em">${s.pic === 'fteacher' || s.pic === 'mteacher' ? '🙂' : '🙂'}</span></div>
+                  <div class="q-bubble"><b class="q-who">${esc(s.name || '친구')}</b><span class="q-say">${esc(s.say || '')}</span></div>
+                </div>
+                <div class="q-chips"><span class="chip em">Q · ${esc(s.id)}</span><span class="chip gray">${esc(s.med)}</span><span class="chip amber">${esc(s.goal)}</span>${s.relay ? '<span class="chip green">🔗 이어서</span>' : ''}</div>
+                <div class="q-text">${esc(s.q)}</div>
+              </div>
+              <figure class="q-scene">${sitSceneHtml(s)}</figure>
             </div>
-            <div class="q-chips"><span class="chip em">Q · ${esc(s.id)}</span><span class="chip gray">${esc(s.med)}</span><span class="chip amber">${esc(s.goal)}</span>${s.relay ? '<span class="chip green">🔗 이어서</span>' : ''}</div>
-            <div class="q-text">${esc(s.q)}</div>
           </div>
           <div class="step-bar" id="stepBar"></div>
           <div class="sv-opts" id="svOpts"></div>
@@ -195,6 +227,7 @@ const SIT = {
     el.innerHTML = this.xpHtml();
     if (note) note.textContent = (this.E && this.E.note) || '직접 눌러서 해 보세요';
     if (this.A && this.A.anim) requestAnimationFrame(() => { if (this.A) this.A.anim = null; });
+    if (this.E && this.E.type === 'look') { const draw = () => { try { this.drawLookLines(); } catch (e) { /* */ } }; draw(); requestAnimationFrame(draw); this.later(draw, 140); }
   },
   refresh() { this.renderLeft(); this.renderDock(); },
   lockHtml() {
@@ -286,11 +319,21 @@ const SIT = {
     const E = this.E, A = this.A;
     const allSeen = A.seen.length === E.spots.length;
     const sp = A.lens ? E.spots.find(x => x.id === A.lens) : null;
-    const spots = E.spots.map(s => `<button class="lk-spot ${A.seen.indexOf(s.id) >= 0 ? 'seen' : ''} ${s.up ? 'up' : ''}" style="left:${s.x}%;top:${s.y}%" onclick="SIT.xpLens('${s.id}')" aria-label="${esc(s.label)}">
-        <span class="lk-ring">🔍</span><span class="lk-lab">${esc(s.label)}</span></button>`).join('');
+    /* 아픈 곳처럼 작은 점은 사진 속 정확한 자리에만 두고(얼굴·사물을 가리지 않게),
+       이름표는 사진 아래쪽 기둥에 알약으로 빼서 얇은 화살표 선으로 이어 준다. */
+    const anchors = E.spots.map(s => {
+      const seen = A.seen.indexOf(s.id) >= 0;
+      return `<button class="lk-anchor ${seen ? 'seen' : ''}" style="left:${s.x}%;top:${s.y}%" data-key="${s.id}" onclick="SIT.xpLens('${s.id}')" aria-label="${esc(s.label)}"><span class="lk-dot"></span></button>`;
+    }).join('');
+    const pills = E.spots.slice().sort((a, b) => a.x - b.x).map(s => {
+      const seen = A.seen.indexOf(s.id) >= 0;
+      return `<button class="lk-pill ${seen ? 'seen' : ''}" data-key="${s.id}" onclick="SIT.xpLens('${s.id}')" aria-label="${esc(s.label)}"><span class="lk-pill-ic" aria-hidden="true">🔍</span><span>${seen ? '✓ ' : ''}${esc(s.label)}</span></button>`;
+    }).join('');
     let html = this.head(E.icon, E.title, E.sub);
     html += `<div class="xp-scene lk-scene" style="background-image:url(${E.scene})">
-      ${spots}
+      <svg class="lk-lines" id="lkLines" aria-hidden="true"></svg>
+      ${anchors}
+      <div class="lk-pills" id="lkPills">${pills}</div>
       ${sp ? `<div class="lk-over" role="dialog" aria-label="${esc(sp.label)} 확대">
         <div class="lk-zoom" style="background-image:url(${E.scene});background-position:${sp.x}% ${sp.y}%"></div>
         <div class="lk-cap"><b>🔍 ${esc(sp.label)}</b><p>${esc(sp.text)}</p>
@@ -310,6 +353,34 @@ const SIT = {
       html += `<div class="bd-foot"><button class="bd-go" id="xpGo" onclick="SIT.xpGo()" ${A.pathIdx == null ? 'disabled' : ''}>${esc(E.go || '안전하게 이동')} →</button></div>`;
     }
     return html;
+  },
+  /* 돋보기(확인) 장면: 알약(사진 아래 기둥) → 작은 점(정확한 자리) 얇은 화살표 선 */
+  drawLookLines() {
+    const scene = document.querySelector('.lk-scene'); if (!scene) return;
+    const svg = scene.querySelector('.lk-lines'); if (!svg) return;
+    const E = this.E, A = this.A; if (!E || !A || E.type !== 'look' || this.step !== 2) return;
+    const W = scene.clientWidth, H = scene.clientHeight; if (!W || !H) return;
+    svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+    const sr = scene.getBoundingClientRect();
+    let out = '';
+    E.spots.forEach(s => {
+      const pill = scene.querySelector('.lk-pill[data-key="' + s.id + '"]');
+      const dot = scene.querySelector('.lk-anchor[data-key="' + s.id + '"] .lk-dot');
+      if (!pill || !dot) return;
+      const seen = A.seen.indexOf(s.id) >= 0;
+      const dr = dot.getBoundingClientRect(), pr = pill.getBoundingClientRect();
+      const px = dr.left - sr.left + dr.width / 2, py = dr.top - sr.top + dr.height / 2;
+      const bx = pr.left - sr.left + pr.width / 2, by = pr.top - sr.top;
+      const dx = px - bx, dy = py - by, len = Math.sqrt(dx * dx + dy * dy) || 1;
+      const ux = dx / len, uy = dy / len, nx = -uy, ny = ux;
+      const rDot = dr.width / 2;
+      const tipX = px - ux * (rDot + 2), tipY = py - uy * (rDot + 2);
+      const head = 7, baseX = tipX - ux * head, baseY = tipY - uy * head, hw = 3.6;
+      const col = seen ? '#065F55' : '#0F766E';
+      out += '<line x1="' + bx.toFixed(1) + '" y1="' + (by - 1).toFixed(1) + '" x2="' + (baseX + ux * 1.5).toFixed(1) + '" y2="' + (baseY + uy * 1.5).toFixed(1) + '" stroke="' + col + '" stroke-width="' + (seen ? 2.2 : 1.7) + '" stroke-linecap="round" opacity="' + (seen ? .95 : .8) + '"/>';
+      out += '<polygon points="' + tipX.toFixed(1) + ',' + tipY.toFixed(1) + ' ' + (baseX + nx * hw).toFixed(1) + ',' + (baseY + ny * hw).toFixed(1) + ' ' + (baseX - nx * hw).toFixed(1) + ',' + (baseY - ny * hw).toFixed(1) + '" fill="' + col + '" opacity="' + (seen ? .95 : .85) + '"/>';
+    });
+    svg.innerHTML = out;
   },
   xpLens(id) {
     const E = this.E, A = this.A; if (!A || A.done || A.moved) return;
@@ -614,6 +685,7 @@ const SIT = {
   /* ================= drag (care items → zone) ================= */
   bind() {
     if (this._bound) return; this._bound = true;
+    window.addEventListener('resize', () => { if (this.E && this.E.type === 'look' && this.step === 2) { try { this.drawLookLines(); } catch (e) { /* */ } } });
     document.addEventListener('pointerdown', e => {
       if (this.step !== 2 || this.finished || !this.E || this.E.type !== 'care') return;
       if (!this.A || this.A.askIdx == null || this.A.pathIdx != null) return;

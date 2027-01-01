@@ -1102,12 +1102,21 @@ body.xp-dragging { cursor: grabbing; }
 .hz-tip { font-size: 11.5px; font-weight: 700; color: var(--muted); }
 
 /* ---- look : 돋보기 확인 + 안전한 길 ---- */
-.lk-spot { position: absolute; transform: translate(-50%, -50%); z-index: 3; display: flex; flex-direction: column; align-items: center; gap: 1px; }
-.lk-ring { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; font-size: 16px; background: rgba(255,255,255,.94); border: 2.5px solid var(--em); box-shadow: 0 0 0 5px rgba(8,126,112,.28); animation: xpPulse 1.6s ease-in-out infinite; }
-.lk-spot.seen .lk-ring { background: var(--em-d); border-color: #fff; box-shadow: none; animation: none; opacity: .72; }
-.lk-spot.up { flex-direction: column-reverse; }
-.lk-lab { background: rgba(12,18,16,.86); color: #fff; font-size: 10px; font-weight: 800; padding: 2px 6px; border-radius: 99px; white-space: nowrap; line-height: 1.3; }
-.lk-spot.seen .lk-lab { opacity: .8; }
+/* 확인할 자리 = 작은 점(얼굴·사물을 가리지 않게) + 사진 아래 이름표 알약 + 얇은 화살표 선 */
+.lk-lines { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; pointer-events: none; overflow: visible; }
+.lk-anchor { position: absolute; transform: translate(-50%, -50%); width: 30px; height: 30px; display: grid; place-items: center; z-index: 4; }
+.lk-dot { width: 12px; height: 12px; border-radius: 50%; background: rgba(255,255,255,.96); border: 3px solid var(--em); box-shadow: 0 0 0 4px rgba(8,126,112,.32); animation: lkPulse 1.6s ease-in-out infinite; transition: transform .12s ease, background .15s ease; }
+.lk-anchor:hover .lk-dot { transform: scale(1.25); }
+.lk-anchor.seen .lk-dot { background: var(--em-d); border-color: #fff; box-shadow: 0 0 0 2px var(--em-d); animation: none; }
+.lk-anchor:focus-visible { outline: none; }
+.lk-anchor:focus-visible .lk-dot { outline: 2.5px solid #087E70; outline-offset: 4px; }
+@keyframes lkPulse { 0% { box-shadow: 0 0 0 0 rgba(8,126,112,.5); } 70% { box-shadow: 0 0 0 9px rgba(8,126,112,0); } 100% { box-shadow: 0 0 0 0 rgba(8,126,112,0); } }
+.lk-pills { position: absolute; left: 7px; right: 7px; bottom: 6px; z-index: 3; display: flex; flex-wrap: nowrap; justify-content: space-between; align-items: flex-end; gap: 4px; pointer-events: none; }
+.lk-pill { pointer-events: auto; display: inline-flex; align-items: center; gap: 3px; background: rgba(12,18,16,.88); color: #fff; font-size: 11px; font-weight: 800; padding: 5px 9px; border-radius: 99px; white-space: nowrap; line-height: 1.2; border: 1.5px solid rgba(255,255,255,.28); box-shadow: 0 2px 8px rgba(0,0,0,.35); transition: background .15s ease, transform .12s ease; }
+.lk-pill:hover { background: rgba(8,126,112,.95); }
+.lk-pill:active { transform: scale(.97); }
+.lk-pill.seen { background: var(--em-d); border-color: rgba(255,255,255,.55); }
+.lk-pill-ic { font-size: 11px; line-height: 1; }
 .lk-over { position: absolute; inset: 5px; z-index: 10; border-radius: 12px; background: #0b1f1a; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,.4); animation: xpPop .22s ease; }
 .lk-zoom { flex: 1; min-height: 0; background-repeat: no-repeat; background-size: 330%; }
 .lk-cap { background: rgba(6,18,15,.96); color: #fff; padding: 7px 10px 8px; display: flex; flex-direction: column; gap: 3px; }
@@ -1171,8 +1180,11 @@ body.xp-dragging { cursor: grabbing; }
 .jd-stamp { right: 6px; top: 4px; }
 
 @media (max-width: 860px) {
-  .hz-pin, .lk-ring { width: 28px; height: 28px; font-size: 14px; }
-  .hz-lab, .lk-lab { font-size: 9.5px; padding: 1px 5px; }
+  .hz-pin { width: 28px; height: 28px; font-size: 14px; }
+  .hz-lab { font-size: 9.5px; padding: 1px 5px; }
+  .lk-anchor { width: 34px; height: 34px; }
+  .lk-pill { font-size: 9.5px; padding: 4px 6px; gap: 2px; }
+  .lk-pill-ic { font-size: 9px; }
   .xp-scene.hz-scene, .xp-scene.lk-scene { max-width: 100%; }
   .jd-lv { min-height: 44px; font-size: 14.5px; }
 }
@@ -1193,4 +1205,43 @@ body.xp-dragging { cursor: grabbing; }
 @media (max-width: 860px) {
   .si-hero { aspect-ratio: 16 / 7.2; }
   .si-missions li { font-size: 13px; padding: 6px 10px; }
+}
+
+/* ============================================================ BATCH1 · 50:50 분할 + 질문 카드 3D 상황 장면 */
+:root { --q-frame: #087E70; }
+@media (min-width: 900px) {
+  .sv-main { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+}
+.q-card { background: var(--q-bg); border: 2px solid var(--q-frame); }
+.q-main { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 44%); gap: 12px; align-items: center; }
+.q-info { min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+.q-info .q-top { margin-bottom: 0; }
+.q-info .q-chips { margin-bottom: 0; }
+.q-text { font-size: clamp(18px, 1.5vw, 22px); line-height: 1.36; }
+.q-scene { margin: 0; padding: 5px; background: #fff; border: 2px solid var(--q-frame); border-radius: 16px; box-shadow: 0 4px 14px rgba(8,126,112,.16); overflow: hidden; }
+.q-scene-img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 10px; background: #E2F0ED; }
+@media (max-width: 899px) {
+  .q-main { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .q-text { font-size: 15px; }
+  .q-scene { padding: 4px; border-radius: 14px; }
+  .q-scene-img { aspect-ratio: 16 / 9; border-radius: 9px; }
+}
+@media (max-width: 899px) and (min-width: 861px) {
+  .sv { display: block; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+  .sv-top { position: sticky; top: 0; z-index: 20; background: var(--bg); }
+  .sv-main { display: flex; flex-direction: column; gap: 10px; padding: 0 12px 14px; overflow: visible; }
+  .sv-left { min-height: auto; }
+  .sv-dock { overflow: visible; }
+  .sv-board { flex: none; }
+  .sv-board .bd { flex: none; }
+}
+
+@media (min-width: 900px) and (max-width: 1080px) {
+  .q-main { grid-template-columns: minmax(0, 1fr) minmax(0, 36%); gap: 10px; }
+  .q-text { font-size: 17px; }
+  .q-scene { padding: 4px; border-radius: 14px; }
+  .q-scene-img { border-radius: 9px; }
+  .q-face, .q-face-img { width: 52px; height: 52px; border-radius: 15px; }
+  .q-bubble { padding: 5px 9px 6px; }
+  .q-say { font-size: 13px; }
 }

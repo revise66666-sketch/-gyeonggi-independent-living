@@ -711,7 +711,7 @@ input, textarea { font-family: inherit; letter-spacing: inherit; }
   .sv-main { grid-template-columns: minmax(0, 1fr) minmax(0, 0.95fr); }
   .sim-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
-@media (max-width: 960px) {
+@media (max-width: 899px) {
   .sv { display: block; overflow-y: auto; -webkit-overflow-scrolling: touch; padding-bottom: calc(26px + var(--safe-b)); }
   .sv-top { position: sticky; top: 0; z-index: 20; background: var(--bg); height: 50px; padding: 0 10px; gap: 8px; }
   .sv-ch { display: none; }
@@ -891,4 +891,34 @@ input, textarea { font-family: inherit; letter-spacing: inherit; }
   .tc-arrow { transform: rotate(90deg); }
   .tc-types { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .teacher-tip { font-size: 11px; }
+}
+
+/* ============================================================ BATCH1 · 50:50 분할 + 질문 카드 3D 상황 장면 */
+:root { --q-frame: #D97706; }
+@media (min-width: 900px) {
+  .sv-main { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+}
+.q-card { background: var(--q-bg); border: 2px solid var(--q-frame); }
+.q-main { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 44%); gap: 12px; align-items: center; }
+.q-info { min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+.q-info .q-top { margin-bottom: 0; }
+.q-info .q-chips { margin-bottom: 0; }
+.q-text { font-size: clamp(18px, 1.5vw, 22px); line-height: 1.36; }
+.q-scene { margin: 0; padding: 5px; background: #fff; border: 2px solid var(--q-frame); border-radius: 16px; box-shadow: 0 4px 14px rgba(217,119,6,.16); overflow: hidden; }
+.q-scene-img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 10px; background: #FBEFDC; }
+@media (max-width: 899px) {
+  .q-main { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .q-text { font-size: 15px; }
+  .q-scene { padding: 4px; border-radius: 14px; }
+  .q-scene-img { aspect-ratio: 16 / 9; border-radius: 9px; }
+}
+
+@media (min-width: 900px) and (max-width: 1080px) {
+  .q-main { grid-template-columns: minmax(0, 1fr) minmax(0, 36%); gap: 10px; }
+  .q-text { font-size: 17px; }
+  .q-scene { padding: 4px; border-radius: 14px; }
+  .q-scene-img { border-radius: 9px; }
+  .q-face, .q-face-img { width: 52px; height: 52px; border-radius: 15px; }
+  .q-bubble { padding: 5px 9px; }
+  .q-say { font-size: 13px; }
 }

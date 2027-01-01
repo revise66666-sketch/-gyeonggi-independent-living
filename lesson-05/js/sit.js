@@ -5,6 +5,35 @@
    ============================================================ */
 'use strict';
 
+/* 문제 ID → 질문 카드 오른쪽 3D 상황 장면 (없으면 장면 상자 숨김) */
+const SIT_SCENE = {
+  "S01": { src: "img/sit-S01.jpg", alt: "목을 잡고 아파하는 지우 (교실)" },
+  "S02": { src: "img/sit-S02.jpg", alt: "체육관에서 부은 발목을 잡고 우는 민수" },
+  "S03": { src: "img/sit-S03.jpg", alt: "팔에 붉은 두드러기가 올라온 서연" },
+  "S03B": { src: "img/sit-S03B.jpg", alt: "주사실 문 앞에서 굳어 선 아이와 간호사" },
+  "S04": { src: "img/sit-S04.jpg", alt: "저녁 책상에서 예약 앱을 누르는 민수" },
+  "S05": { src: "img/sit-S05.jpg", alt: "메모지 앞에서 전화로 예약하는 민수" },
+  "S06": { src: "img/sit-S06.jpg", alt: "소파에서 확정 문자를 확인하는 서연" },
+  "S07": { src: "img/sit-S07.jpg", alt: "접수 창구에서 신분증을 내미는 민수" },
+  "S08": { src: "img/sit-S08.jpg", alt: "접수 창구에서 머리를 긁적이며 묻는 민수" },
+  "S09": { src: "img/sit-S09.jpg", alt: "빈 지갑을 열어 보이는 민수와 접수 직원" },
+  "S10": { src: "img/sit-S10.jpg", alt: "문진표와 펜을 건네는 간호사와 학생" },
+  "S10B": { src: "img/sit-S10B.jpg", alt: "대기실에서 초조하게 기다리는 민수" },
+  "S11": { src: "img/sit-S11.jpg", alt: "알레르기를 묻는 의사와 생각에 잠긴 민수" },
+  "S12": { src: "img/sit-S12.jpg", alt: "진료실에서 목을 가리키며 증상을 말하는 민수" },
+  "S13": { src: "img/sit-S13.jpg", alt: "수납 창구에서 처방전·영수증을 받는 민수" },
+  "S14": { src: "img/sit-S14.jpg", alt: "무인 수납기 화면을 누르는 민수" },
+  "S15": { src: "img/sit-S15.jpg", alt: "창구에서 진단서·영수증 서류를 요청하는 민수" },
+  "S16": { src: "img/sit-S16.jpg", alt: "밤 11시, 열이 나 침대에 누운 서연" },
+  "S17": { src: "img/sit-S17.jpg", alt: "밤에 휴대폰으로 E-Gen 지도를 보는 민수" },
+  "S18": { src: "img/sit-S18.jpg", alt: "쓰러진 사람 옆에서 119에 전화하는 민수" },
+};
+function sitSceneHtml(s) {
+  const sc = SIT_SCENE[s.id];
+  if (!sc) return '';
+  return `<img class="q-scene-img" src="${sc.src}" alt="${esc(sc.alt)}" decoding="async">`;
+}
+
 const SIT = {
   sit: null, idx: 0, step: 1, finished: false, wrongCount: 0,
   A: null, timers: [], stage: null,
@@ -38,14 +67,19 @@ const SIT = {
       <main class="sv-main">
         <section class="sv-left">
           <div class="q-card">
-            <div class="q-chips"><span class="chip em">Q · ${esc(s.id)}</span><span class="chip gray">${esc(s.med)}</span><span class="chip amber">${esc(s.goal)}</span>${s.relay ? '<span class="chip green">🔗 이어서</span>' : ''}</div>
-            <div class="q-text">${esc(s.q)}</div>
-            <div class="q-say">
-              <div class="qs-pw">
-                <img class="qs-pic" src="img/p-${s.who.pic}.jpg" alt="${esc(s.who.name)} 3D 얼굴">
-                <span class="qs-smile" aria-hidden="true">😊</span>
+            <div class="q-main">
+              <div class="q-info">
+                <div class="q-chips"><span class="chip em">Q · ${esc(s.id)}</span><span class="chip gray">${esc(s.med)}</span><span class="chip amber">${esc(s.goal)}</span>${s.relay ? '<span class="chip green">🔗 이어서</span>' : ''}</div>
+                <div class="q-text">${esc(s.q)}</div>
+                <div class="q-say">
+                  <div class="qs-pw">
+                    <img class="qs-pic" src="img/p-${s.who.pic}.jpg" alt="${esc(s.who.name)} 3D 얼굴">
+                    <span class="qs-smile" aria-hidden="true">😊</span>
+                  </div>
+                  <div class="qs-bub"><b>${esc(s.who.name)}${s.who.role ? ` <em>${esc(s.who.role)}</em>` : ''}</b><span>“${esc(s.say)}”</span></div>
+                </div>
               </div>
-              <div class="qs-bub"><b>${esc(s.who.name)}${s.who.role ? ` <em>${esc(s.who.role)}</em>` : ''}</b><span>“${esc(s.say)}”</span></div>
+              <figure class="q-scene">${sitSceneHtml(s)}</figure>
             </div>
           </div>
           <div class="step-bar" id="stepBar"></div>
@@ -105,7 +139,7 @@ const SIT = {
       return;
     }
     if (!XP.H || XP.H.st !== this.A.x) this.mountXp();
-    el.innerHTML = XP.html();
+    this.paintBoard(el);
     const d = XP.def();
     if (d && d.note) this.setNote(d.note);
   },
@@ -121,9 +155,13 @@ const SIT = {
       done: (text) => this.complete(text),
     });
   },
+  paintBoard(el) {
+    el.innerHTML = XP.html();
+    if (window.XP && XP.afterRender) XP.afterRender();
+  },
   boardRefresh() {
     const el = document.getElementById('svBoard');
-    if (el) el.innerHTML = XP.html();
+    if (el) this.paintBoard(el);
     this.renderLeft();
     const pw = document.querySelector('.qs-pw');
     if (pw) pw.classList.toggle('happy', this.finished);

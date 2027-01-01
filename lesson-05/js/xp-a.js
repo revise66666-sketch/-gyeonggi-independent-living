@@ -17,28 +17,67 @@
     { id: 'skin',   name: '피부과',      room: '진료실 6', sees: '피부를 봐요' },
     { id: 'family', name: '가정의학과',  room: '진료실 7', sees: '어디가 아플지 모를 때 먼저 상담해요' },
   ];
+  /* 아픈 부위 3D 인형(body-picker-3d.png 768×1152) 기준 핀 좌표 % — manifest.lesson05BodyDoll.pins
+     · xPct/yPct = 그림 안에서 아픈 부위의 정확한 위치(작은 점)
+     · 라벨 알약은 몸 바깥 왼쪽/오른쪽 기둥에 두고, 얇은 화살표 선으로 이어 준다 (얼굴·몸을 가리지 않게)
+     · pillY = 왼쪽/오른쪽 기둥에서 알약 중심의 세로 위치(%)
+     · FIG_W/FIG_X = .bm-fig 의 폭(%)과 왼쪽 시작(%) — CSS(.bm-fig)와 같아야 한다 */
+  const FIG_W = 44, FIG_X = 28, PILL_W = 26;
   const SPOTS = [
-    { key: 'eye',   label: '눈',   x: 39, y: 11,   side: 'l' },
-    { key: 'tooth', label: '이',   x: 61, y: 18.5, side: 'r' },
-    { key: 'neck',  label: '목',   x: 50, y: 30,   side: 'l' },
-    { key: 'belly', label: '배',   x: 50, y: 44,   side: 'r' },
-    { key: 'skin',  label: '피부', x: 77, y: 37,   side: 'r' },
-    { key: 'ankle', label: '발목', x: 41, y: 83,   side: 'r' },
+    { key: 'eye',   label: '눈',   sub: '왼쪽 눈',   side: 'l', xPct: 44.3, yPct: 18.3, pillY: 12 },
+    { key: 'neck',  label: '목',   sub: '칼라 위',   side: 'l', xPct: 49.9, yPct: 25.2, pillY: 31 },
+    { key: 'skin',  label: '피부', sub: '손목·손등', side: 'l', xPct: 33.6, yPct: 58.0, pillY: 58 },
+    { key: 'tooth', label: '이',   sub: '입',        side: 'r', xPct: 49.0, yPct: 22.3, pillY: 22.3 },
+    { key: 'belly', label: '배',   sub: '배 가운데', side: 'r', xPct: 50.0, yPct: 46.5, pillY: 46.5 },
+    { key: 'ankle', label: '발목', sub: '왼쪽 발목', side: 'r', xPct: 42.8, yPct: 88.4, pillY: 86 },
   ];
+  const DOLL_SRC = 'img/body-picker-3d.png';
 
-  const FIG = `<svg class="bm-fig" viewBox="0 0 120 180" aria-hidden="true">
-      <circle cx="60" cy="26" r="20" fill="#DCEFFC" stroke="#7DD3FC" stroke-width="2"/>
-      <circle cx="53" cy="22" r="1.8" fill="#0369A1"/><circle cx="67" cy="22" r="1.8" fill="#0369A1"/>
-      <path d="M54 32 Q60 36 66 32" stroke="#0369A1" stroke-width="1.8" fill="none" stroke-linecap="round"/>
-      <rect x="54" y="45" width="12" height="9" rx="3" fill="#DCEFFC" stroke="#7DD3FC" stroke-width="2"/>
-      <rect x="36" y="52" width="48" height="44" rx="14" fill="#DCEFFC" stroke="#7DD3FC" stroke-width="2"/>
-      <rect x="22" y="55" width="11" height="40" rx="5.5" fill="#DCEFFC" stroke="#7DD3FC" stroke-width="2"/>
-      <rect x="87" y="55" width="11" height="40" rx="5.5" fill="#DCEFFC" stroke="#7DD3FC" stroke-width="2"/>
-      <rect x="42" y="95" width="15" height="54" rx="7" fill="#DCEFFC" stroke="#7DD3FC" stroke-width="2"/>
-      <rect x="63" y="95" width="15" height="54" rx="7" fill="#DCEFFC" stroke="#7DD3FC" stroke-width="2"/>
-      <ellipse cx="49" cy="152" rx="10" ry="5" fill="#DCEFFC" stroke="#7DD3FC" stroke-width="2"/>
-      <ellipse cx="71" cy="152" rx="10" ry="5" fill="#DCEFFC" stroke="#7DD3FC" stroke-width="2"/>
-    </svg>`;
+  /* 인형 그림 위에 얇은 화살표 선을 그린다 — 알약(바깥) → 아픈 부위의 작은 점 */
+  function drawBmLines() {
+    const pick = document.getElementById('bmPick'); if (!pick) return;
+    const svg = document.getElementById('bmLines'); if (!svg) return;
+    const fig = pick.querySelector('.bm-fig'); if (!fig) return;
+    const W = pick.clientWidth, H = pick.clientHeight;
+    if (!W || !H || !fig.clientWidth) return;
+    svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+    const pr = pick.getBoundingClientRect(), fr = fig.getBoundingClientRect();
+    let out = '';
+    SPOTS.forEach(sp => {
+      const lbl = pick.querySelector('.bm-pill[data-key="' + sp.key + '"]');
+      const anc = pick.querySelector('.bm-anchor[data-key="' + sp.key + '"]');
+      if (!lbl || !anc) return;
+      const on = lbl.classList.contains('on');
+      const px = fr.left - pr.left + fr.width * sp.xPct / 100;
+      const py = fr.top - pr.top + fr.height * sp.yPct / 100;
+      const br = lbl.getBoundingClientRect();
+      const bx = (sp.side === 'l' ? br.right : br.left) - pr.left;
+      const by = br.top - pr.top + br.height / 2;
+      const dx = px - bx, dy = py - by, len = Math.sqrt(dx * dx + dy * dy) || 1;
+      const ux = dx / len, uy = dy / len, nx = -uy, ny = ux;
+      const tipX = px - ux * 5.2, tipY = py - uy * 5.2;   // 작은 점(반지름 2.8px) 바로 앞까지
+      const head = 7.5, baseX = tipX - ux * head, baseY = tipY - uy * head, hw = 4;
+      const col = on ? '#0369A1' : '#0284C7';
+      out += '<line x1="' + bx.toFixed(1) + '" y1="' + by.toFixed(1) + '" x2="' + (baseX + ux * 1.5).toFixed(1) + '" y2="' + (baseY + uy * 1.5).toFixed(1) + '" stroke="' + col + '" stroke-width="' + (on ? 2.4 : 1.7) + '" stroke-linecap="round" opacity="' + (on ? 1 : .8) + '"/>';
+      out += '<polygon points="' + tipX.toFixed(1) + ',' + tipY.toFixed(1) + ' ' + (baseX + nx * hw).toFixed(1) + ',' + (baseY + ny * hw).toFixed(1) + ' ' + (baseX - nx * hw).toFixed(1) + ',' + (baseY - ny * hw).toFixed(1) + '" fill="' + col + '" opacity="' + (on ? 1 : .85) + '"/>';
+    });
+    svg.innerHTML = out;
+  }
+  let bmRO = null;
+  function bindBmLines() {
+    const pick = document.getElementById('bmPick'); if (!pick) return;
+    if (window.ResizeObserver) {
+      if (!bmRO) bmRO = new ResizeObserver(() => { try { drawBmLines(); } catch (e) { /* */ } });
+      bmRO.disconnect(); bmRO.observe(pick);
+    }
+    const fig = pick.querySelector('.bm-fig');
+    if (fig) { if (fig.complete) drawBmLines(); else fig.addEventListener('load', drawBmLines); }
+    drawBmLines();
+    requestAnimationFrame(drawBmLines);
+  }
+  XP.afterRender = function () { try { bindBmLines(); } catch (e) { /* */ } };
+  window.addEventListener('resize', () => { if (document.getElementById('bmPick')) drawBmLines(); });
+  window.addEventListener('load', () => { if (document.getElementById('bmPick')) drawBmLines(); });
 
   function mkBody(id, cfg) {
     XP.reg(id, {
@@ -65,8 +104,12 @@
         const p2 = this.phase(st) === 2;
         const hs = SPOTS.map(sp => {
           const on = !!st.spots[sp.key];
-          return `<button class="bm-hs ${sp.side === 'l' ? 'l' : 'r'} ${on ? 'on' : ''}" style="left:${sp.x}%;top:${sp.y}%" data-hit="spot:${sp.key}" onclick="XP.hit('spot','${sp.key}')" aria-label="${sp.label}">
-            <span class="bm-dot">${on ? '✓' : ''}</span><span class="bm-lab">${sp.label}</span></button>`;
+          const ax = (FIG_X + FIG_W * sp.xPct / 100).toFixed(2);
+          return `<button class="bm-anchor ${on ? 'on' : ''}" style="left:${ax}%;top:${sp.yPct}%" data-key="${sp.key}" data-hit="spot:${sp.key}" onclick="XP.hit('spot','${sp.key}')" aria-label="${sp.label}"><span class="bm-anchor-dot"></span></button>`;
+        }).join('');
+        const pills = SPOTS.map(sp => {
+          const on = !!st.spots[sp.key];
+          return `<button class="bm-pill ${sp.side} ${on ? 'on' : ''}" style="top:${sp.pillY}%" data-key="${sp.key}" data-hit="spot:${sp.key}" onclick="XP.hit('spot','${sp.key}')" aria-label="${sp.label}"><b>${on ? '✓ ' : ''}${sp.label}</b><small>${sp.sub}</small></button>`;
         }).join('');
         const rooms = DEPTS.map(d => {
           const on = !!st.dept[d.id];
@@ -76,9 +119,11 @@
         return `<div class="bm-stage">
           <div class="bm-sec ${p2 ? 'off' : 'on'}">
             <div class="bm-t">🤕 ${esc(cfg.who)}가 아픈 곳을 몸 그림에서 눌러요</div>
-            <div class="bm">
-              ${FIG}
+            <div class="bm-pick" id="bmPick">
+              <svg class="bm-lines" id="bmLines" aria-hidden="true"></svg>
+              <img class="bm-fig" src="${DOLL_SRC}" alt="아픈 부위를 고르는 전신 학생 3D 그림" draggable="false">
               ${hs}
+              ${pills}
             </div>
             ${cfg.unsure ? `<button class="xbig bm-unsure ${st.unsure ? 'on' : ''}" data-hit="unsure" onclick="XP.hit('unsure')">${st.unsure ? '✓' : '🤔'} 어디가 아픈지 잘 모르겠어요</button>` : ''}
           </div>

@@ -6,6 +6,35 @@
    ============================================================ */
 'use strict';
 
+/* 문제 ID → 질문 카드 오른쪽 3D 상황 장면 */
+const SIT_SCENE = {
+  "S01": { src: "img/sit-S01.jpg", alt: "도서관 책을 들고 시계를 올려다보는 서연" },
+  "S02": { src: "img/f01-done.jpg", alt: "집에서 저녁을 먹고 가방을 싸는 장면" },
+  "S03": { src: "img/sit-S03.jpg", alt: "동아리실에서 시계를 보며 준비하는 도윤" },
+  "S04": { src: "img/st2.jpg", alt: "숙제와 게임 사이에서 고민하는 책상" },
+  "S05": { src: "img/f02-tablet.jpg", alt: "태블릿으로 발표 자료를 보여 주는 장면" },
+  "S06": { src: "img/sit-S06.jpg", alt: "토요일 아침, 할 일 체크판과 시계를 보는 도윤" },
+  "S07": { src: "img/sit-S07.jpg", alt: "비 오는 날 문가에서 후드티와 우비를 두고 고민하는 서연" },
+  "S08": { src: "img/sit-S08.jpg", alt: "매운 떡볶이와 김밥·우동 사이에서 고민하는 도윤" },
+  "S09": { src: "img/sit-S09.jpg", alt: "놀이공원·과학관 그림을 들고 묻는 선생님과 도윤" },
+  "S10": { src: "img/sit-S10.jpg", alt: "목이 아파 메모지를 들고 선생님께 알리는 지훈" },
+  "S11": { src: "img/sit-S11.jpg", alt: "시끄러운 복도에서 귀를 기울이는 친구와 도윤" },
+  "S12": { src: "img/sit-S12.jpg", alt: "도서관에서 메모지로 조용히 알리는 서연" },
+  "S13": { src: "img/f04-phone.jpg", alt: "밤 12시, 침대에서 쇼츠를 보고 있는 장면" },
+  "S14": { src: "img/f05-cafe.jpg", alt: "카페에서 용돈을 생각하는 친구들" },
+  "S15": { src: "img/f04-exam.jpg", alt: "시험 전날 밤, 책상 위 교재와 태블릿" },
+  "S15B": { src: "img/sit-S15B.jpg", alt: "방에서 고개를 떨군 채 시무룩한 도윤" },
+  "S16": { src: "img/f02-dead.jpg", alt: "배터리가 꺼진 태블릿을 든 친구들" },
+  "S16B": { src: "img/f04-class.jpg", alt: "수학 시간, 책상에 앉아 힘들어하는 아이" },
+  "S17": { src: "img/sit-S17.jpg", alt: "갑자기 쏟아진 비를 창밖으로 보는 선생님과 아이" },
+  "S18": { src: "img/f05-msg.jpg", alt: "늦어진다는 문자를 확인하는 장면" },
+};
+function sitSceneHtml(s) {
+  const sc = SIT_SCENE[s.id];
+  if (!sc) return '';
+  return `<img class="q-scene-img" src="${sc.src}" alt="${esc(sc.alt)}" decoding="async">`;
+}
+
 const FACE_SRC = {
   boy: 'img/p-boy.jpg', girl: 'img/p-girl.jpg', wheel: 'img/p-wheel.jpg',
   fteacher: 'img/p-fteacher.jpg', mteacher: 'img/p-mteacher.jpg',
@@ -45,12 +74,17 @@ const SIT = {
       <main class="sv-main">
         <section class="sv-left">
           <div class="q-card">
-            <div class="q-top">
-              <div class="q-face"><img class="q-face-img" src="${faceSrc(s.pic)}" alt="${esc(s.name || '친구')} 3D 얼굴"></div>
-              <div class="q-bubble"><b class="q-who">${esc(s.name || '친구')}</b><span class="q-say">${esc(s.say || '')}</span></div>
+            <div class="q-main">
+              <div class="q-info">
+                <div class="q-top">
+                  <div class="q-face"><img class="q-face-img" src="${faceSrc(s.pic)}" alt="${esc(s.name || '친구')} 3D 얼굴"></div>
+                  <div class="q-bubble"><b class="q-who">${esc(s.name || '친구')}</b><span class="q-say">${esc(s.say || '')}</span></div>
+                </div>
+                <div class="q-chips"><span class="chip em">Q · ${esc(s.id)}</span><span class="chip gray">${esc(s.med)}</span><span class="chip amber">${esc(s.goal)}</span><span class="chip green">${esc(s.title)}</span></div>
+                <div class="q-text">${esc(s.q)}</div>
+              </div>
+              <figure class="q-scene">${sitSceneHtml(s)}</figure>
             </div>
-            <div class="q-chips"><span class="chip em">Q · ${esc(s.id)}</span><span class="chip gray">${esc(s.med)}</span><span class="chip amber">${esc(s.goal)}</span><span class="chip green">${esc(s.title)}</span></div>
-            <div class="q-text">${esc(s.q)}</div>
           </div>
           <div class="step-bar" id="stepBar"></div>
           <div class="sv-opts" id="svOpts"></div>

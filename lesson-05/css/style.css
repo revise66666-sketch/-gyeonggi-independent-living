@@ -887,3 +887,42 @@ body.bd-dragging { cursor: grabbing; }
   .hud-bag .bag-t span { display: none; }
   .hud-bag { overflow: hidden; }
 }
+
+/* ============================================================ BATCH1 · 50:50 분할 + 질문 카드 3D 상황 장면 */
+:root { --q-frame: #0284C7; }
+@media (min-width: 900px) {
+  .sv-main { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+}
+.q-card { background: var(--q-bg); border: 2px solid var(--q-frame); }
+.q-main { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 44%); gap: 12px; align-items: center; }
+.q-info { min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+.q-info .q-chips { margin-bottom: 0; }
+.q-info .q-say { margin-top: 0; }
+.q-text { font-size: clamp(18px, 1.5vw, 22px); line-height: 1.36; }
+.q-scene { margin: 0; padding: 5px; background: #fff; border: 2px solid var(--q-frame); border-radius: 16px; box-shadow: 0 4px 14px rgba(3,105,161,.16); overflow: hidden; }
+.q-scene-img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 10px; background: #E3EEF8; }
+@media (max-width: 899px) {
+  .q-main { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .q-text { font-size: 15px; }
+  .q-info .q-say { margin-top: 2px; }
+  .q-scene { padding: 4px; border-radius: 14px; }
+  .q-scene-img { aspect-ratio: 16 / 9; border-radius: 9px; }
+}
+@media (max-width: 899px) and (min-width: 861px) {
+  .sv { display: block; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+  .sv-top { position: sticky; top: 0; z-index: 20; background: var(--bg); }
+  .sv-main { display: flex; flex-direction: column; gap: 10px; padding: 0 12px 14px; overflow: visible; }
+  .sv-left { min-height: auto; }
+  .sv-dock { overflow: visible; }
+  .sv-board { flex: none; }
+  .sv-board .bd { flex: none; }
+}
+
+@media (min-width: 900px) and (max-width: 1080px) {
+  .q-main { grid-template-columns: minmax(0, 1fr) minmax(0, 36%); gap: 10px; }
+  .q-text { font-size: 17px; }
+  .q-scene { padding: 4px; border-radius: 14px; }
+  .q-scene-img { border-radius: 9px; }
+  .qs-pic { width: 38px; height: 38px; border-radius: 11px; }
+  .qs-bub span { font-size: 12.5px; }
+}
