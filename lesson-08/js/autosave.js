@@ -28,7 +28,7 @@
 
   var CONFIG = {
     // ▼▼▼ Apps Script 배포 후 나온 웹 앱 주소(끝이 /exec)를 여기에 붙여넣으세요. 비어 있으면 데모(로컬 저장) 모드. ▼▼▼
-    ENDPOINT: '',
+    ENDPOINT: 'https://script.google.com/macros/s/AKfycbybUytm7Yi9VianvELhBlXOBhJ6-q_2a7LC_yyrVDVOquoLt-wyBEh5PAxnSGhGoFwYdw/exec',
     // 훈재이(pack_site.py --endpoint ...)가 사이트를 만들 때는 각 차시 js/autosave.js 맨 위에
     //   window.AUTOSAVE_ENDPOINT = 'https://.../exec';
     // 한 줄을 넣어 준다. 그 값이 위 ENDPOINT 보다 우선한다.

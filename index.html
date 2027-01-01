@@ -240,7 +240,7 @@
 
   /* 시트 자동 저장(Apps Script /exec) 연결 상태 — 주소가 비어 있으면 '이 기기에 저장' 문구로 안내한다.
      pack_site.py --endpoint 로 배포할 때 window.AUTOSAVE_ENDPOINT 가 주입되면 시트 자동 저장 문구로 바뀐다. */
-  var SHEET_ENDPOINT = '';
+  var SHEET_ENDPOINT = 'https://script.google.com/macros/s/AKfycbybUytm7Yi9VianvELhBlXOBhJ6-q_2a7LC_yyrVDVOquoLt-wyBEh5PAxnSGhGoFwYdw/exec';
   function sheetConnected() {
     var v = (typeof window.AUTOSAVE_ENDPOINT !== 'undefined' && window.AUTOSAVE_ENDPOINT != null)
       ? window.AUTOSAVE_ENDPOINT : SHEET_ENDPOINT;
