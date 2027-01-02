@@ -1,5 +1,5 @@
 /* ============================================================
-   실전 4 (F06) · 사칭·보이스피싱 전화 거절하고 끊기
+   실전 6 (F06) · 검찰 사칭 전화 거절하고 끊기
    돌발: 통화 중 다른 번호로 수신 대기가 걸려 옴 → 거절하고 원래 통화 이어가기
    ============================================================ */
 'use strict';
@@ -37,7 +37,7 @@ const F06 = {
 
   init(s) {
     if (SIM._t) { clearInterval(SIM._t); SIM._t = null; }
-    s.clock = '6:20'; s.batt = 58; s.safety = 74; s.manner = 72;
+    s.clock = '4:10'; s.batt = 58; s.safety = 74; s.manner = 72;
     s.hots = { note: false, phone: false, me: false };
     s.bag = [];
     s.view = 'incoming';
@@ -70,8 +70,8 @@ const F06 = {
       ];
     }
     return {
-      time: s.clock === '6:20' ? this.time : '오후 ' + s.clock,
-      loc: this.loc, top: s.ended ? '실전 4 · 마무리 활동' : '',
+      time: s.clock === '4:10' ? this.time : '오후 ' + s.clock,
+      loc: this.loc, top: s.ended ? '실전 6 · 마무리 활동' : '',
       safety: s.safety, manner: s.manner, bag: s.bag,
       tint: p.spamBlocked ? 'happy' : ((s.phish || s.mistakes.length || s.waiting) ? 'warn' : 'ok'),
       goals
@@ -265,7 +265,7 @@ const F06 = {
   confirmCallAction() {
     const s = SIM.s, p = s.post; if (!s.ended || s.blocked || s.cconfirm !== 'block') return;
     s.cconfirm = '';
-    Snd.ok(); s.blocked = true; s.clock = '6:24'; this.upd(); SIM.updHud();
+    Snd.ok(); s.blocked = true; s.clock = '4:14'; this.upd(); SIM.updHud();
     SIM.flash('번호를 차단했어요. 이제 보호자·선생님께 있었던 일을 알려요.', 'good');
     this.safeLater(() => {
       if (SIM.s !== s || !s.ended) return;
@@ -308,7 +308,7 @@ const F06 = {
     const s = SIM.s, p = s.post;
     if (!s.ended || !s.blocked || s.notified) return;
     if (!(p.toldMom || p.toldTeacher)) { Snd.err(); SIM.flash('보호자나 선생님께 먼저 말로 이야기해요.', 'bad'); return; }
-    Snd.ping(); s.notified = true; p.stage = 'spam'; s.clock = '6:27'; this.upd(); SIM.updHud();
+    Snd.ping(); s.notified = true; p.stage = 'spam'; s.clock = '4:17'; this.upd(); SIM.updHud();
     SIM.flash('메시지를 보냈어요! 이제 문자 스팸함을 확인해요.', 'good');
     this.safeLater(() => {
       if (SIM.s !== s) return;
@@ -323,7 +323,7 @@ const F06 = {
   blockSpam() {
     const s = SIM.s, p = s.post;
     if (p.spamBlocked) return;
-    Snd.ok(); p.spamBlocked = true; p.spamOpen = false; s.clock = '6:30'; this.upd(); SIM.updHud();
+    Snd.ok(); p.spamBlocked = true; p.spamOpen = false; s.clock = '4:20'; this.upd(); SIM.updHud();
     SIM.flash('의심 문자를 차단하고 신고했어요! 스팸함에 의심 문자가 없어요.', 'good');
     this.safeLater(() => {
       if (SIM.s !== s) return;
@@ -379,12 +379,12 @@ const F06 = {
         <div class="card"><b>차단·신고한 문자</b>070-7124-8890 · [검찰청] 사칭 문자</div>`;
     } else if (p.spamOpen) {
       body = `<button class="mini-btn" style="align-self:flex-start" onclick="F06.spamBack()">← 스팸함</button>
-        <div class="card warn"><b>070-7124-8890 · 오늘 오후 6:21</b>[검찰청] 고객님 명의로 대출이 잘못되어 확인이 필요합니다. 지금 확인하지 않으면 불이익이 있을 수 있어요.<br>http://help-check.example</div>
+        <div class="card warn"><b>070-7124-8890 · 오늘 오후 4:11</b>[검찰청] 고객님 명의로 대출이 잘못되어 확인이 필요합니다. 지금 확인하지 않으면 불이익이 있을 수 있어요.<br>http://help-check.example</div>
         <div class="pa-s">스팸함에 있던 의심 문자예요. 답장하거나 링크를 누르지 말고 차단·신고해요.</div>
         <button class="pa-pbtn" onclick="F06.blockSpam()">🚫 이 문자 차단하고 신고하기</button>`;
     } else {
       body = `<div class="card hi"><b>🚫 스팸함</b>스팸으로 걸러진 문자가 1통 있어요.</div>
-        <button class="pa-spam-row" onclick="F06.openSpam()"><span>⚠️</span><span><b>070-7124-8890 · 오늘 오후 6:21</b><small>[검찰청] 고객님 명의로 대출이 잘못되어 확인이 필요합니다…</small></span></button>
+        <button class="pa-spam-row" onclick="F06.openSpam()"><span>⚠️</span><span><b>070-7124-8890 · 오늘 오후 4:11</b><small>[검찰청] 고객님 명의로 대출이 잘못되어 확인이 필요합니다…</small></span></button>
         <div class="pa-s">문자를 눌러 내용을 확인하고 차단·신고해요.</div>`;
     }
     return phStatus(s.clock, s.batt) + `<div class="ph-head">

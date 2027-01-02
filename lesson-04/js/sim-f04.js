@@ -23,7 +23,7 @@ L04_SIM_CTRL.F04 = {
   },
 
   init(s) {
-    s.clock = '5:05';
+    s.clock = '4:30';
     s.bag = [{ icon: '🏷️', name: '행사 POP', sub: '1+1·2+1 행사 상품과 가격' }];
     s.popRead = false; s.doorOpen = false;
     s.chips = 0; s.pie = 0; s.refused = false; s.tempted = false;

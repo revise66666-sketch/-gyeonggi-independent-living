@@ -24,7 +24,7 @@ L04_SIM_CTRL.F05 = {
   },
 
   init(s) {
-    s.clock = '7:20';
+    s.clock = '8:40';
     s.bag = [{ icon: '📱', name: '배달앱 화면', sub: '최소주문 15,000원 · 배달비 3,000원' }];
     s.pickupDecided = false; s.appRead = false; s.doorOpen = false;
     s.tagSeen = false; s.umbrella = 0; s.tissue = 0;

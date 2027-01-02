@@ -10,11 +10,11 @@ const F05 = {
   id: 'F05', badge: '⭐ 실전 적용 5', isGeneralization: true, short: '체육관 별명·장난 대처', title: '체육관 쉬는 시간, 그 별명은 싫어',
   loc: '체육관 · 체육 시간 전', time: '체육 전 쉬는 시간', world: 'img/w-f05.jpg', startScene: 'base',
   scenes: {
-    base: { img: 'img/w-f05.jpg', name: '쉬는 시간 교실' },
+    base: { img: 'img/w-f05.jpg', name: '체육 시간 전 체육관' },
     tense: { img: 'img/f05-b.jpg', name: '또 별명을 부르며 놀려요' },
     heart: { img: 'img/f05-c.jpg', name: '선생님께 이야기하기' },
     warm: { img: 'img/f05-d.jpg', name: '선생님이 도와주셔서 화해' },
-    clue: { img: 'img/f05-e.jpg', name: '책상 위 이름표와 학급 약속' },
+    clue: { img: 'img/f05-e.jpg', name: '이름표와 학급 말 약속 게시판' },
   },
   intro: {
     situation: '체육 시간 전 쉬는 시간, 체육관에서 친구 태윤이가 내 키를 줄여 부르는 별명 “꼬마”를 계속 불러요. 여러 친구들이 보는 앞이고, 단체방에도 별명을 올렸어요. 나는 그 별명이 싫어요. 웃으며 넘어갔더니 오늘도 또 불러요. 침착하게 “그만해줘”라고 말하고, 계속되면 선생님께 도움을 요청해요.',
@@ -30,7 +30,7 @@ const F05 = {
 
   clues: [
     { id: 'nametag', icon: '🪪', name: '내 이름표', hot: { x: 35, y: 66, label: '내 이름표' },
-      view: { kind: 'real', src: 'img/f05-c1.jpg', title: '내 책상 위 이름표', cap: '내 이름은 “지훈”이에요. 별명이 아니라 내 이름으로 불러 주면 좋겠어요.',
+      view: { kind: 'real', src: 'img/f05-c1.jpg', title: '내 이름표', cap: '내 이름은 “지훈”이에요. 별명이 아니라 내 이름으로 불러 주면 좋겠어요.',
         rows: [['반', '2학년 1반'], ['내 이름', '지훈'], ['내 마음', '이름으로 불러 주면 좋겠어요']] } },
     { id: 'rules', icon: '📋', name: '학급 말 약속 게시판', hot: { x: 72, y: 20, label: '학급 말 약속 게시판' },
       view: { kind: 'real', src: 'img/f05-c2.jpg', title: '2학년 1반 말 약속', cap: '1. 서로의 이름을 바르게 불러요. 2. 싫다는 말을 들으면 멈춰요. 3. 장난이 계속되면 선생님께 알려요.',
@@ -39,7 +39,7 @@ const F05 = {
   people: [
     { name: '태윤', talk: 'jimin', avatar: 'img/av-wheel.jpg', hot: { x: 64, y: 34, label: '태윤이와 대화' }, when: s => !s.fired.ev1 },
     { name: '태윤', talk: 'hold', avatar: 'img/av-wheel.jpg', hot: { x: 64, y: 34, label: '태윤이와 다시 대화' }, when: s => !!s.fired.ev1, urgent: true },
-    { name: '담당 선생님', talk: 'teacher', avatar: 'img/av-mteacher.jpg', hot: { x: 86, y: 22, label: '담당 선생님과 대화' } },
+    { name: '담당 선생님', talk: 'teacher', avatar: 'img/av-mteacher.jpg', hot: { x: 81, y: 45, label: '담당 선생님과 대화' } },
   ],
   talks: {
     jimin: {
@@ -87,7 +87,7 @@ const F05 = {
         { say: '“선생님: 우리 반 말 약속을 기억하나요? 1번 약속이 무엇이었지요?”',
           choices: [
             { t: '“서로의 이름을 바르게 부르는 거예요. 그리고 싫다는 말을 들으면 멈추는 거예요.”', ok: true, reply: '“정확해요! 약속을 잘 기억하고 있네요.”', replyFace: '😊', replyLabel: '칭찬' },
-            { t: '“잘 기억나지 않아요.”', react: { face: '🙂', label: '설명', line: '“교실 뒤 게시판에 붙어 있어요. 한번 읽어 보세요.”' } },
+            { t: '“잘 기억나지 않아요.”', react: { face: '🙂', label: '설명', line: '“체육관 입구 게시판에 붙어 있어요. 한번 읽어 보세요.”' } },
             { t: '“장난은 다 괜찮다는 약속이요.”', react: { face: '😟', label: '아쉬움', line: '“아니에요. 상대가 싫어하면 멈추는 게 약속이에요.”' } },
           ],
           repairGood: '“다시 생각해 봤어요. 서로의 이름을 바르게 부르고, 싫다는 말을 들으면 멈추는 약속이요.”',

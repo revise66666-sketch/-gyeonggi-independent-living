@@ -48,6 +48,26 @@ body.vn-on { overflow: hidden; }
   color: #1f2430;
 }
 
+/* ---------- 배경 스크림 (인물·글래스 UI 분리 보강) ----------
+   .vn-bg 바로 위(배경 레이어 위, 인물 카드·UI 아래)에 아주 옅게 깔아,
+   복잡한 3D 장면에서도 인물과 말풍선·칩이 또렷하게 뜨도록 한다. */
+#vn-stage .vn-bg {
+  isolation: isolate;
+}
+#vn-stage .vn-bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+#vn-stage.vn-mode-sit .vn-bg::after {
+  background: rgba(255, 251, 245, 0.18);
+}
+#vn-stage.vn-mode-sim .vn-bg::after {
+  background: rgba(15, 23, 42, 0.22);
+}
+
 /* ---------- 상황연습 · 코칭 모드 (💡 연습) ---------- */
 /* 배경: 살짝 밝고 부드럽게 (연습장 느낌) */
 #vn-stage.vn-mode-sit .vn-bg-layer {

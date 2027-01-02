@@ -26,7 +26,7 @@ const F04 = {
   SW: ['담당 선생님과 1:1 대화방인지 확인했어요', '사유와 도착 예정 시각을 함께 적어요', '죄송합니다, 존댓말로 보내요'],
 
   init(s) {
-    s.app = 'home'; s.thread = null; s.clock = '9:05'; s.batt = 71; s.wifi = true;
+    s.app = 'home'; s.thread = null; s.clock = '8:50'; s.batt = 71; s.wifi = true;
     s.safety = 72; s.manner = 70;
     s.bag = [{ icon: '📌', name: '실습 일정 안내', sub: '오늘 오전 9시 실습 시작 · 늦으면 실습 담당 차성민 선생님께 1:1로 미리 연락해요.' }];
     s.hots = { sign: false, phone: false };
@@ -83,18 +83,18 @@ const F04 = {
     if (id === 'sign') {
       if (s.extra) {
         const first2 = !s.readSign2; s.readSign2 = true; s.hots.sign = true;
-        if (first2 && !s.bag.some(b => b.name === '열차 정체 안내')) s.bag.push({ icon: '🚌', name: '열차 정체 안내', sub: '앞 차량 정체로 약 5분 더 지연 · 도착 예정 9시 25분. 선생님께 다시 알려요.', pop: true });
+        if (first2 && !s.bag.some(b => b.name === '열차 정체 안내')) s.bag.push({ icon: '🚆', name: '열차 정체 안내', sub: '앞 열차 정체로 약 5분 더 지연 · 도착 예정 9시 25분. 선생님께 다시 알려요.', pop: true });
         this.upd();
         SIM.focus('traffic');
-        SIM.zoom('열차 정체 안내', first2 ? '단서 획득 · 정체로 5분 더 지연, 9시 25분 도착 예정' : '', { icon: '🚌', name: '열차 안내 방송' });
+        SIM.zoom('열차 정체 안내', first2 ? '단서 획득 · 정체로 5분 더 지연, 9시 25분 도착 예정' : '', { icon: '🚆', name: '열차 안내 방송' });
         if (first2) Snd.ok();
         return;
       }
       const first = !s.hots.sign; s.hots.sign = true; s.readSign = true;
-      if (first) s.bag.push({ icon: '🚌', name: '열차 지연 안내', sub: '열차 고장으로 약 15분 지연 · 도착 예정 9시 20분. 늦으면 담당 선생님께 1:1로 미리 연락해요.', pop: true });
+      if (first) s.bag.push({ icon: '🚆', name: '열차 지연 안내', sub: '열차 고장으로 약 15분 지연 · 도착 예정 9시 20분. 늦으면 담당 선생님께 1:1로 미리 연락해요.', pop: true });
       this.upd();
       SIM.focus('sign');
-      SIM.zoom('열차 지연 안내', first ? '단서 획득 · 15분 지연, 9시 20분 도착 예정' : '', { icon: '🚌', name: '열차 안내 방송' });
+      SIM.zoom('열차 지연 안내', first ? '단서 획득 · 15분 지연, 9시 20분 도착 예정' : '', { icon: '🚆', name: '열차 안내 방송' });
       if (first) Snd.ok();
     } else if (id === 'phone') {
       s.hots.phone = true; s.app = 'home'; s.thread = null; Snd.pop(); this.upd();
@@ -139,7 +139,7 @@ const F04 = {
       ${th.unread ? '<span class="unread"></span>' : ''}<span class="tm">${tm}</span></button>`;
     return phHeader({ title: '문자', sub: '메시지', av: '💬', hue: 140, onback: 'F04.openApp("home")', menu: false }) +
       `<div class="ph-body" style="padding-top:2%"><div class="th-list">
-        ${row('group', t.group, '8:50')}${row('teacher', t.teacher, '어제')}${t.invite ? row('invite', t.invite, '9:06') : ''}
+        ${row('group', t.group, '8:50')}${row('teacher', t.teacher, '어제')}${t.invite ? row('invite', t.invite, '8:51') : ''}
       </div>
       ${t.teacher && s.openedTeacher ? `<div class="card ok" style="margin-top:6px">늦는 연락은 <b style="display:inline">담당 선생님과 1:1</b>로 해요. 단체방은 모두가 봐요.</div>` : ''}
       </div>`;
@@ -238,7 +238,7 @@ const F04 = {
   reTimeFoot() {
     const s = SIM.s;
     const chips = ['선생님, 열차가 정체돼서 5분 더 늦어질 것 같아요. 9시 25분에 도착합니다.', '선생님, 9시 20분에 도착해요.', '죄송합니다. 9시 25분에 도착할 예정입니다.']; 
-    return `<div class="act-hint">🚌 정체로 5분 더 늦어졌어요. 선생님께 도착 시각을 다시 알려요</div>
+    return `<div class="act-hint">🚆 정체로 5분 더 늦어졌어요. 선생님께 도착 시각을 다시 알려요</div>
       <div class="chips-row">${chips.map(c => `<button class="qchip" onclick="F04.chip('${esc(c)}')">＋ ${esc(c)}</button>`).join('')}</div>
       <div class="cmp">
         <span class="plus">＋</span>
@@ -365,7 +365,7 @@ const F04 = {
     const s = SIM.s;
     if (!s.pollShown) {
       s.pollShown = true;
-      s.threads.group.msgs.push({ t: 'date', x: '오늘 오전 9:06' });
+      s.threads.group.msgs.push({ t: 'date', x: '오늘 오전 8:51' });
       s.threads.group.msgs.push({ t: 'in', x: '점심 뭐 먹을래요? 투표해 주세요!', by: '민지' });
       s.threads.group.msgs.push({ t: 'poll', title: '오늘 점심 투표', options: ['김치찌개', '돈까스'] });
       s.threads.group.unread = (s.threads.group.unread || 0) + 1;
@@ -423,9 +423,9 @@ const F04 = {
   startExtra() {
     const s = SIM.s;
     if (s.extra) return;
-    s.extra = true; s.clock = '9:12'; s.hots.sign = false;
+    s.extra = true; s.clock = '8:57'; s.hots.sign = false;
     this.upd();
-    SIM.showPush({ icon: '🚌', color: '#ff9f0a', title: '열차 안내 방송', text: '앞 차량 정체로 5분 더 지연 · 도착 예정 9시 25분', onclick: 'F04.onHot("sign")', stay: 9000 });
+    SIM.showPush({ icon: '🚆', color: '#ff9f0a', title: '열차 안내 방송', text: '앞 차량 정체로 5분 더 지연 · 도착 예정 9시 25분', onclick: 'F04.onHot("sign")', stay: 9000 });
   },
   sendReTime() {
     const s = SIM.s; const t = s.text.trim();

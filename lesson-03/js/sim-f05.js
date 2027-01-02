@@ -1,6 +1,6 @@
 /* ============================================================
    실전 5 (F05) · 주말 용돈과 약속 우선순위
-   시작(토요일 아침 방) → 용돈기입장·친구 문자 확인 → 우선순위 순서표
+   시작(토요일 아침 거실 소파) → 용돈기입장·친구 문자 확인 → 우선순위 순서표
    → (오선택 시 월요일 아침 결과 체험 → 수습) → 결과 카드 뒤집기 → 친구와 대화 → 등교
    ============================================================ */
 'use strict';
@@ -19,7 +19,7 @@ const F05 = window.L03_SIM_CTRL.F05 = {
     msg: { img: 'img/f05-msg.jpg', label: '친구 최유진이 보낸 문자' },
     decide: { img: 'img/f05-decide.jpg', label: '세 가지 카드를 나란히 놓고 생각해요' },
     oops: { img: 'img/f05-oops.jpg', label: '월요일 아침 · 버스비가 없어요!' },
-    cafe: { img: 'img/f05-cafe.jpg', label: '토요일 오후 2시 · 카페 약속' },
+    cafe: { img: 'img/f05-cafe.jpg', label: '토요일 오후 3시 · 카페 약속' },
     bus: { img: 'img/f05-bus.jpg', label: '월요일 아침 · 교통비로 버스를 타요' },
   },
   CLUES: {
@@ -46,7 +46,7 @@ const F05 = window.L03_SIM_CTRL.F05 = {
   },
 
   hud(s) {
-    const time = s.phase === 'end' ? '월요일 오전 7:50' : (s.phase === 'talk' ? '토요일 오후 2:00' : '토요일 오전 10:15');
+    const time = s.phase === 'end' ? '월요일 오전 7:50' : (s.phase === 'talk' ? '토요일 오후 3:00' : '토요일 오전 11:00');
     return {
       time, sd: s.sd, plan: s.plan, bag: s.bag.map(b => Object.assign({}, b)),
       tint: s.phase === 'end' ? 'happy' : (s.phase === 'oopsout' ? 'warn' : 'ok'),
@@ -82,7 +82,7 @@ const F05 = window.L03_SIM_CTRL.F05 = {
       const first = !s.seen.msg; s.seen.msg = true;
       if (first) { s.bag.push(Object.assign({ pop: true }, this.CLUES.msg)); s.plan += 6; Snd.ok(); }
       SIM.scene('msg', true); SIM.upd();
-      SIM.item(this.CLUES.msg, first ? '단서 획득 · 토요일 2시 카페 약속!' : '', () => { SIM.scene('start', true); this.checkExplore(); });
+      SIM.item(this.CLUES.msg, first ? '단서 획득 · 토요일 3시 카페 약속!' : '', () => { SIM.scene('start', true); this.checkExplore(); });
     }
   },
   checkExplore() {
@@ -99,7 +99,7 @@ const F05 = window.L03_SIM_CTRL.F05 = {
 
   friendTalk() {
     return {
-      who: '최유진', face: simFace('girl'), role: '친구 · 토요일 2시 카페',
+      who: '최유진', face: simFace('girl'), role: '친구 · 토요일 3시 카페',
       steps: [
         { say: '토요일 카페 가면 <b>굿즈</b>도 살 거지?',
           choices: [
@@ -109,18 +109,18 @@ const F05 = window.L03_SIM_CTRL.F05 = {
           ] },
         { say: '다음 주 버스비는 남겨 뒀지?',
           choices: [
-            { t: '응, 용돈을 받으면 제일 먼저 교통비를 떼어 둘게.', after: '완벽해! 그럼 토요일 2시에 보자!' },
+            { t: '응, 용돈을 받으면 제일 먼저 교통비를 떼어 둘게.', after: '완벽해! 그럼 토요일 3시에 보자!' },
             { t: '아직 안 정했어.', bad: '제일 먼저 남길 돈을 정해야 해.' },
           ] },
       ],
-      closing: '그럼 토요일 2시에 카페에서 만나!',
+      closing: '그럼 토요일 3시에 카페에서 만나!',
       endNote: '꼭 필요한 돈을 먼저 남기면, 약속도 즐길 수 있어요.',
       onBad: () => { SIM.s.mistakes += 1; SIM.s.sd -= 6; SIM.upd(); },
       onDone: () => {
         const s = SIM.s; s.phase = 'talk';
         SIM.scene('cafe', true); SIM.upd();
         SIM.dlg({
-          pic: 'girl', who: '최유진', text: '토요일 2시, 카페에서 즐겁게 수다를 떨었어요. 굿즈는 구경만 했어요.',
+          pic: 'girl', who: '최유진', text: '토요일 3시, 카페에서 즐겁게 수다를 떨었어요. 굿즈는 구경만 했어요.',
           buttons: [{ t: '월요일 아침이 됐어요', pri: true, fn: () => { SIM.closeDlg(); s.phase = 'end'; SIM.scene('bus', true); SIM.upd(); this.endDialog(); } }],
         });
       },
@@ -146,7 +146,7 @@ const F05 = window.L03_SIM_CTRL.F05 = {
     if (s.phase === 'order') return this.boardOrder(s);
     if (s.phase === 'flip') return this.boardFlip(s);
     if (s.phase === 'talk') {
-      return `<div class="sb-head"><b>☕ 토요일 2시 · 카페</b><small>친구와 약속 이야기를 해요</small></div>
+      return `<div class="sb-head"><b>☕ 토요일 3시 · 카페</b><small>친구와 약속 이야기를 해요</small></div>
         <div class="sb-note">교통비를 먼저 남기고, 남는 만큼만 쓰기로 했어요.</div>`;
     }
     if (s.phase === 'end') {

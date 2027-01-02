@@ -15,7 +15,7 @@ const F05 = {
   },
   /* 단독 장면 컷(1280×720) 4컷 — 흐릿한 2×2 시트 대신 풀프레임 고화질 */
   scenes: {
-    base: { z: 1, label: '우리 집' },
+    base: { z: 1, label: '할머니 댁' },
     photo: { img: 'img/sc-f05-photo.jpg', label: '가족사진 액자 앞' },
     teacher: { img: 'img/sc-f05-teacher.jpg', label: '선생님 곁으로' },
     scam: { img: 'img/sc-f05-scam.jpg', label: '앗! 사기 문자의 링크였어요', hotIds: ['phone'], hotPos: { phone: [50, 68] } },
@@ -29,19 +29,19 @@ const F05 = {
   SCAM2_NUM: '010-7749-•205',
 
   init(s) {
-    s.app = 'home'; s.thread = null; s.clock = '8:20'; s.batt = 62; s.wifi = true;
+    s.app = 'home'; s.thread = null; s.clock = '9:10'; s.batt = 62; s.wifi = true;
     s.safety = 70; s.manner = 72;
     s.bag = [{ icon: '🪪', name: '아빠 연락처 카드', sub: '아빠 · ' + this.MOM_NUM + ' (집 031-511-••••). 저장된 진짜 번호예요. 문자를 보낸 번호와 꼭 대조해요.' }];
     s.hots = { photo: false, phone: false, teacher: false };
     s.readContactMom = false; s.checkedSender = false;
     s.threads = {
       scam: { name: this.SCAM_NUM, sub: '저장하지 않은 번호 · 문자', av: '?', hue: 205, unread: 1, blocked: false, msgs: [
-        { t: 'date', x: '오늘 오후 8:05' },
+        { t: 'date', x: '오늘 오후 8:55' },
         { t: 'in', x: '아빠야. 폰 액정이 깨져서 수리 맡겼어. 지금 임시 번호로 연락하는 거야.', by: '?' },
         { t: 'in', x: '급하게 결제할 게 있어서 그래. 방금 온 인증번호 좀 보내줘.', by: '?' },
         { t: 'link', x: '[인증번호 확인 링크]' }
       ] },
-      mom: { name: '아빠', sub: '문자 · 저장된 연락처', av: '엄', hue: 25, unread: 0, msgs: [
+      mom: { name: '아빠', sub: '문자 · 저장된 연락처', av: '아', hue: 25, unread: 0, msgs: [
         { t: 'date', x: '어제 오후 9:10' },
         { t: 'in', x: '오늘 저녁은 집에서 먹어. 이따 봐!', by: '아빠' }
       ] },
@@ -159,7 +159,7 @@ const F05 = {
     const un = (s.threads.scam.unread && !s.threads.scam.blocked ? 1 : 0) + (s.threads.scam2 && s.threads.scam2.unread && !s.threads.scam2.blocked ? 1 : 0);
     const app = (k, ico, name, bg, badge) => `<button class="hs-app" onclick="F05.openApp('${k}')"><span class="ai" style="background:${bg}">${ico}</span>${badge ? `<span class="bdg">${badge}</span>` : ''}<span>${name}</span></button>`;
     return `<div class="home-scr">
-      <div class="hs-clock"><b>${esc(s.clock)}</b><span>수요일 · 우리 집</span></div>
+      <div class="hs-clock"><b>${esc(s.clock)}</b><span>수요일 · 할머니 댁</span></div>
       <div class="hs-grid">
         ${app('msgs', '💬', '문자', '#34c759', un)}
         ${app('contact', '👤', '연락처', '#5e5ce6', 0)}
@@ -183,7 +183,7 @@ const F05 = {
       ${th.unread && !th.blocked ? '<span class="unread"></span>' : ''}<span class="tm">${tm}</span></button>`;
     return phHeader({ title: '문자', sub: '메시지', av: '💬', hue: 140, onback: 'F05.openApp("home")', menu: false }) +
       `<div class="ph-body" style="padding-top:2%"><div class="th-list">
-        ${t.scam.blocked ? '' : row('scam', t.scam, '8:05')}${t.scam2 ? row('scam2', t.scam2, '8:34') : ''}${row('mom', t.mom, '어제')}${row('teacher', t.teacher, '어제')}
+        ${t.scam.blocked ? '' : row('scam', t.scam, '8:55')}${t.scam2 ? row('scam2', t.scam2, '9:24') : ''}${row('mom', t.mom, '어제')}${row('teacher', t.teacher, '어제')}
       </div>
       ${t.scam.blocked ? `<div class="card ok" style="margin-top:6px">모르는 번호를 차단하고 스팸으로 신고했어요. 저장된 연락처(아빠 · 담임 선생님)는 그대로 남아 있어요.</div>` : ''}
       </div>`;
@@ -243,7 +243,7 @@ const F05 = {
     const row = (av, hue, name, sub, num) => `<div class="pk-row" style="cursor:default"><span class="av" style="background:${hueBg(hue)};color:${hueFg(hue)}">${esc(av)}</span><span><b>${esc(name)}</b><small>${esc(sub)} · ${esc(num)}</small></span></div>`;
     return phHeader({ title: '연락처', sub: '저장된 연락처', av: '👤', hue: 250, onback: 'F05.openApp("home")', menu: false }) +
       `<div class="ph-body">
-        ${row('엄', 25, '아빠', '가족', this.MOM_NUM)}
+        ${row('아', 25, '아빠', '가족', this.MOM_NUM)}
         ${row('담', 150, '담임 선생님', '학교', '010-8105-••••')}
         ${row('실', 150, '실습 담당 선생님', '기관', '010-2741-••••')}
         ${row('민', 205, '민지', '친구', '010-9022-••••')}
@@ -514,9 +514,9 @@ const F05 = {
   startScam2() {
     const s = SIM.s;
     if (s.scam2) return;
-    s.scam2 = true; s.clock = '8:34';
+    s.scam2 = true; s.clock = '9:24';
     s.threads.scam2 = { name: this.SCAM2_NUM, sub: '저장하지 않은 번호 · 문자', av: '?', hue: 205, unread: 1, blocked: false, msgs: [
-      { t: 'date', x: '오늘 오후 8:34' },
+      { t: 'date', x: '오늘 오후 9:24' },
       { t: 'in', x: '[Web발신] 본인명의 결제 48만 원이 승인되었습니다. 가맹점: ○○페이', by: '?' },
       { t: 'in', x: '본인이 결제하지 않았다면 아래 링크에서 취소하세요.', by: '?' },
       { t: 'link', x: '[결제 취소 확인 링크]' },

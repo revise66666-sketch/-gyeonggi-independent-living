@@ -1,5 +1,5 @@
 /* ============================================================
-   실전 5 (F07) · 다친 친구 보고 119에 위치 알리기
+   실전 7 (F07) · 시외버스터미널 앞, 다친 친구 보고 119에 위치 알리기
    돌발: 119가 "그곳은 차가 다니는 길가 아닌가요? 안전한 곳으로 옮겼나요?"라고 추가로 물어요
    ============================================================ */
 'use strict';
@@ -31,7 +31,7 @@ const F07 = {
       label: '현재 위치 말하기',
       opts: [
         { t: '시외버스터미널 앞 버스 정류장이에요.', ok: true },
-        { t: '집 근처예요.', fb: '학교 이름처럼 찾기 쉬운 곳을 말해요.' },
+        { t: '집 근처예요.', fb: '터미널 이름처럼 찾기 쉬운 곳을 말해요.' },
         { t: '잘 모르겠어요.', fb: '가까운 학교·건물·버스 정류장 이름을 말해요.' }
       ], reply: '네, 위치 알겠습니다. 그곳은 차가 다니는 길가 아닌가요? 안전한 곳으로 옮겼나요?'
     },
@@ -63,7 +63,7 @@ const F07 = {
 
   init(s) {
     if (SIM._t) { clearInterval(SIM._t); SIM._t = null; }
-    s.clock = '3:05'; s.batt = 72; s.safety = 74; s.manner = 72;
+    s.clock = '4:20'; s.batt = 72; s.safety = 74; s.manner = 72;
     s.hots = { sign: false, friend: false, safe: false, phone: false };
     s.moved = false;
     s.bag = [];
@@ -93,8 +93,8 @@ const F07 = {
       ];
     }
     return {
-      time: s.ended ? '오후 ' + s.clock : (s.connected ? '오후 3:06' : this.time),
-      loc: this.loc, top: s.ended ? '실전 5 · 마무리 활동' : '',
+      time: s.ended ? '오후 ' + s.clock : (s.connected ? '오후 4:21' : this.time),
+      loc: this.loc, top: s.ended ? '실전 7 · 마무리 활동' : '',
       safety: s.safety, manner: s.manner, bag: s.bag,
       tint: s.ended ? 'happy' : (s.mistakes.length ? 'warn' : 'ok'),
       goals
@@ -129,7 +129,7 @@ const F07 = {
     if (id === 'sign') {
       const first = !s.hots.sign; s.hots.sign = true;
       if (first) {
-        s.bag.push({ icon: '🚏', kind: 'sign', name: '위치 표지판', title: '시외버스터미널 앞', img: 'img/c-f05-sign.jpg', caption: '시외버스터미널 앞 버스 정류장 (103번)이에요.', sub: '버스 정류장', badge: '103번', sub2: '시외버스터미널 앞 버스 정류장 (103번)', pop: true });
+        s.bag.push({ icon: '🚏', kind: 'sign', name: '위치 표지판', title: '시외버스터미널 앞', img: 'img/c-f07-sign.jpg', caption: '시외버스터미널 앞 버스 정류장 (103번)이에요.', sub: '버스 정류장', badge: '103번', sub2: '시외버스터미널 앞 버스 정류장 (103번)', pop: true });
         SIM.updHud();
       }
       /* 무대의 정류장 표지판을 누르면 가방과 똑같이 실물 확대 모달을 바로 띄운다 */
@@ -173,7 +173,7 @@ const F07 = {
   caller() { return { name: '119 구급대', num: '119', sub: '긴급전화', av: '119', hue: 0, photo: 'img/p-f05-medic.jpg' }; },
   phoneHtml() {
     const s = SIM.s, c = this.caller();
-    const st = { time: s.connected ? '3:06' : s.clock, batt: s.batt };
+    const st = { time: s.connected ? '4:21' : s.clock, batt: s.batt };
     if (s.view === 'ended') return this.postPhone();
     if (s.view === 'connecting') return callConnectingHtml(c, Object.assign({ onCancel: 'F07.cancelDial()' }, st));
     if (s.view === 'dial') return callDialerHtml(Object.assign({
@@ -258,7 +258,7 @@ const F07 = {
     if (!s.sayDone[4]) { Snd.err(); SIM.flash('아직 안내에 답하지 않았어요. 화면 아래 말할 문장을 골라요.', 'bad'); return; }
     Snd.hangup();
     if (SIM._t) { clearInterval(SIM._t); SIM._t = null; }
-    s.ended = true; s.view = 'ended'; s.sayOpen = false; s.phase = 'post'; s.clock = '3:09'; s.post.stage = 'wait'; this.upd();
+    s.ended = true; s.view = 'ended'; s.sayOpen = false; s.phase = 'post'; s.clock = '4:24'; s.post.stage = 'wait'; this.upd();
     this.safeLater(() => {
       if (SIM.s !== s || !s.ended || s.post.stage !== 'wait') return;
       this.upd();
@@ -300,7 +300,7 @@ const F07 = {
   },
   arrive() {
     const s = SIM.s, p = s.post;
-    p.stage = 'wave'; s.clock = '3:12';
+    p.stage = 'wave'; s.clock = '4:27';
     SIM.cut({ img: 'img/w-f05b.jpg', tag: '장면 전환 · 구급차 도착', loc: '시외버스터미널 앞 인도', title: '구급차 도착!', sub: '구급대원이 들것을 들고 달려와요. 손을 흔들어 위치를 알려요', btn: '손 흔들기 →', onDone: () => { this.upd(); SIM.flash('손을 크게 흔들어 위치를 알려요!', 'good'); } });
   },
   wave() {
@@ -312,7 +312,7 @@ const F07 = {
   waveOk() {
     const s = SIM.s, p = s.post;
     if (p.waved) return;
-    Snd.ok(); p.waved = true; p.stage = 'tell'; s.clock = '3:13';
+    Snd.ok(); p.waved = true; p.stage = 'tell'; s.clock = '4:28';
     SIM.updHud(); this.upd();
     SIM.cut({ img: 'img/w-f05c.jpg', tag: '장면 전환 · 구급대원에게 인계', loc: '시외버스터미널 앞 인도', title: '구급대원이 왔어요!', sub: '친구 이름과 다친 상태를 짧고 정확하게 알려요', btn: '말하기 →', onDone: () => { this.upd(); SIM.flash('구급대원에게 친구 상태와 이름을 알려요.', 'good'); } });
   },
@@ -338,7 +338,7 @@ const F07 = {
   medicOk() {
     const s = SIM.s, p = s.post;
     if (p.told) return;
-    Snd.ok(); p.told = true; p.stage = 'done'; s.clock = '3:15';
+    Snd.ok(); p.told = true; p.stage = 'done'; s.clock = '4:30';
     SIM.updHud(); this.upd();
     SIM.dlg({ face: 'img/p-f05-medic.jpg', who: '구급대원', text: '김민준 학생, 넘어져서 오른쪽 다리를 못 움직이는 거죠? 확인했습니다. 잘 알려 줬어요. 이제 저희에게 맡겨요.', tip: '인계 완료 ✓', buttons: [{ t: '구급차로 가는 친구 보기 →', pri: true, fn: () => this.handOverCut() }] });
   },

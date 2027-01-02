@@ -1,6 +1,6 @@
 /* ============================================================
    실전 4 (F04) · 시험·수행평가 전날 저녁 선택
-   시작(밤 9:40 내 방) → 수행평가 안내문 확인 → 결과 카드 뒤집어 예측
+   시작(밤 9:10 도서관 열람실) → 수행평가 안내문 확인 → 결과 카드 뒤집어 예측
    → 선택(오선택 시 다음 날 아침 결과 체험 → 수습) → 준비물·알람 → 아침 등교
    ============================================================ */
 'use strict';
@@ -45,7 +45,7 @@ const F04 = window.L03_SIM_CTRL.F04 = {
   },
 
   hud(s) {
-    const time = s.phase === 'morning' ? '오전 8:10' : (s.phase === 'talk' || s.phase === 'end' ? '오전 8:30' : (s.phase === 'sleepy' ? '오전 8:20' : '오후 9:40'));
+    const time = s.phase === 'morning' ? '오전 8:10' : (s.phase === 'talk' || s.phase === 'end' ? '오전 8:30' : (s.phase === 'sleepy' ? '오전 8:20' : '오후 9:10'));
     return {
       time, sd: s.sd, plan: s.plan, bag: s.bag.map(b => Object.assign({}, b)),
       tint: s.phase === 'end' ? 'happy' : (s.branch === 'sleepy' ? 'warn' : 'ok'),
@@ -85,7 +85,7 @@ const F04 = window.L03_SIM_CTRL.F04 = {
       s.phase = 'choose';
       SIM.scene('phone', true); SIM.upd();
       SIM.dlg({
-        face: '💡', who: '밤 9:40', text: '내일 1교시 수행평가인데… 영상이 자꾸 눈에 밟혀요. 오른쪽에서 <b>결과 카드를 뒤집어</b> 어떻게 될지 먼저 예측해 봐요.',
+        face: '💡', who: '밤 9:10', text: '내일 1교시 수행평가인데… 영상이 자꾸 눈에 밟혀요. 오른쪽에서 <b>결과 카드를 뒤집어</b> 어떻게 될지 먼저 예측해 봐요.',
         buttons: [{ t: '결과 예측해 보기', pri: true, fn: () => SIM.closeDlg() }],
       });
     }
@@ -152,7 +152,7 @@ const F04 = window.L03_SIM_CTRL.F04 = {
   /* ---------------- board ---------------- */
   board(s) {
     if (s.phase === 'explore') {
-      return `<div class="sb-head"><b>🌙 저녁 선택 노트</b><small>밤 9:40 · 내 방 책상</small></div>
+      return `<div class="sb-head"><b>🌙 저녁 선택 노트</b><small>밤 9:10 · 도서관 열람실</small></div>
         <div class="sb-check">
           <div class="${s.seen.exam ? 'done' : ''}"><i>${s.seen.exam ? '✓' : '○'}</i> 수행평가 안내문 확인</div>
         </div>
